@@ -372,7 +372,7 @@ def main() -> None:
          "hyperparameter search against test outcomes.")
     doc.add_heading("2.2. Explainable learning for security analytics", level=2)
     para(doc,
-         "TreeSHAP [2] gives polynomial-time Shapley attributions for tree ensembles and is now "
+         "TreeSHAP [2, 21] gives polynomial-time Shapley attributions for tree ensembles and is now "
          "standard in explainable IoT intrusion detection [8\u201311]. Prior ToN-IoT and "
          "Edge-IIoTset papers already apply SHAP or LIME. Our learning-systems contribution is "
          "therefore not \u201cfirst SHAP on ToN-IoT\u201d; it is alert-only cost accounting and a "
@@ -549,7 +549,7 @@ def main() -> None:
          "inspecting three-seed variance, especially on UNSW. The extension carries its own hash; "
          "the frozen learner plan is unchanged and no runs are dropped. Each master seed drives "
          "both the split and every model's random_state. We report mean \u00b1 SD, paired per-seed "
-         "differences with their range and sign count, and the Nadeau-Bengio corrected resampled "
+         "differences with their range and sign count, and the Nadeau-Bengio [22] corrected resampled "
          "t-test. Because all eight seeds "
          "reuse the same dataset, the resamples are not independent: the intervals describe "
          "split-to-split variability on that dataset, not population uncertainty. A "
@@ -643,7 +643,7 @@ def main() -> None:
     para(doc,
          "Alert protocol. The detector node holds an ML-DSA-44 signing key. A per-node session key "
          "is established by encapsulating to the gateway's ML-KEM-768 public key and deriving "
-         "AES-256-GCM material with HKDF-SHA256; a classical variant uses ECDH-P256 and ECDSA-P256 "
+         "AES-256-GCM [27] material with HKDF-SHA256 [26]; a classical variant uses ECDH-P256 and ECDSA-P256 "
          "over the same envelope. Each alert is a canonical JSON envelope holding the schema string "
          "ids-alert/1, dataset, seed, task, SHA-256 of the model artifact, alert id, UTC timestamp, "
          "predicted class and confidence, SHA-256 of the float32 feature vector, and the five "
@@ -735,7 +735,7 @@ def main() -> None:
          "is 0.998, 0.900 and 0.893, and ECE is 0.0025, 0.0184 and 0.0384, so Edge-IIoTset "
          "probabilities are the least calibrated.")
     para(doc,
-         "Table 4 adds the capacity-matched baselines: XGBoost is non-dominated in all six "
+         "Table 4 adds the capacity-matched baselines: XGBoost [25] is non-dominated in all six "
          "settings at 0.7 to 12.2 MB, and LightGBM is on the front in four of six. A small MLP "
          "(one hidden layer of 64 units, 0.1 MB) is the equal-effort neural reference: it is the "
          "smallest model in the table, with macro-F1 0.9783 on ToN-IoT binary, 0.5611 on ToN-IoT "
@@ -893,7 +893,7 @@ def main() -> None:
          "Edge-IIoTset (Spearman 0.935 and 0.963) and only partly intact on UNSW-NB15 (0.536), so "
          "the ranking is insensitive where the correlation is high and label-dependent where it is "
          "lower; neither outcome makes it evidence of a learned behavioural feature hierarchy. We "
-         "attach no substantive meaning to the top features. The interventional estimator shares "
+         "attach no substantive meaning to the top features. The interventional [2, 21] estimator shares "
          "none of the global top-5 at any setting (Section 5.5), so the global ranking is "
          "estimator-dependent as well as label-insensitive. Section 5.5 reports the per-alert "
          "check, the only faithfulness evidence used for the local claim.")
