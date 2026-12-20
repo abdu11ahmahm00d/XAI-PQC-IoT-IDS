@@ -619,7 +619,7 @@ def main() -> None:
          "by more than a factor of two with background load, so the within-session ratio, not the "
          "absolute Random-Forest time, is the stable quantity. Absolute "
          "milliseconds are host-PC values, not MCU values, and sessions on this machine vary by "
-         "about 30 percent, more under load; per-seed ranges are reported wherever the spread is "
+         "about 30 percent, more under load. No core pinning, frequency control or power-plan control is available on this host; paired methods were timed alternately in one process, and means are reported beside medians and p95 where the spread is large; per-seed ranges are reported wherever the spread is "
          "wide.")
     doc.add_heading("4.6. Faithfulness sanity checks", level=2)
     para(doc,
