@@ -665,8 +665,10 @@ def main() -> None:
          "predicted class and confidence, SHA-256 of the float32 feature vector, and the five "
          "largest local SHAP values for the predicted class. The order detect, explain, sign is "
          "forced by that envelope: the signed payload contains the explanation, so the "
-         "explanation must exist before the signature, and the signature authenticates both the "
-         "decision and its stated reason. The envelope is signed, "
+         "explanation must exist before the signature, and the signature proves the origin and "
+         "integrity of the decision and of its stated reason. It does not prove the reason is "
+         "faithful, so the envelope records the attribution method and the measured drop, and "
+         "Section 5.5 sets out how weak that evidence is. The envelope is signed, "
          "length-prefixed, encrypted, then decrypted and verified at the gateway, which also "
          "checks the schema version and the model hash against an allow-list. Section 5.7 reports "
          "measured costs per alert; the full specification and reference implementation are "
@@ -1007,7 +1009,7 @@ def main() -> None:
             ed_path = attr_base["edge_iiot"]["multiclass"]["local_mean_probability_drop"]["mean"]
             para(doc,
                  f"Interventional TreeSHAP, which breaks feature dependence with a background "
-                 f"sample instead of the tree cover distribution, agrees with the path-dependent "
+                 f"sample drawn from the training rows instead of the tree cover distribution, agrees with the path-dependent "
                  f"per-alert rankings: their top-5 sets overlap by {min(ov):.2f} to {max(ov):.2f} "
                  f"per alert, and the occlusion drops are of the same order (Edge-IIoTset "
                  f"multi-class {ed['per_alert_interventional']['mean_probability_drop']:.3f} "
