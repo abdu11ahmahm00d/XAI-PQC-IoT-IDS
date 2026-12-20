@@ -401,7 +401,10 @@ def main() -> None:
          "models, and the faithfulness literature [12,13] shows that such rankings must be tested, "
          "not trusted. To our knowledge, none of these studies prices one authenticated, explained "
          "alert end to end, and none asks whether the explanation would survive the sanity checks "
-         "that vision researchers imposed on saliency maps. That is the question this paper puts first.")
+         "that vision researchers imposed on saliency maps. Detection results themselves are "
+         "fragile: dataset flaws and label errors are documented across NIDS benchmarks [28, 29], "
+         "and tree ensembles still outperform deep models on tabular data [30]. That is the "
+         "question this paper puts first.")
     para(doc,
          "Relative to [5], we use a compact boosting learner rather than a deep detector (not as "
          "a measured replacement: no deep model was trained here), add "
@@ -1398,6 +1401,9 @@ def main() -> None:
         "[25] T. Chen, C. Guestrin, XGBoost: A scalable tree boosting system, Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (2016) 785\u2013794. DOI: 10.1145/2939672.2939785.",
         "[26] H. Krawczyk, P. Eronen, HMAC-based Extract-and-Expand Key Derivation Function (HKDF), RFC 5869 (2010).",
         "[27] M. Dworkin, Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC, NIST Special Publication 800-38D (2007).",
+        "[28] D. Arp, E. Quiring, F. Pendlebury, A. Warnecke, F. Pierazzi, C. Wressnegger, L. Cavallaro, K. Rieck, Dos and don'ts of machine learning in computer security, Proceedings of the 31st USENIX Security Symposium (2022) 3971\u20133988.",
+        "[29] G. Engelen, V. Rimmer, W. Joosen, Troubleshooting an intrusion detection dataset: the CICIDS2017 case study, 2021 IEEE Security and Privacy Workshops (SPW) (2021) 7\u201312. DOI: 10.1109/SPW53761.2021.00009.",
+        "[30] L. Grinsztajn, E. Oyallon, G. Varoquaux, Why do tree-based models still outperform deep learning on typical tabular data?, Proceedings of the 35th Conference on Neural Information Processing Systems Datasets and Benchmarks Track (2022); arXiv:2207.08815.",
     ]
     for ref in references:
         p = doc.add_paragraph()
