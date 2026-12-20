@@ -562,7 +562,7 @@ def main() -> None:
     doc.add_heading("4.4. Multi-seed protocol", level=2)
     para(doc,
          "The original seeds {42, 123, 2024} were extended by {7, 13, 19, 2025, 2026} after "
-         "inspecting three-seed variance, especially on UNSW. The extension carries its own hash; "
+         "inspecting three-seed variance, especially on UNSW. The three-seed values that motivated the extension predate the grouped rerun and are not comparable to those reported. The extension carries its own hash; "
          "the frozen learner plan is unchanged and no runs are dropped. The deviations from the "
          "original plan are listed here: the grouped split replaced the row-level split after the "
          "straddle diagnostic (writing/grouped_split_plan.json), the seed set was extended after "
@@ -1226,7 +1226,7 @@ def main() -> None:
          "trade-off among five methods, not a universal Pareto advantage for gradient boosting. "
          "The MLP reference adds a neural point to that trade-off: at 0.1 MB it is the smallest "
          "model measured, competitive on binary tasks and well behind on multi-class, which says "
-         "the multi-class signal is not a matter of raw capacity alone. "
+         "the multi-class gap is reported as measured. "
          "The pipeline is model-agnostic; the choice of booster is a deployment decision. LightGBM "
          "is also not a measured replacement for the deep post-quantum detector of [5]: no deep "
          "model was trained here, and the two settings differ in feature representation. "
