@@ -1392,6 +1392,13 @@ def main() -> None:
         "[18] N. Moustafa, J. Slay, UNSW-NB15: A comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set), 2015 Military Communications and Information Systems Conference (MilCIS) (2015) 1\u20136. DOI: 10.1109/MILCIS.2015.7348942.",
         "[19] N. Moustafa, J. Slay, The evaluation of Network Anomaly Detection Systems: Statistical analysis of the UNSW-NB15 data set and the comparison with the KDD99 data set, Information Security Journal: A Global Perspective 25(1\u20133) (2016) 18\u201331.",
         "[20] M. A. Ferrag, O. Friha, D. Hamouda, L. Maglaras, H. Janicke, Edge-IIoTset: A new comprehensive realistic cyber security dataset of IoT and IIoT applications for centralized and federated learning, IEEE Access 10 (2022) 40281\u201340306. DOI: 10.1109/ACCESS.2022.3165809.",
+        "[21] S. M. Lundberg, G. Erion, H. Chen, A. DeGrave, J. M. Prutkin, B. Nair, R. Katz, J. Himmelfarb, N. Bansal, S.-I. Lee, From local explanations to global understanding with explainable AI for trees, Nature Machine Intelligence 2(1) (2020) 56\u201367. DOI: 10.1038/s42256-019-0138-9.",
+        "[22] C. Nadeau, Y. Bengio, Inference for the generalization error, Machine Learning 52 (2003) 239\u2013281. DOI: 10.1023/A:1024068626366.",
+        "[23] L. Breiman, Random forests, Machine Learning 45 (2001) 5\u201332. DOI: 10.1023/A:1010933404324.",
+        "[24] P. Geurts, D. Ernst, L. Wehenkel, Extremely randomized trees, Machine Learning 63 (2006) 3\u201342. DOI: 10.1007/s10994-006-6226-1.",
+        "[25] T. Chen, C. Guestrin, XGBoost: A scalable tree boosting system, Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (2016) 785\u2013794. DOI: 10.1145/2939672.2939785.",
+        "[26] H. Krawczyk, P. Eronen, HMAC-based Extract-and-Expand Key Derivation Function (HKDF), RFC 5869 (2010).",
+        "[27] M. Dworkin, Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC, NIST Special Publication 800-38D (2007).",
     ]
     for ref in references:
         p = doc.add_paragraph()
