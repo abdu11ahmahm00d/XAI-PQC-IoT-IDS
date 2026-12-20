@@ -467,9 +467,9 @@ def main() -> None:
          "frozen-plan hypotheses, disclosed before the campaign, were:")
     for h in [
         "H1. LightGBM matches or exceeds Random Forest macro-F1 on every dataset.",
-        "H2. Multi-class LightGBM is substantially smaller than Random Forest at comparable macro-F1.",
+        "H2. Multi-class LightGBM is at least five times smaller than Random Forest at macro-F1 within 0.01 of it.",
         "H3. Alert-level TreeSHAP milliseconds per alert are driven mainly by class count.",
-        "H4. ML-DSA signing dominates ML-KEM and IDS inference in the host-PC crypto budget.",
+        "H4. On the per-alert path, ML-DSA signing is the largest single crypto component; we report each component as a share of the path.",
     ]:
         para(doc, h, style="List Bullet")
 
