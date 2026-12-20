@@ -1,0 +1,23 @@
+{
+  "ton_iot": {
+    "macro_f1_full": 0.8191,
+    "macro_f1_without_proto_service": 0.8177,
+    "delta": 0.0014,
+    "n_features_full": 30,
+    "n_features_ablated": 28
+  },
+  "unsw_nb15": {
+    "macro_f1_full": 0.629,
+    "macro_f1_without_proto_service": 0.6174,
+    "delta": 0.0116,
+    "n_features_full": 42,
+    "n_features_ablated": 40
+  },
+  "edge_iiot": {
+    "macro_f1_full": 0.8495,
+    "macro_f1_without_proto_service": 0.8495,
+    "delta": 0.0,
+    "n_features_full": 42,
+    "n_features_ablated": 42
+  }
+}

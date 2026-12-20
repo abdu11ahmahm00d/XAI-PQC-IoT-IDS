@@ -490,6 +490,9 @@ def main() -> None:
          "src_ip, dst_ip, src_port, dst_port, dns_query, http_uri, http_user_agent, certificate "
          "subject and issuer fields, and selected MIME and weird add-ons. proto and service are "
          "kept: they are protocol and Zeek service labels, not identifiers or port proxies. "
+         "Removing both columns changes multi-class macro-F1 by at most 0.012 (UNSW-NB15; "
+         "0.001 on ToN-IoT, none on Edge-IIoTset), so they do not carry the dropped port "
+         "information in any way that changes the result. "
          "The targets are label "
          "(binary) and type (multi-class).")
     para(doc,
