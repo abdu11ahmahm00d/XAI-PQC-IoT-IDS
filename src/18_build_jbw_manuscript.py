@@ -555,7 +555,12 @@ def main() -> None:
     para(doc,
          "The original seeds {42, 123, 2024} were extended by {7, 13, 19, 2025, 2026} after "
          "inspecting three-seed variance, especially on UNSW. The extension carries its own hash; "
-         "the frozen learner plan is unchanged and no runs are dropped. Each master seed drives "
+         "the frozen learner plan is unchanged and no runs are dropped. The deviations from the "
+         "original plan are listed here: the grouped split replaced the row-level split after the "
+         "straddle diagnostic (writing/grouped_split_plan.json), the seed set was extended after "
+         "three-seed variance (writing/preanalysis_extension.json), the operational metrics and "
+         "capacity-matched baselines are post-hoc extensions, and H3 is reported as not supported "
+         "as registered rather than reinterpreted. Each master seed drives "
          "both the split and every model's random_state. We report mean \u00b1 SD, paired per-seed "
          "differences with their range and sign count, and the Nadeau-Bengio [22] corrected resampled "
          "t-test. Because all eight seeds "
