@@ -397,12 +397,11 @@ def main() -> None:
          "assumption is that a control plane is present and that the secured path, rather than the "
          "individual alert, is the right unit.")
     para(doc,
-         "The SHAP-first IDS literature [8\u201311] supplies a third position and a mirror-image "
-         "assumption: that a global importance ranking is faithful and cheap, so reporting it is "
-         "enough. All three camps ask whether the themes can coexist. None asks what one "
-         "authenticated, explained alert costs, or whether the explanation would survive the "
-         "sanity checks that vision researchers imposed on saliency maps [12,13]. That is the "
-         "question this paper puts first.")
+         "The SHAP-first IDS literature [8\u201311] reports global feature importance for detection "
+         "models, and the faithfulness literature [12,13] shows that such rankings must be tested, "
+         "not trusted. To our knowledge, none of these studies prices one authenticated, explained "
+         "alert end to end, and none asks whether the explanation would survive the sanity checks "
+         "that vision researchers imposed on saliency maps. That is the question this paper puts first.")
     para(doc,
          "Relative to [5], we use a compact boosting learner rather than a deep detector (not as "
          "a measured replacement: no deep model was trained here), add "
