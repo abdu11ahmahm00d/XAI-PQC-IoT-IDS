@@ -1389,6 +1389,15 @@ def main() -> None:
                              f"{v['test_fraction_mean']:.3f} "
                              f"[{v['test_fraction_min']:.3f}, {v['test_fraction_max']:.3f}]"])
         add_table(doc, rows)
+    doc.add_heading("Appendix B. Learner specifications", level=1)
+    add_caption(doc, "Table A3. Every learner setting used in the reported runs.")
+    add_table(doc, [["Learner", "Setting"],
+          ["LightGBM", "n_estimators 300 binary / 400 multi-class; num_leaves 63; learning_rate 0.05; subsample 0.8; colsample_bytree 0.8; class_weight balanced; deterministic=True; force_row_wise=True"],
+           ["Random Forest", "n_estimators 200 binary / 250 multi-class; max_depth unlimited; max_features sqrt; class_weight balanced_subsample"],
+           ["Pruned Random Forest", "max_depth 8; min_samples_leaf 5; remaining settings as Random Forest"],
+           ["ExtraTrees", "max_depth 12; min_samples_leaf 2; remaining settings as Random Forest"],
+           ["XGBoost", "max_depth 6; n_estimators 300 binary / 400 multi-class; learning_rate 0.05; tree_method hist"],
+           ["MLP", "one hidden layer of 64 units; batch_size 1024; max_iter 200; standardised inputs; early stopping"]])
     doc.add_heading("References", level=1)
     references = [
         "[1] G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, T.-Y. Liu, LightGBM: A highly efficient gradient boosting decision tree, Advances in Neural Information Processing Systems 30 (2017) 3146\u20133154.",
