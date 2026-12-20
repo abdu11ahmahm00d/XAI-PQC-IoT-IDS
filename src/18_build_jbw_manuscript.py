@@ -527,8 +527,13 @@ def main() -> None:
     para(doc,
          "Measured on the cleaned data, a random 80/20 split leaves 53.7% of ToN-IoT test rows and "
          "45.3% of UNSW-NB15 test rows sharing a feature vector with training (4.1% for "
-         "Edge-IIoTset). The grouped split reports no such rows at any seed, which is why its "
-         "ToN-IoT and UNSW-NB15 scores fall while Edge-IIoTset is barely affected.")
+         "Edge-IIoTset). The grouped split reports no such rows at any seed. Its effect on accuracy "
+         "is not uniformly negative: multi-class macro-F1 falls on ToN-IoT (0.95 to 0.82) but "
+         "rises on UNSW-NB15 (0.59 to 0.62) and Edge-IIoTset (0.83 to 0.85), and binary F1 "
+         "moves by at most 0.004 (results/random_vs_grouped.md). The rises are consistent with "
+         "fewer conflicting-label twins straddling the boundary; the ToN-IoT fall is the duplicate "
+         "memorisation the random split allowed. On Edge-IIoTset binary the forest leads "
+         "LightGBM under both splits, so that lead is not an inflation artefact.")
     doc.add_heading("4.3. Learning models and frozen hyperparameters", level=2)
     add_caption(doc, "Table 2. Frozen hyperparameters.")
     add_table(doc, [
