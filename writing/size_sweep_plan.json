@@ -1,0 +1,44 @@
+{
+  "purpose": "T-003 size sweep evidence: five sizes per learner, seed bands, all three datasets",
+  "script": "src/37_size_sweep_multiseed.py",
+  "output": "results/size_sweep_multiseed.csv",
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "lightgbm": {
+    "grid": {
+      "num_leaves": [
+        15,
+        31,
+        63,
+        127,
+        255
+      ]
+    },
+    "fixed": {
+      "n_estimators": 300,
+      "learning_rate": 0.05
+    }
+  },
+  "random_forest": {
+    "grid": {
+      "max_depth": [
+        4,
+        6,
+        8,
+        12,
+        null
+      ]
+    },
+    "fixed": {
+      "n_estimators": 300
+    }
+  },
+  "size_measure": "joblib serialization to an in-memory buffer, byte count / 1e6",
+  "split": "grouped feature-hash split from src/harness.py prepare_split, one master seed per row",
+  "decision_rule": "report the curve shape and the seed band at each size; no model selection on test",
+  "written": "2026-12-20",
+  "sha256": "41176c6d723babfe77851ff5058b7ed5eb93332f4f327928c1eb807d2367e36e"
+}
