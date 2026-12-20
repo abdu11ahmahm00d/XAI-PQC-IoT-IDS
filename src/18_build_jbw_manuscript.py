@@ -295,7 +295,7 @@ def main() -> None:
         "Eight seeds over three datasets separate split variance from model variance",
         "Alerted-class TreeSHAP costs 2\u20135 ms per alert, all-class 11\u201315 times more",
         "Global |SHAP| rankings barely move under label permutation on two datasets - a failed sanity check - so only local relevance is claimed",
-        f"Alert authentication is {path_native_total:.1f} ms on a native PQC provider and {path_soft_total:.1f} ms on a portable backend",
+        f"Alert authentication is {path_native_total:.1f} ms on a native PQC provider and {path_soft_total:.1f} ms on a software backend",
     ]:
         para(doc, bullet, style="List Bullet")
 
@@ -419,7 +419,7 @@ def main() -> None:
     para(doc,
          "The cryptographic trade-off is the same in every deployment: the primitive that is "
          "cheapest to run here, ECDSA, is the one a quantum adversary is expected to retire; the "
-         "one that costs about 1 ms with a native provider, and 12 ms with a portable backend, is "
+         "one that costs about 1 ms with a native provider, and 12 ms with a software backend, is "
          "built to survive that adversary. Cheapness and durability point in opposite directions, "
          "and a cost study that reports only the cheap number, or only the portable one, tells "
          "half the story.")
@@ -644,7 +644,7 @@ def main() -> None:
     para(doc,
          "All crypto timings are host-PC software values, not MCU values. Two backends are "
          "measured on the same machine (Intel Core i7-7700HQ, eight threads, Windows 10, Python "
-         "3.11). The portable backend is pqcrypto 1.0.0, which wraps the Rust backbone-ml-dsa and "
+         "3.11). The software backend is pqcrypto 1.0.0, which wraps the Rust backbone-ml-dsa and "
          "backbone-ml-kem crates with their soft, non-SIMD backend; it supplies "
          "ML-KEM-512/768/1024 and ML-DSA-44/65/87. The native backend is the OpenSSL 3.5.5 "
          "provider inside libcrypto (MSYS2 x86-64 build, gcc -O2, -march=nocona), called one-shot "
@@ -844,7 +844,7 @@ def main() -> None:
          "instability of the path that the per-seed numbers do not show. On one thread, "
          "alerted-class explanation sustains 198 to 534 alerts per second and uses 2 to 5 percent "
          "of a core at 10 alerts per second; all-class attribution sustains 18 to 36 alerts per "
-         "second and uses 27 to 54 percent. ML-DSA-44 signing at 12 to 16 ms on the portable backend caps a core "
+         "second and uses 27 to 54 percent. ML-DSA-44 signing at 12 to 16 ms on the software backend caps a core "
          "at 60 to 80 alerts per second, while the native provider authenticates an alert in about "
          f"{path_native_total:.1f} ms and sustains more than 600 per second. With the native "
          "provider the alerted-class explanation is the throughput ceiling; with the portable "
@@ -1068,13 +1068,13 @@ def main() -> None:
         bfull = [b["full_path_ms"] for b in budget]
         bfull_native = [b["full_path_ms_native"] for b in budget]
     para(doc,
-         f"Table 7 and Figs. 7\u20138 compare the two backends. With the portable backend, "
+         f"Table 7 and Figs. 7\u20138 compare the two backends. With the software backend, "
          f"ML-KEM-768 encapsulation takes {pqc_kem768:.3f} ms and ML-DSA-44 signing "
          f"{pqc_sign:.2f} \u00b1 {pqc_sign_sd:.2f} ms. With the native provider the same operations "
          f"take {native_kem:.3f} ms and {native_sign:.2f} \u00b1 {native_sign_sd:.2f} ms (median "
          f"{native_sign_med:.2f}, p95 {native_sign_p95:.2f}). Verification costs "
          f"{native_verify:.2f} ms natively, so the native sign/verify ratio is about "
-         f"{native_sign / native_verify:.1f}, in line with optimised code. The portable backend's "
+         f"{native_sign / native_verify:.1f}, in line with optimised code. The software backend's "
          f"ratio of about {pqc_sign / pqc_verify:.0f} comes from its soft signing path, not from "
          "ML-DSA. H4 holds for the crypto budget, where signing is the largest operation on both "
          "backends, but a native provider makes explanation, not signing, the largest stage of the "
@@ -1138,7 +1138,7 @@ def main() -> None:
     if proto and budget:
         para(doc,
              "Fig. 9 combines the planes on one code path. Measured inside the protocol with the "
-             f"portable backend, ML-DSA-44 signs in {min(sign):.2f}\u2013{max(sign):.2f} ms per "
+             f"software backend, ML-DSA-44 signs in {min(sign):.2f}\u2013{max(sign):.2f} ms per "
              f"alert and verifies in {min(verify):.2f}\u2013{max(verify):.2f} ms, so sender and "
              f"receiver take {min(total):.2f}\u2013{max(total):.2f} ms; the wire message is "
              f"{min(wire):.0f}\u2013{max(wire):.0f} B (Table 8). The classical comparator "
@@ -1148,7 +1148,7 @@ def main() -> None:
              "Mixing the portable PQC backend with a native classical one would overstate the "
              "post-quantum penalty, so Table 9 compares all three on identical envelopes in one "
              f"session, alternating backend order. One alert costs {path_soft_total:.2f} ms on the "
-             f"portable backend, {path_native_total:.2f} ms on the native provider and "
+             f"software backend, {path_native_total:.2f} ms on the native provider and "
              f"{path_classical_total:.2f} ms classically. Portable over native is "
              f"{nat_ratios.get('portable_over_native_total', 0):.1f} times, portable over "
              f"classical is {nat_ratios.get('portable_over_classical_total', 0):.1f}, and native "
@@ -1202,7 +1202,7 @@ def main() -> None:
         add_figure(doc, FIG / "fig_joint_cost_components_v2.png",
                    "Fig. 9. Alert-path software costs on a log scale for ToN-IoT multi-class: "
                    "LightGBM inference, alerted-class TreeSHAP, and the per-alert authentication "
-                   "path on the native and portable backends.")
+                   "path on the native and software backends.")
     else:
         para(doc, "The alert-protocol measurement is produced by src/17_alert_protocol.py.")
 
@@ -1292,7 +1292,7 @@ def main() -> None:
          "loop in one process - predict, TreeSHAP for the predicted class, envelope, sign, "
          "encrypt, decrypt, verify - gives 31 to 50 ms per alert when prediction and attribution "
          "are batched and 59 to 203 ms when each alert is explained on arrival (100 alerts per "
-         "setting, seed 42, portable backend), with single-sample TreeSHAP (19 to 187 ms) "
+         "setting, seed 42, software backend), with single-sample TreeSHAP (19 to 187 ms) "
          "dominating the on-arrival case and signing varying between 11 and 32 ms in a session.")
 
     # ---- 7. Conclusion (reframe, not summary) ------------------------------
