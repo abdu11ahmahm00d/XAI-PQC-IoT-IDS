@@ -808,14 +808,15 @@ def main() -> None:
          "splits, not deployment base rates; the cost per flow scales with the share, so sparser "
          "attack traffic pays proportionally less per flow.")
     para(doc,
-         "H3 was registered as a class-count claim across datasets. Within a dataset, the multi-class to binary "
+         "H3 was registered as a class-count claim across datasets, and as registered it is not "
+         "supported. An exploratory within-dataset analysis, added after the result, looks at the multi-class to binary "
          "ratio of the alerted-class cost is "
          "0.87 on Edge-IIoTset, 0.64 on ToN-IoT and 1.06 on UNSW-NB15, all below the "
          "tree-count ratio of 1.33 (400 against 300 trees), so class count does not "
          "raise the cost of the alert path at all. The all-class ratio is 8.1 to 12.8 at K = 10 to "
          "15, the order of K times the 400/300 tree-count ratio, which is what a call returning K "
-         "outputs should cost. H3 therefore holds for all-class batch attribution and not for the "
-         "deployed path. It also explains why a cross-dataset comparison misleads: 15-class "
+         "outputs should cost, which is why the deployed path contradicts the registered claim "
+         "It also explains why a cross-dataset comparison misleads: 15-class "
          "Edge-IIoTset need not be costlier than 10-class UNSW-NB15, because per-tree cost differs "
          "between the two models. Class count enters only through the number of outputs requested, "
          "and the alert path requests one. Model size does not order these costs either: the "
