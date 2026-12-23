@@ -777,9 +777,11 @@ def main() -> None:
          "UNSW-NB15, where LightGBM is about 41 times smaller and 0.0139 macro-F1 ahead, but not "
          "on Edge-IIoTset, where the forest is about 29 times larger and 0.0216 ahead; on ToN-IoT "
          "the forest's higher mean is the unstable one described above. A Nadeau-Bengio "
-         "corrected resampled t-test, which accounts for the overlapping seeds, makes every one "
-         "of those differences significant at p < 0.05 except the UNSW-NB15 binary macro-F1 "
-         "difference (+0.0003, p = 0.084). The footprint advantage "
+         "corrected resampled t-test, which accounts for the overlapping seeds, keeps only the "
+         "large differences significant at p < 0.05: Edge-IIoTset on both tasks (p < 0.0001), "
+         "UNSW-NB15 multi-class (p = 0.007) and UNSW-NB15 binary F1 (p = 0.003). None of the "
+         "ToN-IoT differences survives (multi-class p = 0.092, binary F1 p = 0.064, binary "
+         "macro-F1 p = 0.27), and neither does UNSW-NB15 binary macro-F1 (p = 0.50). The footprint advantage "
          "also costs latency: multi-class Random Forest inference is faster per sample "
          "(0.0124\u20130.0311 ms) than LightGBM (0.2327\u20130.4209 ms).")
     para(doc,

@@ -34,7 +34,7 @@ def paired(g: pd.DataFrame, metric: str) -> dict:
     n_test = float(g["n_test"].iloc[0])
     if k > 1 and sd > 0:
         # Nadeau-Bengio: var of the mean with k overlapping resamples of one dataset.
-        se_nb = float(np.sqrt((1.0 / k + n_test / n_train) * sd ** 2 / k))
+        se_nb = float(np.sqrt((1.0 / k + n_test / n_train) * sd ** 2))
         t_nb = mean / se_nb
         p_nb = float(2 * (1 - stats.t.cdf(abs(t_nb), k - 1)))
         lo_nb, hi_nb = stats.t.interval(0.95, k - 1, loc=mean, scale=se_nb)
