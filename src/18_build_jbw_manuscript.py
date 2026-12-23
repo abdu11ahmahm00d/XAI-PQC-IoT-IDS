@@ -1065,7 +1065,11 @@ def main() -> None:
                  f"estimators therefore disagree about which features matter globally but agree "
                  f"about which features matter for a given alert, which is exactly the "
                  f"distinction this paper draws. Binary settings use 200 alerts and multi-class "
-                 f"settings 50, because the interventional call is far slower.")
+                 f"settings 50, because the interventional call is far slower. The two statements "
+                 f"are compatible: per-alert overlap compares each alert's own set, while the "
+                 f"global top-5 compares means over alerts, and averaging reorders features. Both "
+                 f"rankings use the same feature_names vector from one prepare_split call, so the "
+                 f"difference is not an indexing error.")
     para(doc,
          "Ordered deletion curves agree with the local, not the global, reading: against a "
          "random-order baseline the local order drops probability faster in five of six settings "
