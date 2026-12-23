@@ -1232,7 +1232,9 @@ def main() -> None:
         add_table(doc, rows)
         if npath:
             add_caption(doc, "Table 9. Paired authentication path on identical envelopes "
-                             "(500 alerts, one session, backend order alternated; ms per alert).")
+                             "(500 alerts, one session, backend order alternated; ms per alert). "
+                             "Totals include canonicalisation and the gateway's schema and "
+                             "allow-list checks, so the component columns do not sum exactly.")
             rows9 = [["Backend", "Sign", "Verify", "Encrypt", "Decrypt", "Total", "vs classical"]]
             ratio_key = {"portable_pqc": "portable_over_classical_total",
                          "native_pqc": "native_over_classical_total"}
