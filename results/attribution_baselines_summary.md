@@ -11,4 +11,4 @@ Each ranking's top-5 features replaced with the training median (numeric) or mod
 | Edge-IIoTset / binary | 0.4707 | 0.550 | 0.3231 | 0.448 | 0.1695 | 0.207 | 0.0091 | 0.013 |
 | Edge-IIoTset / multiclass | 0.8429 | 0.946 | 0.6391 | 0.721 | 0.6996 | 0.763 | 0.1229 | 0.147 |
 
-Reading: each global ranking is a fixed top-5, so it is a stronger control than the per-alert random-5 draw. If local SHAP does not beat gain and permutation occlusion, the local claim is not diagnostic.
+Reading: each global ranking is a fixed top-5, so it is a stronger control than the per-alert random-5 draw. If local SHAP does not beat gain and permutation occlusion, the local claim is not diagnostic. The paired tests compare local against each ranking on the same seeds (t-test, k-1 df; sign counts are in the findings JSON).

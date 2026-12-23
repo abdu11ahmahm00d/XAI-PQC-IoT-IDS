@@ -21,6 +21,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.inspection import permutation_importance
+from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -203,6 +204,22 @@ def aggregate() -> None:
                         "mean": round(float(vals.mean()), 6),
                         "sd": round(float(vals.std(ddof=1)) if len(vals) > 1 else 0.0, 6),
                     }
+            for other in ("random", "gain", "permutation"):
+                diffs = np.array([r["local"]["mean_probability_drop"]
+                                  - r[other]["mean_probability_drop"] for r in rows], dtype=float)
+                k = len(diffs)
+                mean = float(diffs.mean())
+                sd = float(diffs.std(ddof=1)) if k > 1 else 0.0
+                if k > 1 and sd > 0:
+                    t = mean / (sd / np.sqrt(k))
+                    p = float(2 * (1 - stats.t.cdf(abs(t), k - 1)))
+                else:
+                    t = p = float("nan")
+                entry[f"local_vs_{other}"] = {
+                    "mean_diff": round(mean, 6), "sd_diff": round(sd, 6),
+                    "wins": int((diffs > 0).sum()), "n": k,
+                    "t": round(float(t), 3), "p": round(p, 5),
+                }
             findings[ds][task] = entry
             md.append(
                 f"| {disp} / {task} | "
@@ -219,7 +236,9 @@ def aggregate() -> None:
         "",
         "Reading: each global ranking is a fixed top-5, so it is a stronger "
         "control than the per-alert random-5 draw. If local SHAP does not beat "
-        "gain and permutation occlusion, the local claim is not diagnostic.",
+        "gain and permutation occlusion, the local claim is not diagnostic. "
+        "The paired tests compare local against each ranking on the same seeds "
+        "(t-test, k-1 df; sign counts are in the findings JSON).",
         "",
     ]
     (H.ROOT / "results" / "attribution_baselines_findings.json").write_text(

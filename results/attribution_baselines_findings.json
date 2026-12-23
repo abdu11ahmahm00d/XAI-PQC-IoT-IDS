@@ -33,6 +33,30 @@
       "random_flip_rate": {
         "mean": 0.005625,
         "sd": 0.006781
+      },
+      "local_vs_random": {
+        "mean_diff": 0.004403,
+        "sd_diff": 0.012255,
+        "wins": 3,
+        "n": 8,
+        "t": 1.016,
+        "p": 0.34331
+      },
+      "local_vs_gain": {
+        "mean_diff": 0.008476,
+        "sd_diff": 0.016722,
+        "wins": 4,
+        "n": 8,
+        "t": 1.434,
+        "p": 0.19476
+      },
+      "local_vs_permutation": {
+        "mean_diff": 0.008733,
+        "sd_diff": 0.014849,
+        "wins": 6,
+        "n": 8,
+        "t": 1.663,
+        "p": 0.14017
       }
     },
     "multiclass": {
@@ -68,6 +92,30 @@
       "random_flip_rate": {
         "mean": 0.229375,
         "sd": 0.016995
+      },
+      "local_vs_random": {
+        "mean_diff": 0.701144,
+        "sd_diff": 0.027967,
+        "wins": 8,
+        "n": 8,
+        "t": 70.909,
+        "p": 0.0
+      },
+      "local_vs_gain": {
+        "mean_diff": 0.152955,
+        "sd_diff": 0.041816,
+        "wins": 8,
+        "n": 8,
+        "t": 10.346,
+        "p": 2e-05
+      },
+      "local_vs_permutation": {
+        "mean_diff": 0.215619,
+        "sd_diff": 0.123185,
+        "wins": 8,
+        "n": 8,
+        "t": 4.951,
+        "p": 0.00165
       }
     }
   },
@@ -105,6 +153,30 @@
       "random_flip_rate": {
         "mean": 0.010625,
         "sd": 0.009797
+      },
+      "local_vs_random": {
+        "mean_diff": 0.099043,
+        "sd_diff": 0.045061,
+        "wins": 8,
+        "n": 8,
+        "t": 6.217,
+        "p": 0.00044
+      },
+      "local_vs_gain": {
+        "mean_diff": 0.097367,
+        "sd_diff": 0.051573,
+        "wins": 8,
+        "n": 8,
+        "t": 5.34,
+        "p": 0.00108
+      },
+      "local_vs_permutation": {
+        "mean_diff": 0.060898,
+        "sd_diff": 0.045981,
+        "wins": 8,
+        "n": 8,
+        "t": 3.746,
+        "p": 0.00721
       }
     },
     "multiclass": {
@@ -140,6 +212,30 @@
       "random_flip_rate": {
         "mean": 0.170625,
         "sd": 0.033106
+      },
+      "local_vs_random": {
+        "mean_diff": 0.493522,
+        "sd_diff": 0.040746,
+        "wins": 8,
+        "n": 8,
+        "t": 34.258,
+        "p": 0.0
+      },
+      "local_vs_gain": {
+        "mean_diff": 0.04841,
+        "sd_diff": 0.027965,
+        "wins": 7,
+        "n": 8,
+        "t": 4.896,
+        "p": 0.00176
+      },
+      "local_vs_permutation": {
+        "mean_diff": 0.039751,
+        "sd_diff": 0.025305,
+        "wins": 7,
+        "n": 8,
+        "t": 4.443,
+        "p": 0.003
       }
     }
   },
@@ -177,6 +273,30 @@
       "random_flip_rate": {
         "mean": 0.013125,
         "sd": 0.010329
+      },
+      "local_vs_random": {
+        "mean_diff": 0.461609,
+        "sd_diff": 0.02816,
+        "wins": 8,
+        "n": 8,
+        "t": 46.365,
+        "p": 0.0
+      },
+      "local_vs_gain": {
+        "mean_diff": 0.1476,
+        "sd_diff": 0.019003,
+        "wins": 8,
+        "n": 8,
+        "t": 21.969,
+        "p": 0.0
+      },
+      "local_vs_permutation": {
+        "mean_diff": 0.30116,
+        "sd_diff": 0.05911,
+        "wins": 8,
+        "n": 8,
+        "t": 14.411,
+        "p": 0.0
       }
     },
     "multiclass": {
@@ -212,6 +332,30 @@
       "random_flip_rate": {
         "mean": 0.1475,
         "sd": 0.029399
+      },
+      "local_vs_random": {
+        "mean_diff": 0.719925,
+        "sd_diff": 0.02843,
+        "wins": 8,
+        "n": 8,
+        "t": 71.625,
+        "p": 0.0
+      },
+      "local_vs_gain": {
+        "mean_diff": 0.203707,
+        "sd_diff": 0.051027,
+        "wins": 8,
+        "n": 8,
+        "t": 11.291,
+        "p": 1e-05
+      },
+      "local_vs_permutation": {
+        "mean_diff": 0.143298,
+        "sd_diff": 0.067294,
+        "wins": 8,
+        "n": 8,
+        "t": 6.023,
+        "p": 0.00053
       }
     }
   }

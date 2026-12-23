@@ -1044,9 +1044,13 @@ def main() -> None:
              f"top-5 drop is {edrop:.3f} against {edrop_r:.3f} for random-5, and the flip rate is "
              f"{eflip:.3f} against {eflip_r:.3f}. On ToN-IoT multi-class the local drop is "
              f"{tdrop:.3f} against {tdrop_r:.3f}; on ToN-IoT binary both are small, "
-             f"{tbdrop:.3f} against {tbdrop_r:.3f}. Local beats random-5 in {wins_text}. That is "
+             f"{tbdrop:.3f} against {tbdrop_r:.3f}. Local beats random-5 by mean in {wins_text}, "
+             "but paired tests over the eight seeds are significant in only five: on ToN-IoT "
+             "binary none of the differences from random-5, gain or permutation is significant "
+             "(p = 0.14 to 0.34), so that setting is a null result (Table A6). That is "
              "the claim we keep: a per-alert attribution ranks decision-critical features above "
-             "chance, which is a local, decision-level statement and nothing more. It does not "
+             "chance where the test separates them, which is a local, decision-level statement "
+             "and nothing more. It does not "
              "repair the global ranking, and we do not present it as if it did.")
     if attr_base:
         margins = []
@@ -1511,6 +1515,24 @@ def main() -> None:
                 continue
             rows.append([DISPLAY[ds]] + [f"{e[k]['mean']:.4f} ± {e[k]['sd']:.4f}"
                                          for k in ("roc_auc", "pr_auc", "tpr_at_fpr_1pct", "ece")])
+        add_table(doc, rows)
+    if attr_base:
+        add_caption(doc, "Table A6. Occlusion drop by ranking (eight-seed mean \u00b1 SD) and paired p-values against local SHAP.")
+        rows = [["Dataset / task", "Local", "Gain", "Permutation", "Random-5",
+                 "p vs gain", "p vs perm", "p vs random"]]
+        for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+            for t in ["binary", "multiclass"]:
+                e = attr_base.get(ds, {}).get(t)
+                if not e:
+                    continue
+                def cell(name):
+                    v = e[f"{name}_mean_probability_drop"]
+                    return f"{v['mean']:.4f} \u00b1 {v['sd']:.4f}"
+                rows.append([f"{DISPLAY[ds]} {'binary' if t == 'binary' else 'multi-class'}",
+                             cell("local"), cell("gain"), cell("permutation"), cell("random"),
+                             f"{e['local_vs_gain']['p']:.4f}",
+                             f"{e['local_vs_permutation']['p']:.4f}",
+                             f"{e['local_vs_random']['p']:.4f}"])
         add_table(doc, rows)
     doc.add_heading("References", level=1)
     references = [
