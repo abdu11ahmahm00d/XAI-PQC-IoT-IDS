@@ -623,7 +623,11 @@ def main() -> None:
          "For each "
          "LightGBM model we predict on the test set, keep predicted alerts only, and sample 200 of "
          "them uniformly without replacement under the master seed, so the same alerts feed every "
-         "cost measurement.")
+         "cost measurement. Inference appears in three places with three protocols: Table 3 uses "
+         "the harness benchmark over the full test set, Table 5 uses this cost protocol on 200 "
+         "alerts, and Section 5.7 uses the alert protocol's own sender and receiver clock. They "
+         "are not interchangeable, and the ratios in each table are computed within its own "
+         "protocol.")
     para(doc,
          "Two TreeSHAP quantities are recorded. The first is the cost of one shap_values call on "
          "the K-class booster, divided by the number of alerts. That call returns one attribution "
@@ -955,15 +959,16 @@ def main() -> None:
                "all-class cost).")
 
     para(doc,
-         "Batching matters. Re-timed one alert at a time with the same slices in one session, the "
-         "alerted-class call costs 13.4 ms per alert on ToN-IoT, 33.8 on UNSW-NB15 and 17.2 on "
-         "Edge-IIoTset, 10.6 to 10.7 times the batched cost measured in that same session (not "
-         "Table 5's, which comes from a different session); the all-class call is 5.4 to 11.2 "
-         "times costlier per alert when called one row at a time. The reported per-alert costs "
-         "therefore assume alerts are explained in batches, and a deployment that explains each "
-         "alert on arrival pays the single-sample cost. Batching is a real design lever, not an "
-         "accounting detail. Batching also adds queue delay, which these per-alert figures do not "
-         "count.")
+         "Batching matters, and how much depends on the session. Re-timed one alert at a time "
+         "with the same slices, the alerted-class call costs 14.8 ms per alert on ToN-IoT "
+         "(p50 14.7, p95 14.9), 41.3 on UNSW-NB15 (40.9, 47.8) and 23.4 on Edge-IIoTset "
+         "(23.4, 24.2) in the second session, 5.3 to 7.4 times the batched cost; the first "
+         "session gave 10.6 to 10.7 times. The ratio itself is load-dependent, so the batching "
+         "penalty is at least fivefold and was tenfold in one session, and Table 5's absolutes "
+         "come from yet another session. The reported per-alert costs therefore assume alerts are "
+         "explained in batches, and a deployment that explains each alert on arrival pays the "
+         "single-sample cost. Batching is a real design lever, not an accounting detail, and it "
+         "adds queue delay that these per-alert figures do not count.")
     doc.add_heading("5.4. Global attributions", level=2)
     para(doc,
          "Fig. 5 summarises global mean |SHAP| for multi-class LightGBM on all three datasets. "

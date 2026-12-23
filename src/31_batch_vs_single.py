@@ -23,8 +23,8 @@ from adapters import get_adapter  # noqa: E402
 import harness as H  # noqa: E402
 
 N_ALERTS = 200
-REPEATS = 3
-OUT = H.ROOT / "results" / "batch_vs_single.json"
+REPEATS = 5
+OUT = H.ROOT / "results" / "batch_vs_single_v2.json"
 
 
 def load_cost_module():
@@ -35,14 +35,16 @@ def load_cost_module():
     return module
 
 
-def time_batch(fn, repeats: int = REPEATS) -> float:
+def time_batch(fn, repeats: int = REPEATS) -> dict:
     fn()
     times = []
     for _ in range(repeats):
         t0 = time.perf_counter()
         fn()
         times.append(time.perf_counter() - t0)
-    return float(np.mean(times))
+    a = np.asarray(times)
+    return {"mean": float(a.mean()), "p50": float(np.median(a)),
+            "p95": float(np.percentile(a, 95)), "sd": float(a.std(ddof=1)) if len(a) > 1 else 0.0}
 
 
 def main() -> None:
@@ -71,27 +73,31 @@ def main() -> None:
             # All-class call.
             ex_all = shap.TreeExplainer(booster, feature_perturbation="tree_path_dependent")
             ex_all.shap_values(X.iloc[:5])
-            batch_all = time_batch(lambda: ex_all.shap_values(X)) / n * 1000
-            single_all = time_batch(lambda: [ex_all.shap_values(X.iloc[i:i + 1]) for i in range(n)]) / n * 1000
+            def ms(st):
+                return {k: round(v / n * 1000, 4) for k, v in st.items()}
+
+            batch_all = ms(time_batch(lambda: ex_all.shap_values(X)))
+            single_all = ms(time_batch(lambda: [ex_all.shap_values(X.iloc[i:i + 1]) for i in range(n)]))
 
             # One-output slice for the most frequent predicted class.
             entry = {"n_alerts": n, "n_classes": int(n_classes),
-                     "all_batch_ms": round(batch_all, 4),
-                     "all_single_ms": round(single_all, 4)}
+                     "all_batch_ms": batch_all, "all_single_ms": single_all}
             if n_classes > 1:
                 pred = np.asarray(model.predict(X)).astype(int)
                 cls = int(np.bincount(pred, minlength=n_classes).argmax())
                 sliced = cost19.slice_booster(booster, n_classes, cls)
                 ex_slice = shap.TreeExplainer(sliced, feature_perturbation="tree_path_dependent")
                 ex_slice.shap_values(X.iloc[:5])
-                batch_pred = time_batch(lambda: ex_slice.shap_values(X)) / n * 1000
-                single_pred = time_batch(lambda: [ex_slice.shap_values(X.iloc[i:i + 1]) for i in range(n)]) / n * 1000
+                batch_pred = ms(time_batch(lambda: ex_slice.shap_values(X)))
+                single_pred = ms(time_batch(lambda: [ex_slice.shap_values(X.iloc[i:i + 1]) for i in range(n)]))
                 entry.update({"slice_class": cls,
-                              "pred_batch_ms": round(batch_pred, 4),
-                              "pred_single_ms": round(single_pred, 4)})
+                              "pred_batch_ms": batch_pred,
+                              "pred_single_ms": single_pred})
             out.setdefault(ds, {})[task] = entry
-            print(f"{ds} {task}: all batch {batch_all:.3f} single {single_all:.3f} ms/alert"
-                  + (f"; slice batch {entry['pred_batch_ms']:.3f} single {entry['pred_single_ms']:.3f}"
+            print(f"{ds} {task}: all batch {batch_all['mean']:.3f} single {single_all['mean']:.3f} ms/alert"
+                  + (f"; slice batch {entry['pred_batch_ms']['mean']:.3f} "
+                     f"single {entry['pred_single_ms']['mean']:.3f} "
+                     f"(p50 {entry['pred_single_ms']['p50']:.3f}, p95 {entry['pred_single_ms']['p95']:.3f})"
                      if "pred_batch_ms" in entry else ""), flush=True)
     OUT.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"wrote {OUT}")
