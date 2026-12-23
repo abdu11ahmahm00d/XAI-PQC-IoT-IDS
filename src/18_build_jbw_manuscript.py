@@ -543,6 +543,12 @@ def main() -> None:
          "0.000, 0.013 and 0.275 (results/near_duplicate.json). The grouped results therefore "
          "remove exact leakage only and remain an upper bound against a near-duplicate-aware "
          "split, which is why we do not claim that all duplicate leakage is gone.")
+    para(doc,
+         "Treating the coded categoricals as native LightGBM categoricals rather than ordered "
+         "codes changes multi-class macro-F1 by at most 0.001 (UNSW-NB15 0.6290 to 0.6280; "
+         "ToN-IoT and Edge-IIoTset unchanged), but on UNSW-NB15 it changes two of the five top "
+         "global SHAP features, so that ranking is encoding-sensitive. The reported models keep "
+         "the ordinal encoding of the frozen plan.")
     doc.add_heading("4.3. Learning models and frozen hyperparameters", level=2)
     add_caption(doc, "Table 2. Frozen hyperparameters.")
     add_table(doc, [

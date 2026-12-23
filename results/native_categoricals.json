@@ -1,0 +1,65 @@
+{
+  "ton_iot": {
+    "n_categoricals": 14,
+    "macro_f1_ordinal": 0.8191,
+    "macro_f1_native": 0.8192,
+    "delta": 0.0,
+    "top5_overlap": 1.0,
+    "top5_ordinal": [
+      "src_ip_bytes",
+      "conn_state",
+      "duration",
+      "src_bytes",
+      "src_pkts"
+    ],
+    "top5_native": [
+      "src_ip_bytes",
+      "conn_state",
+      "duration",
+      "src_bytes",
+      "src_pkts"
+    ]
+  },
+  "unsw_nb15": {
+    "n_categoricals": 3,
+    "macro_f1_ordinal": 0.629,
+    "macro_f1_native": 0.628,
+    "delta": -0.001,
+    "top5_overlap": 0.6,
+    "top5_ordinal": [
+      "sttl",
+      "service",
+      "smean",
+      "sbytes",
+      "dbytes"
+    ],
+    "top5_native": [
+      "sttl",
+      "proto",
+      "sbytes",
+      "service",
+      "ct_state_ttl"
+    ]
+  },
+  "edge_iiot": {
+    "n_categoricals": 0,
+    "macro_f1_ordinal": 0.8495,
+    "macro_f1_native": 0.8495,
+    "delta": 0.0,
+    "top5_overlap": 1.0,
+    "top5_ordinal": [
+      "tcp.checksum",
+      "tcp.ack",
+      "tcp.len",
+      "icmp.checksum",
+      "tcp.flags"
+    ],
+    "top5_native": [
+      "tcp.checksum",
+      "tcp.ack",
+      "tcp.len",
+      "icmp.checksum",
+      "tcp.flags"
+    ]
+  }
+}
