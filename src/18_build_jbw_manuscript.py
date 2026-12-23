@@ -160,6 +160,9 @@ def main() -> None:
     flow_cost = load(root / "flow_cost.json") if (root / "flow_cost.json").exists() else {}
     mlp = load(root / "mlp_baseline_findings.json") if (root / "mlp_baseline_findings.json").exists() else {}
     ledger = load(root / "feature_ledger.json") if (root / "feature_ledger.json").exists() else {}
+    op = {}
+    if (root / "research_strengthening_findings.json").exists():
+        op = load(root / "research_strengthening_findings.json").get("binary_operational", {})
     attr_base = load(root / "attribution_baselines_findings.json") if (root / "attribution_baselines_findings.json").exists() else {}
     inter = load(root / "interventional_shap.json") if (root / "interventional_shap.json").exists() else {}
     rf_cost = {}
@@ -916,7 +919,7 @@ def main() -> None:
 
     add_caption(doc, "Table 5. TreeSHAP cost (LightGBM; up to 200 alerts; eight-seed mean \u00b1 SD). "
                       "Alerted class = the one attribution an alert needs; all classes = one "
-                      "shap_values call on the K-class booster. Alert share is the fraction of test flows flagged; ms / 1k flows is the alerted-class cost times that share.")
+                      "shap_values call on the K-class booster. Alert share is the fraction of test flows flagged; ms / 1k flows is the alerted-class cost times that share. The inference ratios are means of per-seed ratios, not ratios of the table means.")
     add_table(doc, [
         ["Dataset", "Task", "K", "Inference (ms)", "Alerted (ms/alert)", "All (ms/alert)",
          "\u00d7 inference (alerted)", "\u00d7 inference (all)", "Alert share", "Alerted ms / 1k flows"],
@@ -933,9 +936,10 @@ def main() -> None:
                "all-class cost).")
 
     para(doc,
-         "Batching matters. Re-timed one alert at a time with the same slices, the alerted-class "
-         "call costs 13.4 ms per alert on ToN-IoT, 33.8 on UNSW-NB15 and 17.2 on Edge-IIoTset, "
-         "10.6 to 10.7 times the batch quotient in Table 5; the all-class call is 5.4 to 11.2 "
+         "Batching matters. Re-timed one alert at a time with the same slices in one session, the "
+         "alerted-class call costs 13.4 ms per alert on ToN-IoT, 33.8 on UNSW-NB15 and 17.2 on "
+         "Edge-IIoTset, 10.6 to 10.7 times the batched cost measured in that same session (not "
+         "Table 5's, which comes from a different session); the all-class call is 5.4 to 11.2 "
          "times costlier per alert when called one row at a time. The reported per-alert costs "
          "therefore assume alerts are explained in batches, and a deployment that explains each "
          "alert on arrival pays the single-sample cost. Batching is a real design lever, not an "
@@ -1286,8 +1290,9 @@ def main() -> None:
          "weighted F1 (0.8186) is why macro and per-class reporting are both necessary here. "
          "Seed-averaged confusions show that backdoor and analysis are both absorbed mainly into "
          "denial of service (47.2% each, recalls 0.454 and 0.099), while denial of service leaks "
-         "into backdoor (18.0%) and exploits (10.1%) at recall 0.668; that is a one-way pull into "
-         "the dos class rather than a mutual triangle, and it points to overlapping flow profiles "
+         "into backdoor (18.0%) and exploits (10.1%) at recall 0.668; backdoor and denial of "
+         "service are therefore mutually confused, while analysis is pulled only toward denial of "
+         "service. That points to overlapping flow profiles "
          "rather than a single rare-class effect. A similar within-dataset pattern appears on "
          "Edge-IIoTset, where fingerprinting recall is 0.753 but F1 is only 0.336 \u00b1 0.015, "
          "because its alerts are split across port_scanning (13.7%) and ddos_http (9.8%) while "
@@ -1468,6 +1473,17 @@ def main() -> None:
         para(doc, "UNSW-NB15 has no duplicate rows at the raw level, so its row count equals the "
                   "train+test union; ToN-IoT drops 20,569 rows and Edge-IIoTset 814. The full kept "
                   "field lists are in results/feature_ledger.json.")
+    if op:
+        add_caption(doc, "Table A5. Binary operational metrics (LightGBM; eight-seed mean ± SD; "
+                         "ECE uses ten equal-width probability bins).")
+        rows = [["Dataset", "ROC AUC", "PR AUC", "TPR@1% FPR", "ECE"]]
+        for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+            e = op.get(ds)
+            if not e:
+                continue
+            rows.append([DISPLAY[ds]] + [f"{e[k]['mean']:.4f} ± {e[k]['sd']:.4f}"
+                                         for k in ("roc_auc", "pr_auc", "tpr_at_fpr_1pct", "ece")])
+        add_table(doc, rows)
     doc.add_heading("References", level=1)
     references = [
         "[1] G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, T.-Y. Liu, LightGBM: A highly efficient gradient boosting decision tree, Advances in Neural Information Processing Systems 30 (2017) 3146\u20133154.",
