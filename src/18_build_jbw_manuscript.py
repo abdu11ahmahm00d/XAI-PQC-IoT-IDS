@@ -682,7 +682,7 @@ def main() -> None:
          "ML-KEM-512/768/1024 and ML-DSA-44/65/87. The native backend is the OpenSSL 3.5.5 "
          "provider inside libcrypto (MSYS2 x86-64 build, gcc -O2, -march=nocona), called one-shot "
          "through ctypes EVP_DigestSign, EVP_DigestVerify, EVP_PKEY_encapsulate and "
-         "EVP_PKEY_decapsulate. Each operation is timed individually over 500 iterations after 30 "
+         "EVP_PKEY_decapsulate. Each operation is timed individually over 1,000 iterations after 30 "
          "warmups, and we report the mean, SD, median, p95, minimum and maximum, because ML-DSA "
          "signing is rejection-sampled and heavy-tailed. ECDH-P256 and ECDSA-P256 comparators use "
          "cryptography 50.0.1, which is itself OpenSSL-backed, so the fair "
@@ -1145,11 +1145,11 @@ def main() -> None:
                "Fig. 7. Public-key, ciphertext and signature sizes for ML-KEM and ML-DSA parameter sets.")
     add_figure(doc, FIG / "fig_pqc_latency_all.png",
                "Fig. 8. Primary post-quantum operation (encapsulation for ML-KEM, signing for "
-               "ML-DSA) on the portable and native backends, log scale (500 iterations after "
+               "ML-DSA) on the portable and native backends, log scale (1,000 iterations after "
                "warmup). Verify, decapsulate and classical baselines are in Table 7.")
     if len(bench) and nat is not None:
-        add_caption(doc, "Table 7. Component microbenchmarks on one host PC (500 iterations after "
-                         "30 warmups; operation time is mean \u00b1 SD).")
+        add_caption(doc, "Table 7. Component microbenchmarks on one host PC (1,000 iterations after "
+                         "30 warmups; operation time is mean \u00b1 SD, with the native median and p95 in parentheses where recorded).")
         rows = [["Algorithm", "Backend", "PubKey (B)", "CT/Sig (B)", "Keygen (ms)",
                  "Sign/Encaps (ms)", "Verify/Decaps (ms)"]]
         py_to_native = {
@@ -1182,7 +1182,7 @@ def main() -> None:
                 n = nat.loc[nalg]
                 rows.append([nalg, "OpenSSL 3.5.5 (native)", str(int(n["public_key_bytes"])),
                              size_of(n, nalg), msd(n["keygen_mean_ms"], None),
-                             msd(n["op_mean_ms"], n["op_sd_ms"]),
+                             msd(n["op_mean_ms"], n["op_sd_ms"]) + (f" (med {n['op_median_ms']:.3f}, p95 {n['op_p95_ms']:.3f})" if pd.notna(n.get("op_median_ms")) else ""),
                              msd(n["op2_mean_ms"], n["op2_sd_ms"])])
         for alg, label in (("ECDH_P256", "ECDH-P256"), ("ECDSA_P256", "ECDSA-P256")):
             if alg not in bench.index:
