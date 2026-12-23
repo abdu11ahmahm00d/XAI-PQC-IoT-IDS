@@ -198,3 +198,8 @@ Fix list item 2: the component benchmark used 500 iterations. The 500-iteration 
 Result: portable ML-DSA-44 sign 12.44 ms unchanged in order, native ML-DSA-44 sign 0.94 +/- 0.65 ms (median 0.72, p95 2.23), verify 0.17 ms; ML-KEM-768 encaps 0.11 ms, decaps 0.06 ms. The paired path is now portable 10.89 ms, native 1.32 ms, classical 0.24 ms per alert (portable/native 8.25x, portable/classical 45.8x, native/classical 5.55x). Because the absolute values move between sessions, Sections 6.4 and 7 now state the sign ordering and the ratio rather than a specific portable signing millisecond value. Section 5.3 also now says the alerted-class multi/binary ratios (0.64-1.06) sit below the tree-count ratio (1.33), and gives the per-1,000-trees cost (4.7-15.9 ms).
 
 DOCX/PDF rebuilt: 24 pages; cold read updated.
+
+
+## 23 Dec 2026 - Reference check completed
+
+Follow-up: references 5, 6 and 14 were then verified through their DOI landing pages (IEEE 10.1109/TCE.2025.3569904, Nature 10.1038/s41598-026-76310-5, PeerJ 10.7717/peerj-cs.3502); all three match the manuscript as supplied. Reference 13 was corrected to PMLR 119:5491-5500 in the previous commit. T-065 is closed.
