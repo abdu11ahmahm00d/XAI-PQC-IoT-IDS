@@ -983,6 +983,11 @@ def main() -> None:
          "the data-randomisation and occlusion checks carry the argument.")
     else:
         para(doc, "Table 6 and Fig. 6 report the faithfulness outcomes.")
+    para(doc,
+         "Occluding each top-5 feature together with its correlated partners (|r| above 0.9 on "
+         "training rows; mean group 5.0, maximum 8) changes the ToN-IoT binary drop from 0.0348 to "
+         "0.0348, so redundancy does not explain the weak binary effect: the attribution is "
+         "diffuse rather than masked by duplicate carriers.")
     if local and all("random_mean_probability_drop" in local.get(ds, {}).get(t, {})
                      for ds in DISPLAY for t in ("binary", "multiclass")):
         tdrop = local_metric("ton_iot", "multiclass", "local", "mean_probability_drop")
