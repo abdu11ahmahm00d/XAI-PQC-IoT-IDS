@@ -1,0 +1,17 @@
+{
+  "ton_iot": {
+    "n_classes": 10,
+    "n_rows": 50,
+    "max_abs_diff": 0.0
+  },
+  "unsw_nb15": {
+    "n_classes": 10,
+    "n_rows": 50,
+    "max_abs_diff": 0.0
+  },
+  "edge_iiot": {
+    "n_classes": 15,
+    "n_rows": 50,
+    "max_abs_diff": 0.0
+  }
+}

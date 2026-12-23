@@ -626,7 +626,9 @@ def main() -> None:
          "softmax, with one tree per class per iteration, so we build a one-output slice of the "
          "same ensemble by keeping "
          "every K-th tree and setting num_class = 1; on a synthetic check the slice reproduced the "
-         "full model's SHAP values for that class exactly (maximum absolute difference 0.0). The "
+         "full model's SHAP values for that class exactly (maximum absolute difference 0.0), and "
+         "the same holds on the saved multi-class models of all three datasets (50 rows, every "
+         "class, results/slice_equivalence.json). The "
          "slice explains the class logit, not the margin against the runner-up class, which is why "
          "Section 5.5 reports per-alert top-5 overlap with the global ranking as the local "
          "relevance check. Each "
@@ -851,7 +853,9 @@ def main() -> None:
          "flags, the multi-class alerted-class cost is 1.6 to 3.4 s against 23.7 to 37.0 s for "
          "the all-class call. Those shares (61% to 86%) are properties of the attack-heavy test "
          "splits, not deployment base rates; the cost per flow scales with the share, so sparser "
-         "attack traffic pays proportionally less per flow.")
+         "attack traffic pays proportionally less per flow. At a deployment-like 1% to 5% attack "
+         "prevalence, using the measured TPR at 1% FPR, the alerted-class cost falls to roughly 35 "
+         "to 275 ms per 1,000 flows, an order of magnitude below the attack-heavy test mix.")
     para(doc,
          "H3 was registered as a class-count claim across datasets, and as registered it is not "
          "supported. An exploratory within-dataset analysis, added after the result, looks at the multi-class to binary "
@@ -943,7 +947,8 @@ def main() -> None:
          "times costlier per alert when called one row at a time. The reported per-alert costs "
          "therefore assume alerts are explained in batches, and a deployment that explains each "
          "alert on arrival pays the single-sample cost. Batching is a real design lever, not an "
-         "accounting detail.")
+         "accounting detail. Batching also adds queue delay, which these per-alert figures do not "
+         "count.")
     doc.add_heading("5.4. Global attributions", level=2)
     para(doc,
          "Fig. 5 summarises global mean |SHAP| for multi-class LightGBM on all three datasets. "
@@ -1275,7 +1280,10 @@ def main() -> None:
          "The MLP reference adds a neural point to that trade-off: at 0.1 MB it is the smallest "
          "model measured, competitive on binary tasks and well behind on multi-class, which says "
          "the multi-class gap is reported as measured. "
-         "The pipeline is model-agnostic; the choice of booster is a deployment decision. LightGBM "
+         "The pipeline is model-agnostic; the choice of booster is a deployment decision. We keep "
+         "LightGBM as the primary learner because its one-vs-rest tree layout supports the "
+         "alert-scoped one-output slice that Section 4.5 validates; the forest's shared trees have "
+         "no such slice, which is why its explanation is measured all-class only. LightGBM "
          "is also not a measured replacement for the deep post-quantum detector of [5]: no deep "
          "model was trained here, and the two settings differ in feature representation. "
          "Multi-class Random Forest inference is faster per sample on all three datasets, so the "
