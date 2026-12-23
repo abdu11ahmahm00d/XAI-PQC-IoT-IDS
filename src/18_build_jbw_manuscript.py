@@ -544,6 +544,14 @@ def main() -> None:
          "remove exact leakage only and remain an upper bound against a near-duplicate-aware "
          "split, which is why we do not claim that all duplicate leakage is gone.")
     para(doc,
+         "Class shares are approximate too. On the same groups, a StratifiedGroupKFold "
+         "assignment keeps each class within 0.000 to 0.105 of its overall share, against 0.281 "
+         "to 0.827 for the greedy class-balanced assignment used here (worst classes: Edge-IIoTset "
+         "ransomware, UNSW-NB15 exploits, ToN-IoT injection). The greedy version was chosen because "
+         "it runs in seconds rather than tens of seconds and is recomputed by every downstream "
+         "script; Table A2 discloses the realised per-class fractions, and a switch to the library "
+         "assignment would be a full rerun.")
+    para(doc,
          "Treating the coded categoricals as native LightGBM categoricals rather than ordered "
          "codes changes multi-class macro-F1 by at most 0.001 (UNSW-NB15 0.6290 to 0.6280; "
          "ToN-IoT and Edge-IIoTset unchanged), but on UNSW-NB15 it changes two of the five top "
@@ -1406,16 +1414,19 @@ def main() -> None:
              "20% because a group is indivisible; the table keeps that deviation visible.")
         add_caption(doc, "Table A2. Realised test fraction per class under the grouped split "
                          "(eight-seed mean [min, max]).")
-        rows = [["Dataset", "Class", "Test fraction"]]
+        rows = [["Dataset", "Class", "Test fraction", "Rows", "Train (mean)"]]
         for ds, disp in [("ton_iot", "ToN-IoT"), ("unsw_nb15", "UNSW-NB15"),
                          ("edge_iiot", "Edge-IIoTset")]:
             if ds not in class_frac:
                 continue
             for cls, v in sorted(class_frac[ds]["classes"].items(),
                                  key=lambda kv: kv[1]["test_fraction_mean"]):
+                total = int(v["total_rows"])
+                train = int(round(total * (1 - v["test_fraction_mean"])))
                 rows.append([disp, labels.get(cls, cls.replace("_", " ")),
                              f"{v['test_fraction_mean']:.3f} "
-                             f"[{v['test_fraction_min']:.3f}, {v['test_fraction_max']:.3f}]"])
+                             f"[{v['test_fraction_min']:.3f}, {v['test_fraction_max']:.3f}]",
+                             str(total), str(train)])
         add_table(doc, rows)
     doc.add_heading("Appendix B. Learner specifications", level=1)
     add_caption(doc, "Table A3. Every learner setting used in the reported runs.")

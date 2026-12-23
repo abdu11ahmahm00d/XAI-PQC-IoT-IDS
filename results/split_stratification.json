@@ -1,0 +1,108 @@
+{
+  "ton_iot": {
+    "n_groups": 10,
+    "test_fraction": 0.203,
+    "greedy_max_abs_deviation": 0.4114,
+    "sgkf_max_abs_deviation": 0.1049,
+    "greedy_worst_class": "injection",
+    "sgkf_worst_class": "scanning",
+    "greedy_shares": {
+      "backdoor": 0.484,
+      "ddos": 0.0,
+      "dos": 0.0,
+      "injection": 0.516,
+      "mitm": 0.0,
+      "normal": 0.0,
+      "password": 0.0,
+      "ransomware": 0.0,
+      "scanning": 0.0,
+      "xss": 0.0
+    },
+    "sgkf_shares": {
+      "backdoor": 0.102,
+      "ddos": 0.109,
+      "dos": 0.104,
+      "injection": 0.109,
+      "mitm": 0.006,
+      "normal": 0.23,
+      "password": 0.109,
+      "ransomware": 0.081,
+      "scanning": 0.0,
+      "xss": 0.15
+    }
+  },
+  "unsw_nb15": {
+    "n_groups": 10,
+    "test_fraction": 0.1728,
+    "greedy_max_abs_deviation": 0.8272,
+    "sgkf_max_abs_deviation": 0.0,
+    "greedy_worst_class": "exploits",
+    "sgkf_worst_class": "worms",
+    "greedy_shares": {
+      "analysis": 0.0,
+      "backdoor": 0.0,
+      "dos": 0.0,
+      "exploits": 1.0,
+      "fuzzers": 0.0,
+      "generic": 0.0,
+      "normal": 0.0,
+      "reconnaissance": 0.0,
+      "shellcode": 0.0,
+      "worms": 0.0
+    },
+    "sgkf_shares": {
+      "analysis": 0.01,
+      "backdoor": 0.009,
+      "dos": 0.063,
+      "exploits": 0.173,
+      "fuzzers": 0.094,
+      "generic": 0.228,
+      "normal": 0.361,
+      "reconnaissance": 0.054,
+      "shellcode": 0.006,
+      "worms": 0.001
+    }
+  },
+  "edge_iiot": {
+    "n_groups": 15,
+    "test_fraction": 0.1985,
+    "greedy_max_abs_deviation": 0.281,
+    "sgkf_max_abs_deviation": 0.0,
+    "greedy_worst_class": "ransomware",
+    "sgkf_worst_class": "sql_injection",
+    "greedy_shares": {
+      "backdoor": 0.0,
+      "ddos_http": 0.0,
+      "ddos_icmp": 0.0,
+      "ddos_tcp": 0.329,
+      "ddos_udp": 0.0,
+      "fingerprinting": 0.0,
+      "mitm": 0.0,
+      "normal": 0.0,
+      "password": 0.321,
+      "port_scanning": 0.0,
+      "ransomware": 0.351,
+      "sql_injection": 0.0,
+      "uploading": 0.0,
+      "vulnerability_scanner": 0.0,
+      "xss": 0.0
+    },
+    "sgkf_shares": {
+      "backdoor": 0.065,
+      "ddos_http": 0.067,
+      "ddos_icmp": 0.09,
+      "ddos_tcp": 0.065,
+      "ddos_udp": 0.092,
+      "fingerprinting": 0.006,
+      "mitm": 0.003,
+      "normal": 0.155,
+      "password": 0.064,
+      "port_scanning": 0.064,
+      "ransomware": 0.07,
+      "sql_injection": 0.066,
+      "uploading": 0.065,
+      "vulnerability_scanner": 0.064,
+      "xss": 0.064
+    }
+  }
+}
