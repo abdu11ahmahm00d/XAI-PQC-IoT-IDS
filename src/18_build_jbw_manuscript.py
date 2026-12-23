@@ -159,6 +159,7 @@ def main() -> None:
     class_frac = load(root / "grouped_split_class_fractions.json") if (root / "grouped_split_class_fractions.json").exists() else {}
     flow_cost = load(root / "flow_cost.json") if (root / "flow_cost.json").exists() else {}
     mlp = load(root / "mlp_baseline_findings.json") if (root / "mlp_baseline_findings.json").exists() else {}
+    ledger = load(root / "feature_ledger.json") if (root / "feature_ledger.json").exists() else {}
     attr_base = load(root / "attribution_baselines_findings.json") if (root / "attribution_baselines_findings.json").exists() else {}
     inter = load(root / "interventional_shap.json") if (root / "interventional_shap.json").exists() else {}
     rf_cost = {}
@@ -1407,6 +1408,19 @@ def main() -> None:
            ["ExtraTrees", "max_depth 12; min_samples_leaf 2; remaining settings as Random Forest"],
            ["XGBoost", "max_depth 6; n_estimators 300 binary / 400 multi-class; learning_rate 0.05; tree_method hist"],
            ["MLP", "one hidden layer of 64 units; batch_size 1024; max_iter 200; standardised inputs; early stopping"]])
+    if ledger:
+        add_caption(doc, "Table A4. Fields kept and dropped per dataset, as executed (src/39_feature_ledger.py).")
+        rows = [["Dataset", "Raw rows", "After dedupe", "Kept", "Dropped", "Dropped fields"]]
+        for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+            e = ledger.get(ds)
+            if not e:
+                continue
+            rows.append([e["display"], str(e["raw_rows"]), str(e["rows_after_dedupe"]),
+                         str(e["n_kept"]), str(e["n_dropped"]), ", ".join(e["dropped"])])
+        add_table(doc, rows)
+        para(doc, "UNSW-NB15 has no duplicate rows at the raw level, so its row count equals the "
+                  "train+test union; ToN-IoT drops 20,569 rows and Edge-IIoTset 814. The full kept "
+                  "field lists are in results/feature_ledger.json.")
     doc.add_heading("References", level=1)
     references = [
         "[1] G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, T.-Y. Liu, LightGBM: A highly efficient gradient boosting decision tree, Advances in Neural Information Processing Systems 30 (2017) 3146\u20133154.",
