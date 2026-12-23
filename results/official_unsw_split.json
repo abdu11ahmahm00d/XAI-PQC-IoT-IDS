@@ -1,0 +1,13 @@
+{
+  "n_train": 175341,
+  "n_test": 82332,
+  "note": "official UNSW-NB15 partition; encoders fitted on its training file",
+  "binary": {
+    "macro_f1": 0.9036,
+    "primary_f1": 0.9193
+  },
+  "multiclass": {
+    "macro_f1": 0.5241,
+    "primary_f1": 0.5241
+  }
+}

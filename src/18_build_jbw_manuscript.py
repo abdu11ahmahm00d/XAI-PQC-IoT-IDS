@@ -504,7 +504,11 @@ def main() -> None:
     para(doc,
          "UNSW-NB15. Train and test CSVs are concatenated, deduplicated on the union and re-split. "
          "Attack-category spellings are normalised and polarity checks enforce that normal rows "
-         "carry binary label 0.")
+         "carry binary label 0. The registry records each raw file's SHA-256 and row count, so a "
+         "mirror copy can be checked against it. On the authors' official train/test partition, "
+         "with encoders fitted on the training file only, the same LightGBM reaches binary "
+         "macro-F1 0.904 (F1 0.919) and multi-class 0.524, below the re-split values (0.942 and "
+         "0.624), so re-splitting is more optimistic than the official partition.")
     para(doc,
          "Edge-IIoTset. The ML-ready CSV has host, port, URI, payload and topic identifiers "
          "removed, and binary polarity is verified against normal attack types.")
@@ -888,8 +892,11 @@ def main() -> None:
          "across the eight seeds (mean 27.5, SD 2.3), while its alerted-class cost ranges only "
          "from 1.74 to 2.12 ms; on UNSW-NB15 the all-class spread is far wider (40.6 to 71.7 ms) "
          "than the alerted-class one (3.82 to 6.70 ms). The all-class number is what varies with "
-         "tree geometry; the alert path is stable. A single mean \u00b1 SD would suggest an "
-         "instability of the path that the per-seed numbers do not show. On one thread, "
+         "tree geometry; the alerted-class spread is much smaller but not negligible (UNSW-NB15 "
+         "ranges 1.75-fold, and ToN-IoT binary has an SD near 31 percent), and with session noise "
+         "of about 30 percent on this host the two cannot be separated in one session. A single "
+         "mean \u00b1 SD would hide the difference: there is no "
+         "single figure for both columns, which is why both are reported. On one thread, "
          "alerted-class explanation sustains 198 to 534 alerts per second and uses 2 to 5 percent "
          "of a core at 10 alerts per second; all-class attribution sustains 18 to 36 alerts per "
          "second and uses 27 to 54 percent. ML-DSA-44 signing at 12 to 16 ms on the software backend caps a core "
@@ -1250,9 +1257,9 @@ def main() -> None:
         if npath:
             add_caption(doc, "Table 9. Paired authentication path on identical envelopes "
                              "(500 alerts, one session, backend order alternated; ms per alert). "
-                             "Totals include canonicalisation and the gateway's schema and "
-                             "allow-list checks, so the component columns do not sum exactly.")
-            rows9 = [["Backend", "Sign", "Verify", "Encrypt", "Decrypt", "Total", "vs classical"]]
+                             "The total is the sum of the columns; session establishment is "
+                             "excluded because it happens once per node session.")
+            rows9 = [["Backend", "Canon", "Sign", "Verify", "Encrypt", "Decrypt", "Total", "vs classical"]]
             ratio_key = {"portable_pqc": "portable_over_classical_total",
                          "native_pqc": "native_over_classical_total"}
             for key, label in (("portable_pqc", "Portable PQC (pqcrypto 1.0.0)"),
@@ -1261,7 +1268,7 @@ def main() -> None:
                 b9 = npath[key]
                 rt = ("1.0" if key == "classical"
                       else f"{nat_ratios.get(ratio_key[key], 0):.1f}")
-                rows9.append([label, f"{b9['sign']['mean']:.3f}", f"{b9['verify']['mean']:.3f}",
+                rows9.append([label, f"{b9['canon']['mean']:.3f}", f"{b9['sign']['mean']:.3f}", f"{b9['verify']['mean']:.3f}",
                               f"{b9['encrypt']['mean']:.3f}", f"{b9['decrypt']['mean']:.3f}",
                               f"{b9['total']['mean']:.3f}", f"{rt}\u00d7"])
             add_table(doc, rows9)
