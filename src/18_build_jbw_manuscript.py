@@ -975,7 +975,12 @@ def main() -> None:
              "Adebayo framing, a failed check. A lower value means the ranking moves with the "
              "labels, which is the behaviour the check asks for but still not proof of faithful "
              "attribution. Neither outcome licenses a behavioural reading, so the global "
-             "attribution result is reported for completeness only.")
+             "attribution result is reported for completeness only. A null reference makes the "
+         "model-randomisation check's limit concrete: on ToN-IoT multi-class the original model's "
+         "\u03c1 against 20 leaf randomisations is 0.987, while independent randomisations agree "
+         "with each other at 0.988 \u00b1 0.004 (5th percentile 0.984). The observed value sits "
+         "inside that null band, so leaf shuffling does not discriminate and we do not rely on it; "
+         "the data-randomisation and occlusion checks carry the argument.")
     else:
         para(doc, "Table 6 and Fig. 6 report the faithfulness outcomes.")
     if local and all("random_mean_probability_drop" in local.get(ds, {}).get(t, {})

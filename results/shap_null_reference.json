@@ -1,0 +1,17 @@
+{
+  "dataset": "ton_iot",
+  "task": "multiclass",
+  "seed": 42,
+  "n_randomisations": 20,
+  "rho_original_vs_randomised": {
+    "mean": 0.9874,
+    "min": 0.9822,
+    "max": 0.9929
+  },
+  "rho_null_between_randomisations": {
+    "mean": 0.9879,
+    "sd": 0.0038,
+    "p05": 0.9835,
+    "max": 0.9947
+  }
+}
