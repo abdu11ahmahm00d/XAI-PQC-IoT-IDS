@@ -496,7 +496,9 @@ def main() -> None:
          "kept: they are protocol and Zeek service labels, not identifiers or port proxies. "
          "Removing both columns changes multi-class macro-F1 by at most 0.012 (UNSW-NB15; "
          "0.001 on ToN-IoT, none on Edge-IIoTset), so they do not carry the dropped port "
-         "information in any way that changes the result. "
+         "information in any way that changes the result. A probe trained on the retained features "
+         "to predict the dropped destination port does no better than the majority class "
+         "(accuracy 0.371 against 0.409), so the port information is not recoverable. "
          "The targets are label "
          "(binary) and type (multi-class).")
     para(doc,
@@ -878,7 +880,9 @@ def main() -> None:
          "and the cheapest one (1.87 ms). Per-tree structure and trees per output, not serialized "
          "size, set the cost. Normalised by trees per output, the alerted-class cost is 4.7 to "
          "15.9 ms per 1,000 trees, so the differences between models are not a tree-count "
-         "artefact.")
+         "artefact. Tree complexity does order them: trees per output times mean leaves times "
+         "mean depth squared is 5.99, 6.36 and 7.14 (x10^6) for Edge-IIoTset, ToN-IoT and "
+         "UNSW-NB15, the same order as the measured all-class costs (26.0, 37.6 and 66.5 ms).")
     para(doc,
          "Aggregates hide the spread. Edge-IIoTset all-class cost ranges from 24.7 to 30.1 ms "
          "across the eight seeds (mean 27.5, SD 2.3), while its alerted-class cost ranges only "
