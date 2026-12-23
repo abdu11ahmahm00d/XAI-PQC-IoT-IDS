@@ -518,7 +518,8 @@ def main() -> None:
          "rows that differed only in IP or port can collapse to the same feature vector after the "
          "drops. A single-feature AUC sentinel monitors every feature, numeric and encoded "
          "categorical, and a duplicate probe reports any test row whose feature vector also "
-         "occurs in training.")
+         "occurs in training. The sentinel warns when a feature's single-feature AUC exceeds "
+         "0.995, and the probe when more than 0.5% of test rows have a train twin.")
     para(doc,
          "The group key is a stable hash of the cleaned feature values before imputation and "
          "encoding, so a test row cannot share a feature vector with a training row. The split "
@@ -535,6 +536,13 @@ def main() -> None:
          "fewer conflicting-label twins straddling the boundary; the ToN-IoT fall is the duplicate "
          "memorisation the random split allowed. On Edge-IIoTset binary the forest leads "
          "LightGBM under both splits, so that lead is not an inflation artefact.")
+    para(doc,
+         "Exact grouping is not near-duplicate grouping. In standardised feature space, 99.9% of "
+         "sampled ToN-IoT test rows and 97.2% of Edge-IIoTset rows have a training neighbour "
+         "within distance 0.1 (UNSW-NB15: 16.3%), with median nearest-neighbour distances of "
+         "0.000, 0.013 and 0.275 (results/near_duplicate.json). The grouped results therefore "
+         "remove exact leakage only and remain an upper bound against a near-duplicate-aware "
+         "split, which is why we do not claim that all duplicate leakage is gone.")
     doc.add_heading("4.3. Learning models and frozen hyperparameters", level=2)
     add_caption(doc, "Table 2. Frozen hyperparameters.")
     add_table(doc, [

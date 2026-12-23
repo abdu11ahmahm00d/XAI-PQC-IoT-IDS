@@ -1,0 +1,32 @@
+{
+  "ton_iot": {
+    "n_query": 2000,
+    "mean_distance": 0.0043,
+    "median_distance": 0.0,
+    "p05_distance": 0.0,
+    "min_distance": 0.0,
+    "fraction_below_0.1": 0.9985,
+    "fraction_below_0.5": 0.9985,
+    "fraction_exact": 0.437
+  },
+  "unsw_nb15": {
+    "n_query": 2000,
+    "mean_distance": 0.3739,
+    "median_distance": 0.2747,
+    "p05_distance": 0.0117,
+    "min_distance": 0.0,
+    "fraction_below_0.1": 0.1625,
+    "fraction_below_0.5": 0.8005,
+    "fraction_exact": 0.0
+  },
+  "edge_iiot": {
+    "n_query": 2000,
+    "mean_distance": 0.0256,
+    "median_distance": 0.0131,
+    "p05_distance": 0.0001,
+    "min_distance": 0.0,
+    "fraction_below_0.1": 0.9715,
+    "fraction_below_0.5": 0.9985,
+    "fraction_exact": 0.0005
+  }
+}
