@@ -1101,7 +1101,7 @@ def main() -> None:
     para(doc,
          f"Table 7 and Figs. 7\u20138 compare the two backends. With the software backend, "
          f"ML-KEM-768 encapsulation takes {pqc_kem768:.3f} ms and ML-DSA-44 signing "
-         f"{pqc_sign:.2f} \u00b1 {pqc_sign_sd:.2f} ms. With the native provider the same operations "
+         f"{pqc_sign:.2f} \u00b1 {pqc_sign_sd:.2f} ms. Signing is heavy-tailed: the software backend's SD is of the same order as its mean, and natively the median is {native_sign_med:.2f} ms with p95 {native_sign_p95:.2f}. With the native provider the same operations "
          f"take {native_kem:.3f} ms and {native_sign:.2f} \u00b1 {native_sign_sd:.2f} ms (median "
          f"{native_sign_med:.2f}, p95 {native_sign_p95:.2f}). Verification costs "
          f"{native_verify:.2f} ms natively, so the native sign/verify ratio is about "
