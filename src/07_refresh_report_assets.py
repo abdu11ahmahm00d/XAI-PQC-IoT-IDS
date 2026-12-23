@@ -85,6 +85,20 @@ def main() -> None:
                        color="black", zorder=5, label="MLP" if key == "ton_iot" else None)
             ax.annotate(disp + " MLP", (e["model_size_mb"], e["macro_f1"]),
                         fontsize=8, xytext=(4, -10), textcoords="offset points")
+    fair_path = RES / "fair_baselines_findings.json"
+    if fair_path.exists():
+        fair = json.loads(fair_path.read_text(encoding="utf-8"))
+        markers = {"RandomForest": "o", "RandomForest-pruned": "s", "ExtraTrees": "^",
+                   "LightGBM": "D", "XGBoost": "v"}
+        for key, disp in DISPLAY.items():
+            entry = fair.get(key, {}).get("multiclass")
+            if not entry:
+                continue
+            for method, vals in entry["models"].items():
+                ax.scatter(vals["model_size_mb"], vals["macro_f1"],
+                           marker=markers.get(method, "x"), s=42, facecolors="none",
+                           edgecolors="0.35", zorder=4,
+                           label=f"{method} (Table 4)" if key == "ton_iot" else None)
     ax.set_xscale("log")
     ax.set_xlabel("Model size (MB, log scale)")
     ax.set_ylabel("Multi-class macro-F1")

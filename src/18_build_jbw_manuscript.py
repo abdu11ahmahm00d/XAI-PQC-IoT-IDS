@@ -831,7 +831,11 @@ def main() -> None:
          "ToN-IoT errors concentrate in cross-site scripting (F1 0.004 \u00b1 0.001) and "
          "ransomware (0.558 \u00b1 0.002), the two classes whose duplicate families dominated the "
          "random split, then the minority man-in-the-middle class (0.745 \u00b1 0.011). Appendix A "
-         "reports per-class F1 for all three datasets.")
+         "reports per-class F1 for all three datasets. Group accounting explains the swing: "
+         "ransomware's 14,735 rows fall into only 260 feature-vector groups (mean 56.7 rows, "
+         "largest 1,402), xss's 15,137 into 8,740 (largest 5,370), while mitm is almost all "
+         "unique (1,039 groups for 1,041 rows). Ninety xss and twelve ransomware groups carry "
+         "conflicting labels, and nine groups contain both classes.")
     add_figure(doc, FIG / "fig_cm_multiclass_lightgbm_8seed.png",
                "Fig. 3. ToN-IoT multi-class LightGBM confusion matrix (eight-seed mean, row-normalised).",
                width=5.0)

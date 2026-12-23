@@ -225,3 +225,27 @@ Insert Fig: `figures/fig_joint_cost_components.png`
 - `results/faithfulness_summary.md` (TreeSHAP sanity checks)
 
 Use these instead of the original single-seed figures. Numbers come from `results/findings_all.json`.
+
+---
+
+## Updated float versions (8 seeds)
+
+- `figures/fig_ids_quality_vs_size_8seed.png`
+- `figures/fig_detect_vs_explain_cost_8seed.png`
+- `figures/shap_global_multiclass_lightgbm_8seed.png`
+- `figures/fig_cm_multiclass_lightgbm_8seed.png`
+- `results/faithfulness_summary.md` (TreeSHAP sanity checks)
+
+Use these instead of the original single-seed figures. Numbers come from `results/findings_all.json`.
+
+---
+
+## Updated float versions (8 seeds)
+
+- `figures/fig_ids_quality_vs_size_8seed.png`
+- `figures/fig_detect_vs_explain_cost_8seed.png`
+- `figures/shap_global_multiclass_lightgbm_8seed.png`
+- `figures/fig_cm_multiclass_lightgbm_8seed.png`
+- `results/faithfulness_summary.md` (TreeSHAP sanity checks)
+
+Use these instead of the original single-seed figures. Numbers come from `results/findings_all.json`.
