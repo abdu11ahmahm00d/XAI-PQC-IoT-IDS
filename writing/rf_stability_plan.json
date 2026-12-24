@@ -1,0 +1,35 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T06:55:56Z",
+  "dataset": "ton_iot",
+  "models": [
+    "RandomForest",
+    "LightGBM"
+  ],
+  "plan_sha256": "7a1b03a4748dc64d5e9112b822970364bebec43f4f899b1582adcdbf0b9e8ded",
+  "reason": "T-041: 20 repeated grouped splits for the bimodal RF verdict",
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "task": "multiclass"
+}

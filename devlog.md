@@ -203,3 +203,39 @@ DOCX/PDF rebuilt: 24 pages; cold read updated.
 ## 23 Dec 2026 - Reference check completed
 
 Follow-up: references 5, 6 and 14 were then verified through their DOI landing pages (IEEE 10.1109/TCE.2025.3569904, Nature 10.1038/s41598-026-76310-5, PeerJ 10.7717/peerj-cs.3502); all three match the manuscript as supplied. Reference 13 was corrected to PMLR 119:5491-5500 in the previous commit. T-065 is closed.
+
+## 24 Dec 2026 - PQC setup attribution and ranking-index bug (T-058, T-055)
+
+src/50_pqc_setup_diagnostic.py (hashed plan writing/pqc_setup_diagnostic_plan.json) separates per-call EVP setup from the operation on alternating blocks of 1,000 iterations: native ML-KEM encaps/decaps median ratio 1.01-1.33 with per-call context creation but 0.65-0.69 on pre-built contexts, because encapsulation's context setup costs 0.047-0.105 ms against 0.009-0.033 ms for decapsulation; the cached length query accounts for only 0.002-0.018 ms. The encapsulated asymmetry is therefore an EVP setup artefact. Committed native benchmark outputs were restored from `_pqc_pre_encaps_fix_archive/` after a noisy full rerun; the diagnostic never overwrites them. All remaining prose mentions of the software PQC backend were renamed from "portable" so they cannot be read as MCU/device evidence.
+
+src/51_ranking_audit.py (hashed plan writing/ranking_audit_plan.json) recomputes interventional and path-dependent rankings on identical alerts and feature_names, with 2,000 bootstrap resamples: global Spearman 0.914-0.969, per-alert top-5 overlap 0.81-0.93, global top-5 overlap 0.80-1.00. This exposed a bug in src/32_interventional_shap.py, which intersected integer indices with feature-name strings and therefore reported 0.00 global overlap in all six settings. The bug is fixed and 32 is being rerun; Section 5.5 and Table A7 now report the corrected agreement.
+
+## 24 Dec 2026 - Five more review fixes (T-039, T-041, T-047, T-055, T-058)
+
+Hashed extension plans in `writing/` record every new experiment; no committed result file was
+overwritten except `results/interventional_shap.json`, regenerated after fixing the global-overlap
+indexing bug in `src/32_interventional_shap.py`.
+
+- T-039: `src/52_model_complexity.py` reports tree, node and leaf counts plus a common compact
+  format (`compact-tree-v1`, canonical nested-list trees, gzip-9, SHA-256) for all five baselines
+  at seed 42, with retrain-script hashes. Section 4.8, 5.1 and Table A10 show that the forest's
+  size advantage holds structurally (1.19-7.86M nodes vs 0.47-0.67M for LightGBM) and in the
+  common format (1,020.1 MB to 18.1 MB on Edge-IIoTset).
+- T-041: `src/54_rf_stability.py` adds 20 grouped splits (seeds 100-119) to the 8 master seeds.
+  Over 28 splits Random Forest is bimodal (median 0.9504, IQR 0.8211-0.9528, 8 low / 20 high,
+  widest gap 0.1263) while LightGBM has median 0.8185 +/- 0.0023. Section 5.1 and Table A9
+  report per-seed values and base the verdict on the median.
+- T-047: `src/53_three_objective.py` computes the three-objective (macro-F1, size, latency) front
+  from all eight seeds and measures paired TreeSHAP cost for XGBoost and pruned RF. Adding latency
+  removes nothing but widens the front (unconstrained RF enters in three settings; XGBoost stays
+  in all six). XGBoost is the cheapest explainer in four of six settings (0.22-0.50x LightGBM),
+  pruned RF is 0.25-2.24x, and unconstrained RF is 18-806x. Section 5.1, 5.3 and Table A8.
+- T-055: `src/51_ranking_audit.py` recomputes both rankings on identical alerts and feature_names
+  with 2,000 bootstrap resamples (global Spearman 0.914-0.969, per-alert top-5 0.81-0.93,
+  global top-5 0.80-1.00), exposing the indexing bug in `32_interventional_shap.py`. Section 5.5
+  and Table A7 correct the earlier 0.00 claim.
+- T-058: `src/50_pqc_setup_diagnostic.py` separates EVP setup from the operation with pre-built
+  contexts (ML-KEM encaps/decaps median ratio 1.01-1.33 per-call vs 0.65-0.69 pre-built),
+  attributing the asymmetry to context setup rather than a cryptographic inversion.
+
+DOCX/PDF rebuilt: 31 pages; cold-read audit clean (0 missing must-haves, 0 stale strings).

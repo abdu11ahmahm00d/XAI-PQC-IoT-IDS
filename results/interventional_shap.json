@@ -17,7 +17,7 @@
         "conn_state"
       ],
       "per_alert_top5_overlap_with_path": 0.866,
-      "global_top5_overlap_with_path": 0.0,
+      "global_top5_overlap_with_path": 1.0,
       "n_alerts": 200
     },
     "multiclass": {
@@ -37,7 +37,7 @@
         "src_bytes"
       ],
       "per_alert_top5_overlap_with_path": 0.848,
-      "global_top5_overlap_with_path": 0.0,
+      "global_top5_overlap_with_path": 1.0,
       "n_alerts": 50
     }
   },
@@ -59,7 +59,7 @@
         "ct_dst_sport_ltm"
       ],
       "per_alert_top5_overlap_with_path": 0.868,
-      "global_top5_overlap_with_path": 0.0,
+      "global_top5_overlap_with_path": 1.0,
       "n_alerts": 200
     },
     "multiclass": {
@@ -79,7 +79,7 @@
         "ct_dst_src_ltm"
       ],
       "per_alert_top5_overlap_with_path": 0.808,
-      "global_top5_overlap_with_path": 0.0,
+      "global_top5_overlap_with_path": 0.8,
       "n_alerts": 50
     }
   },
@@ -101,7 +101,7 @@
         "tcp.len"
       ],
       "per_alert_top5_overlap_with_path": 0.884,
-      "global_top5_overlap_with_path": 0.0,
+      "global_top5_overlap_with_path": 1.0,
       "n_alerts": 200
     },
     "multiclass": {
@@ -121,7 +121,7 @@
         "tcp.checksum"
       ],
       "per_alert_top5_overlap_with_path": 0.932,
-      "global_top5_overlap_with_path": 0.0,
+      "global_top5_overlap_with_path": 1.0,
       "n_alerts": 50
     }
   }

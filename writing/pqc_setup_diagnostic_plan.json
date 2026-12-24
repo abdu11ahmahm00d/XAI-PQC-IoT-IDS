@@ -1,0 +1,15 @@
+{
+  "added_after_frozen_plan": true,
+  "block_iters": 50,
+  "blocks": 20,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T04:55:06Z",
+  "interleaving": "percall and prectx alternate each block",
+  "methods": [
+    "percall (new ctx + init + op + free)",
+    "prectx (pre-built ctx, op only)"
+  ],
+  "plan_sha256": "e220460e108a460961ed3583f829f7da2fcf9c2b4bba2af7a8c4b85b87d84ccf",
+  "reason": "T-058: attribute the native ML-KEM encaps/decaps asymmetry to EVP setup.",
+  "warmup": 30
+}

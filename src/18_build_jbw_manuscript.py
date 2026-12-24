@@ -165,6 +165,11 @@ def main() -> None:
         op = load(root / "research_strengthening_findings.json").get("binary_operational", {})
     attr_base = load(root / "attribution_baselines_findings.json") if (root / "attribution_baselines_findings.json").exists() else {}
     inter = load(root / "interventional_shap.json") if (root / "interventional_shap.json").exists() else {}
+    rank_audit = load(root / "ranking_audit.json") if (root / "ranking_audit.json").exists() else {}
+    front3 = load(root / "three_objective_front.json") if (root / "three_objective_front.json").exists() else {}
+    base_cost = load(root / "baseline_explainer_cost.json") if (root / "baseline_explainer_cost.json").exists() else {}
+    rf_stab = load(root / "rf_stability_20splits.json") if (root / "rf_stability_20splits.json").exists() else {}
+    complexity = load(root / "model_complexity.json") if (root / "model_complexity.json").exists() else {}
     rf_cost = {}
     for _task in ("binary", "multiclass"):
         _p = root / "rf_explainer_cost" / f"paired_ton_iot_{_task}.json"
@@ -282,7 +287,7 @@ def main() -> None:
          "per alert, all ten classes about 38 ms. Label permutation leaves the global SHAP "
          "ranking largely unchanged on ToN-IoT and Edge-IIoTset, so only per-alert local "
          "relevance, against a random-5 control, is claimed. Authenticating an alert costs "
-         f"{path_soft_total:.1f} ms on a portable post-quantum backend and "
+         f"{path_soft_total:.1f} ms on a software post-quantum backend and "
          f"{path_native_total:.1f} ms on a native provider, {path_classical_total:.1f} ms "
          "classically. With detection and explanation, the full path is about "
          "17 ms portably and 5 ms natively, so a native provider moves the dominant "
@@ -425,7 +430,7 @@ def main() -> None:
          "cheapest to run here, ECDSA, is the one a quantum adversary is expected to retire; the "
          "one that costs about 1 ms with a native provider, and 12 ms with a software backend, is "
          "built to survive that adversary. Cheapness and durability point in opposite directions, "
-         "and a cost study that reports only the cheap number, or only the portable one, tells "
+         "and a cost study that reports only the cheap number, or only the software one, tells "
          "half the story.")
 
     # ---- 3. Framework ------------------------------------------------------
@@ -700,9 +705,19 @@ def main() -> None:
     para(doc,
          "These component timings form a reference plane and are not re-run inside every "
          "dataset-seed loop. The joint claim rests on the alert protocol (Section 5.7) and on a "
-         "paired, same-session authentication-path comparison in which the portable, native and "
+         "paired, same-session authentication-path comparison in which the software, native and "
          "classical backends sign and verify identical envelopes, with the backend order "
-         "alternated per alert.")
+         "alternated per alert. A separate setup-attribution diagnostic (src/50_pqc_setup_diagnostic.py, "
+         "1,000 iterations per variant, alternating blocks) resolves the native ML-KEM "
+         "encapsulation/decapsulation asymmetry: with per-call EVP context creation the median "
+         "encapsulation/decapsulation ratio is 1.01 to 1.33 across ML-KEM-512/768/1024, whereas "
+         "on pre-built contexts it is 0.65 to 0.69 (encapsulation faster than decapsulation, as "
+         "expected). The extra EVP context setup costs 0.047 to 0.105 ms for encapsulation "
+         "against 0.009 to 0.033 ms for decapsulation; the length query cached in "
+         "src/22_native_pqc_benchmark.py accounts for only 0.002 to 0.018 ms. The reported native "
+         "benchmark therefore includes per-call setup for both operations, and the asymmetry is "
+         "an EVP setup artefact rather than a cryptographic inversion. Full distributions are in "
+         "results/pqc_setup_diagnostic.json.")
     para(doc,
          "Alert protocol. The detector node holds an ML-DSA-44 signing key. A per-node session key "
          "is established by encapsulating to the gateway's ML-KEM-768 public key and deriving "
@@ -726,10 +741,15 @@ def main() -> None:
     doc.add_heading("4.8. Implementation note", level=2)
     para(doc,
          "Experiments are reproducible from the public companion repository: the multi-seed "
-         "harness, adapters, faithfulness scripts and figure utilities. Model size is the byte "
-         "count of the serialized estimator; scikit-learn, XGBoost and LightGBM wrappers all use "
-         "joblib. Random Forest binaries are not retained in version control, but their sizes and "
-         "metrics stay in the run ledger.")
+         "harness, adapters, faithfulness scripts and figure utilities. Model size in Tables 3 "
+         "and 4 is the byte count of the joblib-serialized estimator; scikit-learn, XGBoost and "
+         "LightGBM wrappers all use joblib, so pickle overhead is library-specific and Random "
+         "Forest binaries are not retained in version control. To make the size comparison "
+         "reproducible without that overhead, Table A10 reports library-independent tree, node "
+         "and leaf counts beside a common compact format (canonical nested-list tree arrays, "
+         "gzip-9, SHA-256 hashes) for every baseline at seed 42, together with the SHA-256 of "
+         "the retrain scripts (src/16_fair_baselines.py, src/harness.py, "
+         "src/52_model_complexity.py in writing/model_complexity_plan.json).")
 
     # ---- 5. Results --------------------------------------------------------
     doc.add_heading("5. Results", level=1)
@@ -758,6 +778,21 @@ def main() -> None:
          "0.9802\u00b10.0005 against 0.9696\u00b10.0008. Across the 24 dataset-seed runs the "
          "duplicate probe finds no test row sharing a feature vector with training, the expanded "
          "sentinel raises no warning, and the realised test fraction is 0.1987\u20130.2000.")
+    if rf_stab:
+        rs, rg = rf_stab["RandomForest"]["combined_28"], rf_stab["RandomForest"]["combined_28_modes"]
+        ls = rf_stab["LightGBM"]["combined_28"]
+        para(doc,
+             "Twenty additional grouped splits (seeds 100 to 119; 28 total with the master "
+             "seeds) confirm that the forest is bimodal rather than merely noisy: its median "
+             f"macro-F1 is {rs['median']:.4f} with IQR [{rs['q1']:.4f}, {rs['q3']:.4f}], "
+             f"but {rg['n_low']} of {rs['n']} splits fall in a low mode around "
+             f"{rg['low_mean']:.4f} and {rg['n_high']} in a high mode around "
+             f"{rg['high_mean']:.4f}, separated by a {rg['gap']:.4f} gap (Table A9). "
+             f"LightGBM over the same 28 splits has median {ls['median']:.4f} with IQR "
+             f"[{ls['q1']:.4f}, {ls['q3']:.4f}] and SD {ls['sd']:.4f}. The forest's high "
+             "mode exceeds LightGBM, but its low mode matches it, so the eight-seed mean is "
+             "not a stable superiority claim and per-seed values, not the mean, are the "
+             "appropriate basis for the verdict.")
     para(doc,
          "A three-seed check at 31, 63 and 127 leaves moves F1 by at most 0.0048 "
          "(Edge-IIoTset multi-class) and by less than 0.001 on ToN-IoT, so the detection "
@@ -834,6 +869,44 @@ def main() -> None:
                 rows.append([DISPLAY[ds], task, "MLP", f"{e['macro_f1']:.4f}",
                              f"{e['model_size_mb']:.1f}", "n/a"])
     add_table(doc, rows)
+    if front3:
+        added = [(DISPLAY[ds], task, ", ".join(e["dropped_by_latency"]))
+                 for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]
+                 for task in ["binary", "multiclass"]
+                 for e in [front3.get(ds, {}).get(task, {})] if e and e["dropped_by_latency"]]
+        gained = [f"{DISPLAY[ds]} {'binary' if task == 'binary' else 'multi-class'}"
+                  for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]
+                  for task in ["binary", "multiclass"]
+                  if (lambda e: e and "RandomForest" in e["front_3obj"] and
+                      "RandomForest" not in e["front_2obj"])(front3.get(ds, {}).get(task, {}))]
+        para(doc,
+             "Adding inference latency as a third objective (maximise macro-F1, minimise size, "
+             "minimise ms/sample) removes no method from the two-objective front in any of the "
+             f"six settings ({', '.join(x[2] for x in added) if added else 'none dropped'}), "
+             "because the dominating models trade latency against quality and size. It widens "
+             f"the front instead: the unconstrained forest enters in {', '.join(gained)}, "
+             "where its faster inference offsets its size against a boosting model that is "
+             "slightly more accurate. XGBoost stays on the front in all six settings under "
+             "both two- and three-objective accounting, so the capacity-matched boosting "
+             "result is not a latency artefact.")
+    if complexity:
+        rf_multi = [complexity[ds]["multiclass"]["RandomForest"] for ds in
+                    ("ton_iot", "unsw_nb15", "edge_iiot")]
+        lg_multi = [complexity[ds]["multiclass"]["LightGBM"] for ds in
+                    ("ton_iot", "unsw_nb15", "edge_iiot")]
+        para(doc,
+             "The size gap is structural, not only a pickle artefact (Table A10). In the three "
+             "multi-class settings the unconstrained forests hold "
+             f"{min(v['total_nodes'] for v in rf_multi):,} to "
+             f"{max(v['total_nodes'] for v in rf_multi):,} nodes, against "
+             f"{min(v['total_nodes'] for v in lg_multi):,} to "
+             f"{max(v['total_nodes'] for v in lg_multi):,} for LightGBM, and their compact "
+             "canonical trees are "
+             f"{min(v['compact_mb'] / v['joblib_mb'] for v in rf_multi):.0f} to "
+             f"{max(v['compact_mb'] / v['joblib_mb'] for v in rf_multi):.0f} times smaller "
+             "than joblib (for example 1,020.1 MB to 18.1 MB on Edge-IIoTset). Even in that "
+             "common format the forest remains 7.6 times larger than LightGBM there, so the "
+             "footprint ordering survives the change of representation.")
 
     doc.add_heading("5.2. Confusion structure on ToN-IoT", level=2)
     para(doc,
@@ -906,7 +979,7 @@ def main() -> None:
          "second and uses 27 to 54 percent. ML-DSA-44 signing at 12 to 16 ms on the software backend caps a core "
          "at 60 to 80 alerts per second, while the native provider authenticates an alert in about "
          f"{path_native_total:.1f} ms and sustains more than 600 per second. With the native "
-         "provider the alerted-class explanation is the throughput ceiling; with the portable "
+         "provider the alerted-class explanation is the throughput ceiling; with the software "
          "backend cryptography is. All-class attribution makes explanation the ceiling either way. "
          "That is the quantitative content of the alert-only policy.")
     if "binary" in rf_cost and "multiclass" in rf_cost:
@@ -934,6 +1007,30 @@ def main() -> None:
              "Random Forest explanation cannot be made alert-scoped the way LightGBM's one-vs-rest "
              "trees allow. That is the explanation-side counterpart of the size result, and it is "
              "measured on one seed and 200 alerts, not averaged over eight.")
+    if base_cost:
+        ratios = [base_cost[ds][task]["_ratio_rf_over_lgbm"]
+                  for ds in base_cost if not ds.startswith("_")
+                  for task in ("binary", "multiclass")
+                  if task in base_cost[ds] and "_ratio_rf_over_lgbm" in base_cost[ds][task]]
+        xgb_ratios = [base_cost[ds][task]["_ratio_xgb_over_lgbm"]
+                      for ds in base_cost if not ds.startswith("_")
+                      for task in ("binary", "multiclass")
+                      if task in base_cost[ds] and "_ratio_xgb_over_lgbm" in base_cost[ds][task]]
+        pr_ratios = [base_cost[ds][task]["_ratio_rf_pruned_over_lgbm"]
+                     for ds in base_cost if not ds.startswith("_")
+                     for task in ("binary", "multiclass")
+                     if task in base_cost[ds] and "_ratio_rf_pruned_over_lgbm" in base_cost[ds][task]]
+        para(doc,
+             "The comparator gap is specific to the unconstrained forest. Re-timed on the same "
+             "alert rows with alternating explainer order (seed 42, Table A8), XGBoost is "
+             f"{min(xgb_ratios):.2f} to {max(xgb_ratios):.2f} times the LightGBM all-class "
+             "attribution cost and is the cheapest explainer in four of the six settings; the "
+             f"pruned forest is within {min(pr_ratios):.2f} to {max(pr_ratios):.2f} times LightGBM. "
+             "Only the unconstrained forest is dramatically costlier, at "
+             f"{min(ratios):.0f} to {max(ratios):.0f} times LightGBM (70 to 6,575 ms per alert). "
+             "The earlier cheaper-explainer argument therefore holds against the comparator "
+             "actually used for the size claim, not against every tree ensemble: a capacity-"
+             "matched XGBoost or pruned forest is cheap to explain as well.")
     def flow(ds, task):
         v = flow_cost.get(ds, {}).get(task)
         if not v:
@@ -1093,16 +1190,15 @@ def main() -> None:
                  f"per-alert rankings: their top-5 sets overlap by {min(ov):.2f} to {max(ov):.2f} "
                  f"per alert, and the occlusion drops are of the same order (Edge-IIoTset "
                  f"multi-class {ed['per_alert_interventional']['mean_probability_drop']:.3f} "
-                 f"against {ed_path:.3f}). The global top-5 sets agree nowhere: their overlap is "
-                 f"{gov_text}. Two defensible "
-                 f"estimators therefore disagree about which features matter globally but agree "
-                 f"about which features matter for a given alert, which is exactly the "
-                 f"distinction this paper draws. Binary settings use 200 alerts and multi-class "
-                 f"settings 50, because the interventional call is far slower. The two statements "
-                 f"are compatible: per-alert overlap compares each alert's own set, while the "
-                 f"global top-5 compares means over alerts, and averaging reorders features. Both "
-                 f"rankings use the same feature_names vector from one prepare_split call, so the "
-                 f"difference is not an indexing error.")
+                 f"against {ed_path:.3f}). The global top-5 sets also agree: their overlap is "
+                 f"{gov_text}. An indexing audit on the same alerts and the same feature_names "
+                 f"vector (Table A7) gives global Spearman 0.914 to 0.969 with 95% bootstrap "
+                 f"CIs, per-alert top-5 overlap 0.81 to 0.93, and global top-5 overlap 0.80 to "
+                 f"1.00. The earlier 0.00 global figure was a bug in the reporting script, which "
+                 f"intersected integer feature indices with feature-name strings; it is corrected "
+                 f"in src/32_interventional_shap.py and the two estimators are not in conflict. "
+                 f"Binary settings use 200 alerts and multi-class settings 50, because the "
+                 f"interventional call is far slower.")
     para(doc,
          "Ordered deletion curves agree with the local, not the global, reading: against a "
          "random-order baseline the local order drops probability faster in five of six settings "
@@ -1165,7 +1261,7 @@ def main() -> None:
                "Fig. 7. Public-key, ciphertext and signature sizes for ML-KEM and ML-DSA parameter sets.")
     add_figure(doc, FIG / "fig_pqc_latency_all.png",
                "Fig. 8. Primary post-quantum operation (encapsulation for ML-KEM, signing for "
-               "ML-DSA) on the portable and native backends, log scale (1,000 iterations after "
+               "ML-DSA) on the software and native backends, log scale (1,000 iterations after "
                "warmup). Verify, decapsulate and classical baselines are in Table 7.")
     if len(bench) and nat is not None:
         add_caption(doc, "Table 7. Component microbenchmarks on one host PC (1,000 iterations after "
@@ -1225,29 +1321,29 @@ def main() -> None:
              f"authenticates in {min(ctotal):.2f}\u2013{max(ctotal):.2f} ms at "
              f"{min(cwire):.0f}\u2013{max(cwire):.0f} B.")
         para(doc,
-             "Mixing the portable PQC backend with a native classical one would overstate the "
+             "Mixing the software PQC backend with a native classical one would overstate the "
              "post-quantum penalty, so Table 9 compares all three on identical envelopes in one "
              f"session, alternating backend order. One alert costs {path_soft_total:.2f} ms on the "
              f"software backend, {path_native_total:.2f} ms on the native provider and "
-             f"{path_classical_total:.2f} ms classically. Portable over native is "
-             f"{nat_ratios.get('portable_over_native_total', 0):.1f} times, portable over "
+             f"{path_classical_total:.2f} ms classically. Software over native is "
+             f"{nat_ratios.get('portable_over_native_total', 0):.1f} times, software over "
              f"classical is {nat_ratios.get('portable_over_classical_total', 0):.1f}, and native "
              f"over classical is {nat_ratios.get('native_over_classical_total', 0):.1f}. The large "
              "cross-family figure implied by the component tables was therefore a property of the "
              "soft signing path, not of post-quantum cryptography as deployed.")
         para(doc,
              f"Adding inference ({min(infer):.2f}\u2013{max(infer):.2f} ms) and alerted-class "
-             f"TreeSHAP ({min(bpred):.2f}\u2013{max(bpred):.2f} ms) to the portable crypto total "
+             f"TreeSHAP ({min(bpred):.2f}\u2013{max(bpred):.2f} ms) to the software crypto total "
              f"gives {min(bfull):.2f}\u2013{max(bfull):.2f} ms per alert, with cryptography at 69 "
              "to 89 percent and signing alone at 67 to 86 percent. Replacing the crypto term with "
              f"the native path ({path_native_total:.2f} ms) gives "
              f"{min(bfull_native):.2f}\u2013{max(bfull_native):.2f} ms, with cryptography at 22 to "
              "42 percent and explanation at 58 to 78 percent. The dominant term therefore depends "
-             "on the backend: the portable build is signing-bound, the native build is "
+             "on the backend: the software build is signing-bound, the native build is "
              "explanation-bound. Deployment should use a native provider and budget explanation as "
              "the cost that matters. Under an all-class policy explanation would cost 28 to 55 ms "
              "and dominate either backend.")
-        add_caption(doc, "Table 8. Alert protocol with the portable PQC backend, per alert "
+        add_caption(doc, "Table 8. Alert protocol with the software PQC backend, per alert "
                          "(eight-seed means; ms and wire bytes). Sender = canonicalise + sign + "
                          "encrypt; receiver = decrypt + verify + checks.")
         rows = [["Dataset", "Task", "Signature", "Sign", "Verify", "Total", "Wire B"]]
@@ -1271,7 +1367,7 @@ def main() -> None:
             rows9 = [["Backend", "Canon", "Sign", "Verify", "Encrypt", "Decrypt", "Total", "vs classical"]]
             ratio_key = {"portable_pqc": "portable_over_classical_total",
                          "native_pqc": "native_over_classical_total"}
-            for key, label in (("portable_pqc", "Portable PQC (pqcrypto 1.0.0)"),
+            for key, label in (("portable_pqc", "Software PQC (pqcrypto 1.0.0)"),
                                ("native_pqc", "Native PQC (OpenSSL 3.5.5)"),
                                ("classical", "Classical (ECDSA/ECDH-P256)")):
                 b9 = npath[key]
@@ -1333,7 +1429,7 @@ def main() -> None:
     para(doc,
          "Explaining only the alerted class is what keeps explanation affordable. The same call "
          "applied to all K classes costs 11 to 15 times more, and at 28 to 55 ms per alert it would "
-         "dominate even the portable signing path. With a native provider explanation already "
+         "dominate even the software signing path. With a native provider explanation already "
          "leads the alerted-class path, so an all-class policy would make it the only cost that "
          "matters. The faithfulness results counsel "
          "humility: a "
@@ -1350,7 +1446,7 @@ def main() -> None:
     para(doc,
          "Reporting ML-KEM and ML-DSA next to boosting detection costs clarifies that signing, "
          "not encapsulation, is the cryptographic bottleneck on this host, on either backend. The "
-         "backend then decides whether cryptography or explanation bounds the path: the portable "
+         "backend then decides whether cryptography or explanation bounds the path: the software "
          "soft backend's signing dominates the path, while the native provider signs an order of "
          "magnitude faster and explanation leads. We do not claim side-channel hardness or a complete "
          "quantum-safe gateway.")
@@ -1389,7 +1485,7 @@ def main() -> None:
          "sits after the classifier: explaining the alert, deciding whether "
          "the explanation means anything, and authenticating the record so the gateway can act on "
          "it. Across eight seeds and three datasets, explaining the alerted class costs a few "
-         "milliseconds. With the portable post-quantum backend signing dominates the path; with "
+         "milliseconds. With the software post-quantum backend signing dominates the path; with "
          "a native provider it is an order of magnitude cheaper, and the explanation, not "
          "the signature, is the largest stage. Which of the two binds is an engineering choice, "
          "and naming it is part of the price. The "
@@ -1533,6 +1629,78 @@ def main() -> None:
                              f"{e['local_vs_gain']['p']:.4f}",
                              f"{e['local_vs_permutation']['p']:.4f}",
                              f"{e['local_vs_random']['p']:.4f}"])
+        add_table(doc, rows)
+    if rank_audit:
+        add_caption(doc, "Table A7. Interventional versus path-dependent TreeSHAP on identical "
+                         "alerts and feature_names (seed 42): global Spearman and top-5 overlap "
+                         "with 95% percentile bootstrap CIs over alerts.")
+        rows = [["Dataset / task", "n", "Global Spearman [95% CI]", "Per-alert top-5 [95% CI]",
+                 "Global top-5 [95% CI]"]]
+        for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+            for t in ["binary", "multiclass"]:
+                e = rank_audit.get(ds, {}).get(t)
+                if not e:
+                    continue
+                rci = e["global_spearman_ci95"]
+                p = e["per_alert_overlap_at_k"]["5"]
+                g = e["global_overlap_at_k"]["5"]
+                rows.append([f"{DISPLAY[ds]} {'binary' if t == 'binary' else 'multi-class'}",
+                             str(e["n_alerts"]),
+                             f"{e['global_spearman']:.3f} [{rci[0]:.3f}, {rci[1]:.3f}]",
+                             f"{p['mean']:.2f} [{p['ci95'][0]:.2f}, {p['ci95'][1]:.2f}]",
+                             f"{g['value']:.2f} [{g['ci95'][0]:.2f}, {g['ci95'][1]:.2f}]"])
+        add_table(doc, rows)
+    if base_cost:
+        add_caption(doc, "Table A8. All-class TreeSHAP cost across baseline ensembles "
+                         "(seed 42, ms per alert; paired alternating-order session, Table A4 protocol).")
+        rows = [["Dataset / task", "LightGBM", "RandomForest", "RF-pruned", "XGBoost",
+                 "RF / LightGBM"]]
+        for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+            for t in ["binary", "multiclass"]:
+                e = base_cost.get(ds, {}).get(t)
+                if not e or "LightGBM" not in e:
+                    continue
+                rows.append([f"{DISPLAY[ds]} {'binary' if t == 'binary' else 'multi-class'}",
+                             f"{e['LightGBM']['median_ms']:.2f}",
+                             f"{e['RandomForest']['median_ms']:.1f}",
+                             f"{e['RandomForest-pruned']['median_ms']:.1f}",
+                             f"{e['XGBoost']['median_ms']:.1f}",
+                             f"{e['_ratio_rf_over_lgbm']:.1f}x"])
+        add_table(doc, rows)
+    if rf_stab:
+        add_caption(doc, "Table A9. ToN-IoT multi-class macro-F1 over 20 additional grouped "
+                         "splits (seeds 100-119); the other eight of the 28 splits are the master "
+                         "seeds summarised in Table 3.")
+        fresh = rf_stab["fresh_20"]
+        rows = [["Seed", "RandomForest", "LightGBM", "Seed", "RandomForest", "LightGBM"]]
+        s = list(rf_stab["_meta"]["seeds"])
+        for i in range(0, len(s), 2):
+            row = [str(s[i]), f"{fresh['RandomForest'][i]:.4f}", f"{fresh['LightGBM'][i]:.4f}"]
+            if i + 1 < len(s):
+                j = i + 1
+                row += [str(s[j]), f"{fresh['RandomForest'][j]:.4f}",
+                        f"{fresh['LightGBM'][j]:.4f}"]
+            else:
+                row += ["\u2014", "\u2014", "\u2014"]
+            rows.append(row)
+        add_table(doc, rows)
+    if complexity:
+        add_caption(doc, "Table A10. Structural complexity and common compact format "
+                         "(seed 42, canonical nested-list trees, gzip-9; hashes in "
+                         "results/model_complexity.json).")
+        rows = [["Dataset / task", "Model", "Trees", "Nodes", "Leaves",
+                 "joblib MB", "compact MB"]]
+        for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+            for t in ["binary", "multiclass"]:
+                for m in ["LightGBM", "RandomForest", "RandomForest-pruned",
+                          "ExtraTrees", "XGBoost"]:
+                    e = complexity.get(ds, {}).get(t, {}).get(m)
+                    if not e:
+                        continue
+                    rows.append([f"{DISPLAY[ds]} {'binary' if t == 'binary' else 'multi-class'}",
+                                 m, str(e["n_trees"]), f"{e['total_nodes']:,}",
+                                 f"{e['total_leaves']:,}", f"{e['joblib_mb']:.2f}",
+                                 f"{e['compact_mb']:.2f}"])
         add_table(doc, rows)
     doc.add_heading("References", level=1)
     references = [

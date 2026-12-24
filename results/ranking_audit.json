@@ -1,0 +1,608 @@
+{
+  "_meta": {
+    "added_after_frozen_plan": true,
+    "reason": "T-055: overlap@k CIs, Spearman and indexing audit on identical alerts",
+    "seed": 42,
+    "k_max": 5,
+    "background": 100,
+    "bootstrap_resamples": 2000,
+    "ci": "percentile 95% over alert rows",
+    "same_alerts_same_features": true,
+    "committed_outputs_overwritten": false,
+    "measured_utc": "2026-12-24T05:01:59Z"
+  },
+  "ton_iot": {
+    "binary": {
+      "n_alerts": 200,
+      "n_features": 30,
+      "same_feature_vector": true,
+      "global_spearman": 0.9502,
+      "global_spearman_ci95": [
+        0.9433,
+        0.955
+      ],
+      "per_alert_overlap_at_k": {
+        "1": {
+          "mean": 0.47,
+          "ci95": [
+            0.395,
+            0.54
+          ]
+        },
+        "2": {
+          "mean": 0.6975,
+          "ci95": [
+            0.6575,
+            0.7375
+          ]
+        },
+        "3": {
+          "mean": 0.7933,
+          "ci95": [
+            0.7683,
+            0.8183
+          ]
+        },
+        "4": {
+          "mean": 0.9163,
+          "ci95": [
+            0.8938,
+            0.9375
+          ]
+        },
+        "5": {
+          "mean": 0.866,
+          "ci95": [
+            0.851,
+            0.883
+          ]
+        }
+      },
+      "global_overlap_at_k": {
+        "1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "2": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "3": {
+          "value": 1.0,
+          "ci95": [
+            0.6667,
+            1.0
+          ]
+        },
+        "4": {
+          "value": 0.75,
+          "ci95": [
+            0.75,
+            1.0
+          ]
+        },
+        "5": {
+          "value": 1.0,
+          "ci95": [
+            0.8,
+            1.0
+          ]
+        }
+      },
+      "global_top5_interventional": [
+        "proto",
+        "src_pkts",
+        "dst_pkts",
+        "duration",
+        "conn_state"
+      ],
+      "global_top5_path": [
+        "proto",
+        "src_pkts",
+        "dst_pkts",
+        "conn_state",
+        "duration"
+      ]
+    },
+    "multiclass": {
+      "n_alerts": 50,
+      "n_features": 30,
+      "same_feature_vector": true,
+      "global_spearman": 0.9684,
+      "global_spearman_ci95": [
+        0.9638,
+        0.9694
+      ],
+      "per_alert_overlap_at_k": {
+        "1": {
+          "mean": 0.86,
+          "ci95": [
+            0.76,
+            0.96
+          ]
+        },
+        "2": {
+          "mean": 0.98,
+          "ci95": [
+            0.95,
+            1.0
+          ]
+        },
+        "3": {
+          "mean": 0.8333,
+          "ci95": [
+            0.7867,
+            0.88
+          ]
+        },
+        "4": {
+          "mean": 0.875,
+          "ci95": [
+            0.84,
+            0.915
+          ]
+        },
+        "5": {
+          "mean": 0.848,
+          "ci95": [
+            0.824,
+            0.876
+          ]
+        }
+      },
+      "global_overlap_at_k": {
+        "1": {
+          "value": 1.0,
+          "ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "2": {
+          "value": 1.0,
+          "ci95": [
+            0.5,
+            1.0
+          ]
+        },
+        "3": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "4": {
+          "value": 0.75,
+          "ci95": [
+            0.75,
+            1.0
+          ]
+        },
+        "5": {
+          "value": 1.0,
+          "ci95": [
+            0.8,
+            1.0
+          ]
+        }
+      },
+      "global_top5_interventional": [
+        "src_ip_bytes",
+        "conn_state",
+        "duration",
+        "dst_ip_bytes",
+        "src_bytes"
+      ],
+      "global_top5_path": [
+        "src_ip_bytes",
+        "conn_state",
+        "duration",
+        "src_bytes",
+        "dst_ip_bytes"
+      ]
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "n_alerts": 200,
+      "n_features": 42,
+      "same_feature_vector": true,
+      "global_spearman": 0.9144,
+      "global_spearman_ci95": [
+        0.9003,
+        0.9358
+      ],
+      "per_alert_overlap_at_k": {
+        "1": {
+          "mean": 0.98,
+          "ci95": [
+            0.96,
+            0.995
+          ]
+        },
+        "2": {
+          "mean": 0.9475,
+          "ci95": [
+            0.9275,
+            0.9675
+          ]
+        },
+        "3": {
+          "mean": 0.82,
+          "ci95": [
+            0.795,
+            0.8433
+          ]
+        },
+        "4": {
+          "mean": 0.88,
+          "ci95": [
+            0.8588,
+            0.9012
+          ]
+        },
+        "5": {
+          "mean": 0.868,
+          "ci95": [
+            0.853,
+            0.883
+          ]
+        }
+      },
+      "global_overlap_at_k": {
+        "1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "2": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "3": {
+          "value": 1.0,
+          "ci95": [
+            0.6667,
+            1.0
+          ]
+        },
+        "4": {
+          "value": 0.75,
+          "ci95": [
+            0.75,
+            0.75
+          ]
+        },
+        "5": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "global_top5_interventional": [
+        "sttl",
+        "service",
+        "proto",
+        "ct_state_ttl",
+        "ct_dst_sport_ltm"
+      ],
+      "global_top5_path": [
+        "sttl",
+        "service",
+        "proto",
+        "ct_dst_sport_ltm",
+        "ct_state_ttl"
+      ]
+    },
+    "multiclass": {
+      "n_alerts": 50,
+      "n_features": 42,
+      "same_feature_vector": true,
+      "global_spearman": 0.9687,
+      "global_spearman_ci95": [
+        0.9342,
+        0.9716
+      ],
+      "per_alert_overlap_at_k": {
+        "1": {
+          "mean": 0.82,
+          "ci95": [
+            0.7,
+            0.92
+          ]
+        },
+        "2": {
+          "mean": 0.85,
+          "ci95": [
+            0.78,
+            0.91
+          ]
+        },
+        "3": {
+          "mean": 0.8667,
+          "ci95": [
+            0.8133,
+            0.92
+          ]
+        },
+        "4": {
+          "mean": 0.83,
+          "ci95": [
+            0.785,
+            0.875
+          ]
+        },
+        "5": {
+          "mean": 0.808,
+          "ci95": [
+            0.768,
+            0.848
+          ]
+        }
+      },
+      "global_overlap_at_k": {
+        "1": {
+          "value": 1.0,
+          "ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "2": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "3": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "4": {
+          "value": 1.0,
+          "ci95": [
+            0.75,
+            1.0
+          ]
+        },
+        "5": {
+          "value": 0.8,
+          "ci95": [
+            0.8,
+            1.0
+          ]
+        }
+      },
+      "global_top5_interventional": [
+        "service",
+        "sbytes",
+        "smean",
+        "sttl",
+        "ct_dst_src_ltm"
+      ],
+      "global_top5_path": [
+        "service",
+        "sbytes",
+        "smean",
+        "sttl",
+        "ct_srv_dst"
+      ]
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "n_alerts": 200,
+      "n_features": 42,
+      "same_feature_vector": true,
+      "global_spearman": 0.9348,
+      "global_spearman_ci95": [
+        0.9331,
+        0.9349
+      ],
+      "per_alert_overlap_at_k": {
+        "1": {
+          "mean": 0.845,
+          "ci95": [
+            0.79,
+            0.895
+          ]
+        },
+        "2": {
+          "mean": 0.92,
+          "ci95": [
+            0.895,
+            0.945
+          ]
+        },
+        "3": {
+          "mean": 0.895,
+          "ci95": [
+            0.8733,
+            0.915
+          ]
+        },
+        "4": {
+          "mean": 0.9337,
+          "ci95": [
+            0.9175,
+            0.9487
+          ]
+        },
+        "5": {
+          "mean": 0.884,
+          "ci95": [
+            0.871,
+            0.897
+          ]
+        }
+      },
+      "global_overlap_at_k": {
+        "1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "2": {
+          "value": 1.0,
+          "ci95": [
+            0.5,
+            1.0
+          ]
+        },
+        "3": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "4": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "5": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "global_top5_interventional": [
+        "tcp.ack",
+        "tcp.seq",
+        "udp.stream",
+        "tcp.flags",
+        "tcp.len"
+      ],
+      "global_top5_path": [
+        "tcp.ack",
+        "tcp.seq",
+        "udp.stream",
+        "tcp.flags",
+        "tcp.len"
+      ]
+    },
+    "multiclass": {
+      "n_alerts": 50,
+      "n_features": 42,
+      "same_feature_vector": true,
+      "global_spearman": 0.9287,
+      "global_spearman_ci95": [
+        0.9216,
+        0.9357
+      ],
+      "per_alert_overlap_at_k": {
+        "1": {
+          "mean": 0.92,
+          "ci95": [
+            0.84,
+            0.98
+          ]
+        },
+        "2": {
+          "mean": 0.88,
+          "ci95": [
+            0.82,
+            0.94
+          ]
+        },
+        "3": {
+          "mean": 0.9533,
+          "ci95": [
+            0.92,
+            0.9867
+          ]
+        },
+        "4": {
+          "mean": 0.965,
+          "ci95": [
+            0.94,
+            0.985
+          ]
+        },
+        "5": {
+          "mean": 0.932,
+          "ci95": [
+            0.904,
+            0.956
+          ]
+        }
+      },
+      "global_overlap_at_k": {
+        "1": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "2": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "3": {
+          "value": 1.0,
+          "ci95": [
+            0.6667,
+            1.0
+          ]
+        },
+        "4": {
+          "value": 1.0,
+          "ci95": [
+            0.75,
+            1.0
+          ]
+        },
+        "5": {
+          "value": 1.0,
+          "ci95": [
+            0.8,
+            1.0
+          ]
+        }
+      },
+      "global_top5_interventional": [
+        "udp.stream",
+        "tcp.ack",
+        "tcp.seq",
+        "tcp.ack_raw",
+        "tcp.checksum"
+      ],
+      "global_top5_path": [
+        "udp.stream",
+        "tcp.ack",
+        "tcp.seq",
+        "tcp.ack_raw",
+        "tcp.checksum"
+      ]
+    }
+  }
+}

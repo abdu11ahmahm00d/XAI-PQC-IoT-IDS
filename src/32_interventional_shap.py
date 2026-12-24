@@ -115,7 +115,9 @@ def main() -> None:
                 b = set(np.argsort(scores_path[i])[::-1][:K])
                 overlaps.append(len(a & b) / K)
             path_global_top = set(np.argsort(np.abs(scores_path).mean(axis=0))[::-1][:K])
-            global_overlap = len(path_global_top & {names[j] for j in top}) / K
+            # Compare feature indices with feature indices (the earlier version
+            # intersected indices with names, which always returned 0.00).
+            global_overlap = len(path_global_top & set(top)) / K
             out.setdefault(ds, {})[task] = {
                 "per_alert_interventional": per_alert,
                 "global_interventional": global_stats,

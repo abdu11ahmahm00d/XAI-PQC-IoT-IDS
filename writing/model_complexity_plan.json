@@ -1,0 +1,16 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T05:42:21Z",
+  "format": "compact-tree-v1 (canonical nested-list JSON, gzip-9)",
+  "models": [
+    "LightGBM",
+    "RandomForest",
+    "RandomForest-pruned",
+    "ExtraTrees",
+    "XGBoost"
+  ],
+  "plan_sha256": "90c717b6ff327ecc360bbf4f24dc39927bf80b6780999b5d333c903fd5be77ae",
+  "reason": "T-039: library-independent node/leaf counts and a common compact format",
+  "seed": 42
+}

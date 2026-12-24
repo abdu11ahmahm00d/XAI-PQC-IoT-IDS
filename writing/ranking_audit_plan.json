@@ -1,0 +1,13 @@
+{
+  "added_after_frozen_plan": true,
+  "background": 100,
+  "bootstrap_resamples": 2000,
+  "ci": "percentile 95% over alert rows",
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T04:59:32Z",
+  "k_max": 5,
+  "plan_sha256": "1fe2af2eb159cb12edcac250c805cefa3a8e4611297f15f2c3357c2486dbba9c",
+  "reason": "T-055: overlap@k CIs, Spearman and indexing audit on identical alerts",
+  "same_alerts_same_features": true,
+  "seed": 42
+}

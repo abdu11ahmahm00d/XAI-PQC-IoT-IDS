@@ -179,9 +179,16 @@ class NativeCrypto:
         ctx = self.PKEY_CTX_new_from_pkey(None, pkey, None)
         try:
             self._check(self.encapsulate_init(ctx, None), "encaps_init")
-            ctlen, sslen = c_size_t(), c_size_t()
-            self._check(self.encapsulate(ctx, None, ctypes.byref(ctlen), None,
-                                         ctypes.byref(sslen)), "encaps_len")
+            # Query the output lengths once per key; otherwise this second EVP
+            # call sits inside every timed iteration and inflates encapsulation
+            # against decapsulation, which needs no length query.
+            if getattr(self, "_last_pkey", None) is pkey and hasattr(self, "_last_dims"):
+                ctlen, sslen = self._last_dims
+            else:
+                ctlen, sslen = c_size_t(), c_size_t()
+                self._check(self.encapsulate(ctx, None, ctypes.byref(ctlen), None,
+                                             ctypes.byref(sslen)), "encaps_len")
+                self._last_pkey, self._last_dims = pkey, (ctlen, sslen)
             ct = (ctypes.c_ubyte * ctlen.value)()
             ss = (ctypes.c_ubyte * sslen.value)()
             self._check(self.encapsulate(ctx, ct, ctypes.byref(ctlen), ss,

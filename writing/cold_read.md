@@ -4,9 +4,9 @@
 
 ## v3 copy — grouped split (blocker 6), 2026-12-13
 
-**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (29 pages, paper 6 folder)
+**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (31 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
-**Hashes:** PDF `de800ac97bb54c10cc3c613d2588581fc81bfc372ea95c526953664be0789258`; DOCX `91954118678788e8365ba8536ecc58984637198c91c9a95b71fe2e167019c0f7`
+**Hashes:** PDF `1dd3c20bb3b20faafaa14993e2037936560394fcadc7e2ef6f6560f327a552fc`; DOCX `74b8efe5c4972640146c924a5e7ed29391b1f26cb95fd1b13f677ff8c257bc48`
 **Method:** audit script over PDF text (`cold_read_audit.py`) plus a full rerun of every split-dependent pipeline stage under the grouped split.
 
 ### What changed
@@ -33,13 +33,13 @@
 ### Counts (v3)
 
 - Pages: 24
-- Words (PDF text): 14,605
+- Words (PDF text): 16,184
 - Tables: 9 (plus appendix Tables A1 and A2)
 - Figures: 9 embedded
 
 ## v2 copy — JBW voice and corrected cost protocol (2026-12-11)
 
-**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (21 pages, paper 6 folder)
+**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (31 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
 **Hashes:** PDF `bbe98d530bbdfc06e2d0bf4b820e07c5a15af3396d5e3922fee67089604aec21`; DOCX `946d62fbb9dd0b466b20ba89b63adb78593067f154ff896f852fc9aa2ce6ce74`
 **Method:** audit script over PDF text (`cold_read_audit.py`), page renders, and number trace to `results/xai_cost_protocol_summary.md`, `results/alert_path_budget.md`, `results/rf_explainer_cost_summary.md`, `results/pqc_benchmarks.csv`, `results/native_pqc_benchmarks.csv` and `results/pqc_backend_path.json`.
@@ -80,13 +80,13 @@
 ### Counts (v2)
 
 - Pages: 21
-- Words (PDF text): 14,605
+- Words (PDF text): 16,184
 - Tables: 9 (plus appendix Table A1)
 - Figures: 9 embedded
 
 ## v1 record — 17-page copy (2026-12-10)
 
-**Built PDF:** `Neurocomputing_Manuscript_revised.pdf` (17 pages, paper 6 folder)
+**Built PDF:** `Neurocomputing_Manuscript_revised.pdf` (31 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised.docx`
 **Method:** read from the exported PDF text and page renders only, then traced numbers to `results/findings_all.json`, `results/runs.csv`, `results/faithfulness_findings.json`, `results/local_faithfulness_findings.json`, `results/paired_differences.csv` and `results/pqc_benchmarks.csv`.
 

@@ -1,0 +1,175 @@
+{
+  "_meta": {
+    "measured_utc": "2026-12-24T05:42:48Z",
+    "seed": 42,
+    "repeats": 3,
+    "protocol": "TreeSHAP all-class on identical alert rows; alternating explainer order",
+    "n_alerts": {
+      "binary": 200,
+      "multiclass": 50
+    },
+    "note": "XGBoost multi-class TreeExplainer returns one array per class in a single call; no separate one-output slice is timed for XGBoost or Random Forest."
+  },
+  "ton_iot": {
+    "binary": {
+      "LightGBM": {
+        "mean_ms": 3.1843,
+        "median_ms": 3.1427,
+        "sd_ms": 0.1707
+      },
+      "RandomForest": {
+        "mean_ms": 71.1461,
+        "median_ms": 70.1519,
+        "sd_ms": 3.847
+      },
+      "RandomForest-pruned": {
+        "mean_ms": 5.5146,
+        "median_ms": 5.1682,
+        "sd_ms": 0.6328
+      },
+      "XGBoost": {
+        "mean_ms": 0.8484,
+        "median_ms": 0.8085,
+        "sd_ms": 0.1038
+      },
+      "_ratio_rf_over_lgbm": 22.32,
+      "_ratio_rf_pruned_over_lgbm": 1.64,
+      "_ratio_xgb_over_lgbm": 0.26,
+      "_n_alerts": 200
+    },
+    "multiclass": {
+      "LightGBM": {
+        "mean_ms": 22.5698,
+        "median_ms": 22.5572,
+        "sd_ms": 0.4121
+      },
+      "RandomForest": {
+        "mean_ms": 388.6226,
+        "median_ms": 398.3344,
+        "sd_ms": 17.5281
+      },
+      "RandomForest-pruned": {
+        "mean_ms": 11.8656,
+        "median_ms": 12.1669,
+        "sd_ms": 0.9573
+      },
+      "XGBoost": {
+        "mean_ms": 11.131,
+        "median_ms": 11.2225,
+        "sd_ms": 0.8713
+      },
+      "_ratio_rf_over_lgbm": 17.66,
+      "_ratio_rf_pruned_over_lgbm": 0.54,
+      "_ratio_xgb_over_lgbm": 0.5,
+      "_n_alerts": 50
+    }
+  },
+  "unsw_nb15": {
+    "binary": {
+      "LightGBM": {
+        "mean_ms": 3.4517,
+        "median_ms": 3.4399,
+        "sd_ms": 0.0471
+      },
+      "RandomForest": {
+        "mean_ms": 2834.5651,
+        "median_ms": 2771.1476,
+        "sd_ms": 122.7483
+      },
+      "RandomForest-pruned": {
+        "mean_ms": 7.7949,
+        "median_ms": 7.706,
+        "sd_ms": 0.2961
+      },
+      "XGBoost": {
+        "mean_ms": 0.9347,
+        "median_ms": 0.9135,
+        "sd_ms": 0.0673
+      },
+      "_ratio_rf_over_lgbm": 805.59,
+      "_ratio_rf_pruned_over_lgbm": 2.24,
+      "_ratio_xgb_over_lgbm": 0.27,
+      "_n_alerts": 200
+    },
+    "multiclass": {
+      "LightGBM": {
+        "mean_ms": 39.1227,
+        "median_ms": 38.9349,
+        "sd_ms": 0.52
+      },
+      "RandomForest": {
+        "mean_ms": 6585.4068,
+        "median_ms": 6575.1339,
+        "sd_ms": 29.7151
+      },
+      "RandomForest-pruned": {
+        "mean_ms": 14.8079,
+        "median_ms": 14.137,
+        "sd_ms": 1.2164
+      },
+      "XGBoost": {
+        "mean_ms": 15.2142,
+        "median_ms": 15.023,
+        "sd_ms": 0.4596
+      },
+      "_ratio_rf_over_lgbm": 168.88,
+      "_ratio_rf_pruned_over_lgbm": 0.36,
+      "_ratio_xgb_over_lgbm": 0.39,
+      "_n_alerts": 50
+    }
+  },
+  "edge_iiot": {
+    "binary": {
+      "LightGBM": {
+        "mean_ms": 1.7879,
+        "median_ms": 1.7917,
+        "sd_ms": 0.0132
+      },
+      "RandomForest": {
+        "mean_ms": 321.8236,
+        "median_ms": 321.4717,
+        "sd_ms": 4.9839
+      },
+      "RandomForest-pruned": {
+        "mean_ms": 2.3808,
+        "median_ms": 2.3169,
+        "sd_ms": 0.2336
+      },
+      "XGBoost": {
+        "mean_ms": 0.4507,
+        "median_ms": 0.436,
+        "sd_ms": 0.0659
+      },
+      "_ratio_rf_over_lgbm": 179.42,
+      "_ratio_rf_pruned_over_lgbm": 1.29,
+      "_ratio_xgb_over_lgbm": 0.24,
+      "_n_alerts": 200
+    },
+    "multiclass": {
+      "LightGBM": {
+        "mean_ms": 23.4492,
+        "median_ms": 23.2215,
+        "sd_ms": 0.5068
+      },
+      "RandomForest": {
+        "mean_ms": 2588.8131,
+        "median_ms": 2592.2066,
+        "sd_ms": 14.9246
+      },
+      "RandomForest-pruned": {
+        "mean_ms": 5.866,
+        "median_ms": 5.7656,
+        "sd_ms": 1.0871
+      },
+      "XGBoost": {
+        "mean_ms": 10.8155,
+        "median_ms": 10.302,
+        "sd_ms": 0.995
+      },
+      "_ratio_rf_over_lgbm": 111.63,
+      "_ratio_rf_pruned_over_lgbm": 0.25,
+      "_ratio_xgb_over_lgbm": 0.44,
+      "_n_alerts": 50
+    }
+  }
+}

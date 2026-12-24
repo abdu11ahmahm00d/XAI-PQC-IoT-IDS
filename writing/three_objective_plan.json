@@ -1,0 +1,9 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T05:42:46Z",
+  "plan_sha256": "282d9d86986660859eb7c3408daa60529b8bf7509d3675938860afb23af54d09",
+  "reason": "T-047/T-051: three-objective front with latency and baseline explanation costs",
+  "repeats": 3,
+  "seed": 42
+}
