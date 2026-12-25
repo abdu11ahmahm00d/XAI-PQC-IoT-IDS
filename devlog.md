@@ -239,3 +239,56 @@ indexing bug in `src/32_interventional_shap.py`.
   attributing the asymmetry to context setup rather than a cryptographic inversion.
 
 DOCX/PDF rebuilt: 31 pages; cold-read audit clean (0 missing must-haves, 0 stale strings).
+
+## 24 Dec 2026 - T-035 reference-C PQC build and backend profiling
+
+- `src/57_reference_c_pqc.py` clones PQClean at commit `0586a824`, compiles the portable
+  reference C implementations of ML-KEM-768 and ML-DSA-44 with MSVC `/O2` and no SIMD flags
+  (sources in `src/reference_c/`, Windows CSPRNG shim included), and times them on the same host.
+  Reference C: ML-KEM-768 encaps 0.154 ms, decaps 0.163 ms, ML-DSA-44 sign 0.710 ms.
+  The software backend matches it at encapsulation (0.122/0.161 ms) but is 17.8x slower at
+  signing (12.68 ms); OpenSSL signs in 0.94 ms. The 8-13x gap is therefore specific to the
+  pqcrypto Rust signing path, not to scalar code, ML-DSA or post-quantum cryptography.
+- `src/55_pqc_profile.py` cProfiles the software backend: Python wrapper self-time is 0.00% of
+  the total, so the cost sits inside the compiled call. It also records pqcrypto 1.0.0 metadata
+  and the OpenSSL compiler line (`-march=nocona`, no AVX2), which rules out a SIMD explanation.
+- Manuscript: Section 4.7 now describes three backends, the paragraph after Table 7 reports the
+  reference-C comparison, Table 7 gains reference-C rows and Table A11 records the profiling.
+  All "non-SIMD backend" prose removed.
+
+## 25 Dec 2026 - T-028 capacity sweep, T-054 Edge-IIoTset artefacts
+
+- T-028: `src/59_param_sensitivity.py` sweeps LightGBM leaves (31/63/127), Random Forest
+  depth with leaf=5 (6/8/12/unlimited) and XGBoost depth (3/6/9) over eight seeds on ToN-IoT
+  multi-class, paired by seed against the reported configuration. LightGBM is flat
+  (0.8197/0.8192/0.8193, paired +0.0001 at 127 leaves, worst seed -0.0012). Random Forest's
+  advantage is single-sample leaves, not depth: leaf=5 costs about 0.10 macro-F1 at every
+  depth (0.8075 at unlimited depth vs 0.9023 reported). XGBoost depth 3 scores 0.9190 +/- 0.0466
+  against 0.8333 +/- 0.0472 at the frozen depth 6 (+0.0857 paired, losing on one seed), so the
+  reported XGBoost score is conservative by about 0.09 macro-F1. Section 5.1 and Table A13.
+- T-054: `src/58_artefact_feature_audit.py` audits the eleven Edge-IIoTset transport-artefact
+  columns (per-flow ack/seq counters, packet checksums, the capture stream index, inter-packet
+  delta, Modbus transaction ids) with single-feature AUC and an eight-seed artefact-free rerun.
+  Removing them drops binary macro-F1 from 0.9106 to 0.4476 and multi-class from 0.8488 to 0.1939.
+  `src/62_artefact_control.py` separates the two causes: on the reported splits with the same
+  columns removed only at fit time the paired loss is -0.2561 (binary LightGBM) and -0.3756
+  (multi-class), so about half is the fields and half the coarser grouping they induce. The top
+  features move from tcp.ack/tcp.seq/udp.stream to dns.qry.name.len, tcp.connection.syn and
+  tcp.connection.synack. Edge-IIoTset is now reported as a capture-dependent upper bound.
+  Section 5.1, Table A12, `src/artefact_list.py` holds the shared drop list.
+- T-051: `src/60_single_output_rf.py` trains and times the one-vs-rest projection the reviewer
+  asked for: ten binary 250-tree forests per seed, three seeds, 50 shared alert rows, TreeSHAP
+  repeated three times. One class costs 3,704 ms per alert against 18,960 ms for the shared
+  multi-output forest, but explaining all ten classes costs 37,042 ms (1.95x the shared forest,
+  30.6x LightGBM at 1,212 ms), and the ten forests serialize to 217.2 MB against 163.6 MB.
+  Section 5.3 and Table A14; the "no one-output slice" wording now distinguishes the trained
+  ensemble from the separately trained projection.
+- T-032: `src/61_timing_control.py` pins the process to cores 2-5 at high priority on the High
+  performance power plan, interleaves four models inside each of three sessions (five inference
+  repeats, two TreeSHAP repeats), and bootstraps 95% median intervals (2,000 resamples) for ToN-IoT
+  binary and UNSW-NB15 multi-class. TreeSHAP medians: ToN-IoT binary 1.36 ms (XGBoost), 4.12
+  (LightGBM), 5.63 (pruned forest), 70.8 (unconstrained forest); UNSW-NB15 multi-class 16.3
+  (pruned forest), 20.9 (XGBoost), 59.2 (LightGBM), 7,322 (unconstrained forest). Frequency
+  cannot be locked from user space; the power scheme and measured 2.8 GHz state are recorded.
+  Section 4.5 and 5.1 add the controlled repeat and Table A15 reports medians, intervals and
+  min-max.

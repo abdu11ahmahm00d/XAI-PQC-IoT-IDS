@@ -1,0 +1,18 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T15:15:53Z",
+  "dataset": "ton_iot",
+  "n_alerts": 50,
+  "n_trees": 250,
+  "plan_sha256": "51a0136e94cfb3629715acf6a904fe719dc07fc6eb94dad1c13b923c6fab25f6",
+  "protocol": "same alert rows and grouped split within a seed; alternating explainer order; TreeSHAP tree_path_dependent",
+  "reason": "T-051: build and time a one-vs-rest single-output RF projection",
+  "repeats": 3,
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "task": "multiclass"
+}

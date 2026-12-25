@@ -1,0 +1,36 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T15:14:23Z",
+  "dropped_features": [
+    "tcp.ack",
+    "tcp.ack_raw",
+    "tcp.seq",
+    "tcp.checksum",
+    "icmp.checksum",
+    "icmp.seq_le",
+    "icmp.unused",
+    "udp.stream",
+    "udp.time_delta",
+    "mbtcp.trans_id",
+    "mbtcp.unit_id"
+  ],
+  "models": [
+    "LightGBM",
+    "RandomForest"
+  ],
+  "plan_sha256": "d0fedbeeb23333b4edcf63141294f7920b186b8b10f3cd472dcca19c12b36b30",
+  "rationale": "per-flow sequence/ack counters, packet checksums, stream index, inter-packet delta and Modbus transaction identifiers are capture artefacts; protocol semantics (flags, SYN/FIN/RST, lengths, MQTT headers) are retained",
+  "reason": "T-054: Edge-IIoTset top SHAP features are transport artefacts",
+  "seeds": [
+    42,
+    123,
+    2024,
+    7,
+    13,
+    19,
+    2025,
+    2026
+  ],
+  "split_note": "dropping columns changes the feature-vector hashes, so the artefact-free run uses its own grouped splits at the same seeds"
+}

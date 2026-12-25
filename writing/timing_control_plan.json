@@ -1,0 +1,35 @@
+{
+  "added_after_frozen_plan": true,
+  "bootstrap_resamples": 2000,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T15:17:21Z",
+  "frequency_note": "user-space frequency locking is unavailable; the active power scheme is recorded and the process is pinned and raised to high priority",
+  "models": [
+    "LightGBM",
+    "RandomForest-pruned",
+    "RandomForest",
+    "XGBoost"
+  ],
+  "n_jobs": 4,
+  "pin_cores": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "plan_sha256": "899cc2edc1d6066c5b90951d5b2fd2edcbe4083d808eb2d46ec83fcfc46157cb",
+  "protocol": "one grouped split per setting; models trained once; inference and TreeSHAP timed on the same test rows in three interleaved sessions",
+  "reason": "T-032: timings were unpinned and uncontrolled on a 2017 laptop CPU",
+  "repeats": 5,
+  "sessions": 3,
+  "settings": [
+    [
+      "ton_iot",
+      "binary"
+    ],
+    [
+      "unsw_nb15",
+      "multiclass"
+    ]
+  ]
+}

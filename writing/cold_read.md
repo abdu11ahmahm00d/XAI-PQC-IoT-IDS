@@ -2,7 +2,30 @@
 
 **Verdict:** FIX-THEN-SUBMIT (content blockers resolved; remaining are T1 metadata, IEEE template conversion and the Zenodo DOI)
 
-## v3 copy — grouped split (blocker 6), 2026-12-13
+## v4 copy - reviewer batch (2026-12-25)
+
+**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (35 pages, paper 6 folder)
+**Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
+**Hashes:** PDF `0a467353f73ce2e33d675837239f8e12f4e06e773aee266345ce04fa594e446b`; DOCX `bf1f51b8fc79f9e952545673ee02f26b52adb6baa039f277c2678fa447261481`
+**Method:** `cold_read_audit.py` over PDF text.
+
+### What changed
+
+- T-028 eight-seed capacity sweep (Table A13): LightGBM flat across 31/63/127 leaves (0.8197/0.8192/0.8193, paired +0.0005/+0.0001); Random Forest's lead comes from single-sample leaves (leaf=5 at any depth costs about 0.10 macro-F1); XGBoost depth 3 scores 0.9190 +/- 0.0466 against 0.8333 +/- 0.0472 at the frozen depth 6.
+- T-054 Edge-IIoTset transport-artefact audit (Table A12): eleven fields dropped; artefact-free rerun collapses binary macro-F1 0.9106 -> 0.4476 and multi-class 0.8488 -> 0.1939; a control on the original splits (paired, three seeds) gives -0.2561 and -0.3756, so about half the loss is the fields and half the coarser grouping. Edge-IIoTset is now reported as a capture-dependent upper bound in the abstract, Section 5.1, limitations and conclusion.
+- T-051 single-output RF projection (Table A14, three seeds): one class 3,704 ms vs 18,960 ms shared forest, but all ten classes 37,042 ms (1.95x shared, 30.6x LightGBM) and 217.2 MB against 163.6 MB.
+- T-032 pinned, interleaved timing with bootstrap CIs (Table A15): TreeSHAP medians 1.36/4.12/5.63/70.8 ms (ToN-IoT binary; XGBoost/pruned/LightGBM/forest) and 16.3/20.9/59.2/7,322 ms (UNSW-NB15 multi-class). Frequency could not be locked from user space; power plan and 2.8 GHz state recorded.
+- Abstract compressed back to 257 words to carry the Edge-IIoTset caveat.
+
+### Counts (v4)
+
+- Pages: 35
+- Words (PDF text): 18,615
+- Tables: 9 main + appendix Tables A1-A15
+- Figures: 9 embedded
+- Audit: 28/28 must-have strings present, 0 stale, T1 placeholders unchanged.
+
+## v3 copy - grouped split (blocker 6), 2026-12-13
 
 **Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (31 pages, paper 6 folder)
 **Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`

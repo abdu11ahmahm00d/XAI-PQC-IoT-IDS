@@ -1,0 +1,159 @@
+{
+  "_meta": {
+    "measured_utc": "2026-12-25T05:48:29Z",
+    "seeds": [
+      42,
+      2024,
+      2025
+    ],
+    "n_alerts": 50,
+    "n_trees": 250,
+    "repeats": 3
+  },
+  "summary": {
+    "shared_multi_output_ms_mean": 18959.767,
+    "lightgbm_ms_mean": 1212.086,
+    "single_output_per_class_ms_mean": 3704.151,
+    "single_output_all_classes_ms_mean": 37041.508,
+    "single_output_size_mb_mean": 217.18,
+    "shared_size_mb_mean": 163.63,
+    "ratio_all_classes_over_shared": 1.95
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_alerts": 50,
+      "n_classes": 10,
+      "shared_multi_output": {
+        "ms": 19068.682,
+        "sd_ms": 664.676,
+        "size_mb": 163.9
+      },
+      "single_output_projection": {
+        "per_class_ms": {
+          "backdoor": 257.624,
+          "ddos": 4969.095,
+          "dos": 3570.774,
+          "injection": 7690.282,
+          "mitm": 4363.77,
+          "normal": 4540.536,
+          "password": 2701.279,
+          "ransomware": 203.077,
+          "scanning": 2524.503,
+          "xss": 6988.133
+        },
+        "per_class_sd_ms": {
+          "backdoor": 5.306,
+          "ddos": 30.912,
+          "dos": 27.323,
+          "injection": 565.351,
+          "mitm": 327.543,
+          "normal": 299.504,
+          "password": 127.148,
+          "ransomware": 3.319,
+          "scanning": 82.341,
+          "xss": 156.423
+        },
+        "mean_per_class_ms": 3780.907,
+        "all_classes_total_ms": 37809.073,
+        "size_mb_all": 217.56,
+        "build_seconds": 253.09
+      },
+      "lightgbm": {
+        "ms": 1449.376,
+        "sd_ms": 171.77,
+        "size_mb": 25.43
+      }
+    },
+    {
+      "seed": 2024,
+      "n_alerts": 50,
+      "n_classes": 10,
+      "shared_multi_output": {
+        "ms": 20003.485,
+        "sd_ms": 732.722,
+        "size_mb": 163.24
+      },
+      "single_output_projection": {
+        "per_class_ms": {
+          "backdoor": 279.647,
+          "ddos": 5807.377,
+          "dos": 3834.867,
+          "injection": 6708.587,
+          "mitm": 4050.828,
+          "normal": 4011.401,
+          "password": 2675.521,
+          "ransomware": 194.081,
+          "scanning": 2212.821,
+          "xss": 7374.676
+        },
+        "per_class_sd_ms": {
+          "backdoor": 6.645,
+          "ddos": 620.037,
+          "dos": 163.33,
+          "injection": 52.249,
+          "mitm": 281.454,
+          "normal": 87.274,
+          "password": 181.537,
+          "ransomware": 5.846,
+          "scanning": 23.05,
+          "xss": 467.647
+        },
+        "mean_per_class_ms": 3714.981,
+        "all_classes_total_ms": 37149.806,
+        "size_mb_all": 216.31,
+        "build_seconds": 246.0
+      },
+      "lightgbm": {
+        "ms": 1097.83,
+        "sd_ms": 35.332,
+        "size_mb": 25.42
+      }
+    },
+    {
+      "seed": 2025,
+      "n_alerts": 50,
+      "n_classes": 10,
+      "shared_multi_output": {
+        "ms": 17807.133,
+        "sd_ms": 145.425,
+        "size_mb": 163.75
+      },
+      "single_output_projection": {
+        "per_class_ms": {
+          "backdoor": 289.405,
+          "ddos": 5222.883,
+          "dos": 4022.382,
+          "injection": 6876.382,
+          "mitm": 3852.469,
+          "normal": 4124.574,
+          "password": 2640.264,
+          "ransomware": 203.435,
+          "scanning": 2227.597,
+          "xss": 6706.253
+        },
+        "per_class_sd_ms": {
+          "backdoor": 8.502,
+          "ddos": 135.879,
+          "dos": 393.638,
+          "injection": 63.189,
+          "mitm": 21.406,
+          "normal": 133.359,
+          "password": 63.502,
+          "ransomware": 13.138,
+          "scanning": 54.009,
+          "xss": 23.844
+        },
+        "mean_per_class_ms": 3616.564,
+        "all_classes_total_ms": 36165.644,
+        "size_mb_all": 217.67,
+        "build_seconds": 236.55
+      },
+      "lightgbm": {
+        "ms": 1089.052,
+        "sd_ms": 21.104,
+        "size_mb": 25.44
+      }
+    }
+  ]
+}

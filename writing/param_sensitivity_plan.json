@@ -1,0 +1,63 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T15:15:01Z",
+  "dataset": "ton_iot",
+  "design": "one grouped split per seed, shared across configurations; paired by seed",
+  "held_fixed": {
+    "learning_rate": 0.05,
+    "lgbm_n_estimators": 400,
+    "rf_n_estimators": 250,
+    "xgb_n_estimators": 400
+  },
+  "lgbm_num_leaves": [
+    31,
+    63,
+    127
+  ],
+  "plan_sha256": "7dc884649c1a7b99ef2565631141178d6708caac148ecea31dafc0bfef7e06e7",
+  "reason": "T-028: the capacity sensitivity check used three seeds, one bound and LightGBM only",
+  "rf_max_depth": [
+    [
+      "reported (depth=None, leaf=1)",
+      null,
+      1
+    ],
+    [
+      "depth=None, leaf=5",
+      null,
+      5
+    ],
+    [
+      "depth=12, leaf=5",
+      12,
+      5
+    ],
+    [
+      "depth=8, leaf=5",
+      8,
+      5
+    ],
+    [
+      "depth=6, leaf=5",
+      6,
+      5
+    ]
+  ],
+  "seeds": [
+    42,
+    123,
+    2024,
+    7,
+    13,
+    19,
+    2025,
+    2026
+  ],
+  "task": "multiclass",
+  "xgb_max_depth": [
+    3,
+    6,
+    9
+  ]
+}
