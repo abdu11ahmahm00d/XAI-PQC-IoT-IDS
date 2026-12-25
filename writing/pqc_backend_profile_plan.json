@@ -1,0 +1,9 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "created_utc": "2026-12-24T13:28:04Z",
+  "encaps_iters": 1000,
+  "plan_sha256": "c4d90ad78357384e56985447f4ea51a4381f277613e5f5fcfb46fbe9f165cf80",
+  "reason": "T-035: attribute the software/native PQC gap with cProfile and build flags",
+  "sign_iters": 200
+}

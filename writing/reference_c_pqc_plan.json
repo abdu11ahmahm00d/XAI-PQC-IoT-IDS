@@ -1,0 +1,13 @@
+{
+  "added_after_frozen_plan": true,
+  "committed_outputs_overwritten": false,
+  "compiler_flags": "/O2 /W0, no /arch:AVX2, MSVC 2022",
+  "created_utc": "2026-12-24T15:09:53Z",
+  "implementation": "PQClean clean (portable C, no SIMD)",
+  "iterations": {
+    "kem": 1000,
+    "sign": 200
+  },
+  "plan_sha256": "3d9367aa6187f8223f5301c4e3aef2f318aa3e84c8f05fd721a8bcb4f4b73469",
+  "reason": "T-035: reference-C PQC build to test whether the software/native gap is algorithmic, wrapper-specific or SIMD-related"
+}

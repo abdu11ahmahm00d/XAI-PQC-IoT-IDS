@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "added_after_frozen_plan": true,
+    "reason": "T-035: reference-C PQC build to test whether the software/native gap is algorithmic, wrapper-specific or SIMD-related",
+    "implementation": "PQClean clean (portable C, no SIMD)",
+    "compiler_flags": "/O2 /W0, no /arch:AVX2, MSVC 2022",
+    "iterations": {
+      "kem": 1000,
+      "sign": 200
+    },
+    "committed_outputs_overwritten": false,
+    "measured_utc": "2026-12-24T15:11:02Z",
+    "pqclean_commit": "0586a824fc0d49df0b6b6e9179d8d15d06d0974f",
+    "pqclean_repo": "https://github.com/PQClean/PQClean.git",
+    "c_sources_sha256": {
+      "pqc_ref_bench.c": "bb8ad36a8c6a880c81cf4ff48d242284dd08ffaecc9e9e37c84ce0c205915f6e",
+      "randombytes_win.c": "bd3739c4b6c4383d327a6f1da5096b54d65afd51ab6f3bf934397259b3315c05"
+    }
+  },
+  "reference_c": {
+    "language": "C",
+    "implementation": "PQClean clean (reference)",
+    "compiler": "MSVC cl /O2 (no SIMD flags)",
+    "operations": {
+      "ml_kem_768_keygen": {
+        "iters": 1000,
+        "mean_us": 116.276,
+        "median_us": 102.0,
+        "p95_us": 196.4,
+        "min_us": 91.1,
+        "max_us": 246.0,
+        "sd_us": 33.517
+      },
+      "ml_kem_768_encaps": {
+        "iters": 1000,
+        "mean_us": 153.981,
+        "median_us": 143.6,
+        "p95_us": 241.0,
+        "min_us": 114.3,
+        "max_us": 419.1,
+        "sd_us": 36.357
+      },
+      "ml_kem_768_decaps": {
+        "iters": 1000,
+        "mean_us": 162.632,
+        "median_us": 146.3,
+        "p95_us": 219.7,
+        "min_us": 124.9,
+        "max_us": 540.2,
+        "sd_us": 39.844
+      },
+      "ml_dsa_44_sign": {
+        "iters": 200,
+        "mean_us": 710.149,
+        "median_us": 590.15,
+        "p95_us": 1523.8,
+        "min_us": 248.0,
+        "max_us": 2254.3,
+        "sd_us": 396.14
+      }
+    },
+    "shared_secret_match": true,
+    "signature_verify_ok": true
+  },
+  "software_backend": {},
+  "native_openssl": {}
+}
