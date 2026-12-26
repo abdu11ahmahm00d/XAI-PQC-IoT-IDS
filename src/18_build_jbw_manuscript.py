@@ -158,12 +158,15 @@ def main() -> None:
     budget = load(root / "alert_path_budget.json") if (root / "alert_path_budget.json").exists() else []
     class_frac = load(root / "grouped_split_class_fractions.json") if (root / "grouped_split_class_fractions.json").exists() else {}
     flow_cost = load(root / "flow_cost.json") if (root / "flow_cost.json").exists() else {}
+    cost_sum = load(root / "xai_cost_protocol_summary.json") if (root / "xai_cost_protocol_summary.json").exists() else []
+    cost_by = {(e["dataset"], e["task"]): e for e in cost_sum}
     mlp = load(root / "mlp_baseline_findings.json") if (root / "mlp_baseline_findings.json").exists() else {}
     ledger = load(root / "feature_ledger.json") if (root / "feature_ledger.json").exists() else {}
     op = {}
     if (root / "research_strengthening_findings.json").exists():
         op = load(root / "research_strengthening_findings.json").get("binary_operational", {})
     attr_base = load(root / "attribution_baselines_findings.json") if (root / "attribution_baselines_findings.json").exists() else {}
+    deletion = load(root / "deletion_curve_findings.json") if (root / "deletion_curve_findings.json").exists() else {}
     inter = load(root / "interventional_shap.json") if (root / "interventional_shap.json").exists() else {}
     rank_audit = load(root / "ranking_audit.json") if (root / "ranking_audit.json").exists() else {}
     front3 = load(root / "three_objective_front.json") if (root / "three_objective_front.json").exists() else {}
@@ -277,28 +280,31 @@ def main() -> None:
     # ---- abstract ----------------------------------------------------------
     doc.add_heading("Abstract", level=1)
     para(doc,
-         "IoT gateways face a widening attack surface, and quantum-capable adversaries endanger "
+         "IoT gateways face widening attack surfaces, and quantum-capable adversaries endanger "
          "long-lived telemetry keys. Post-quantum cryptography and explainable detection "
          "are usually studied apart: primitives without a detector, attributions without a cost "
          "or a randomisation test. We present RX-IDS, coupling gradient-boosted detection, "
          "alert-level TreeSHAP explanation and NIST post-quantum alert authentication. Detectors "
          "train on leakage-filtered features from ToN-IoT, UNSW-NB15 and Edge-IIoTset over eight "
          "seeds; only alerts are explained, each signed with ML-DSA-44 over a canonical envelope "
-         "carrying the model hash and top-5 local SHAP values, with an ML-KEM-768 session key. "
-         "Grouped evaluation, keeping duplicate feature vectors on one side, lowers ToN-IoT "
-         "multi-class macro-F1 from 0.95 to 0.82 for LightGBM while UNSW-NB15 and Edge-IIoTset "
-         "rise. An artefact audit shows the Edge-IIoTset binary lead rests on capture "
-         "bookkeeping: removed, binary macro-F1 halves, so those numbers are upper bounds. "
-         "Explaining the alerted class costs 3.0 ms per alert. Label permutation "
-         "leaves the global SHAP ranking largely unchanged on ToN-IoT and Edge-IIoTset, so only "
-         "per-alert local relevance against a random-5 control is claimed. Authenticating an "
-         "alert costs "
+         "carrying the model hash and top-5 SHAP values, with an ML-KEM-768 session key. "
+         "A coarse quantised, class-stratified grouped split keeps duplicate vectors on one "
+         "side, narrowing per-class test-share deviation; multi-class macro-F1 moves modestly "
+         "(ToN-IoT 0.954 to 0.946, UNSW-NB15 0.593 to 0.628, Edge-IIoTset 0.831 to 0.816), "
+         "while 99% of ToN-IoT test rows still have a training neighbour within 0.1, so "
+         "scores remain upper bounds. An artefact audit shows Edge-IIoTset rests heavily on "
+         "capture bookkeeping: with eleven transport-artefact fields removed on fresh "
+         "splits, LightGBM's binary macro-F1 falls from 0.90 to 0.30 and its multi-class score "
+         "from 0.82 to 0.10, so these are capture-dependent upper bounds. Alerted-class "
+         "TreeSHAP costs 2.4 to 4.9 ms per alert. Label "
+         "permutation leaves global SHAP rankings largely unchanged on ToN-IoT and "
+         "Edge-IIoTset, so only per-alert relevance against a random-5 control is claimed. "
+         "Authenticating an alert costs "
          f"{path_soft_total:.1f} ms on a software post-quantum backend and "
          f"{path_native_total:.1f} ms on a native provider, {path_classical_total:.1f} ms "
-         "classically; the full path is about 17 ms portably and "
-         "5 ms natively, so a native provider moves the dominant cost from signing to "
-         "explanation. These are host-PC prices; "
-         "constrained-device deployment needs future validation.")
+         "classically; the full path is 16 to 20 ms portably and 4 to 7 ms natively, so the "
+         "native build is explanation-bound. These are host-PC prices; constrained-device "
+         "deployment needs validation.")
 
     para(doc,
          "Keywords: Gradient boosting; LightGBM; TreeSHAP; Explainable machine learning; IoT "
@@ -307,7 +313,7 @@ def main() -> None:
     for bullet in [
         "Size compared against capacity-matched baselines, not only an unconstrained forest",
         "Eight seeds over three datasets separate split variance from model variance",
-        "Alerted-class TreeSHAP costs 2\u20135 ms per alert, all-class 11\u201315 times more",
+        "Alerted-class TreeSHAP costs 2\u20135 ms per alert, all-class 11\u201314 times more on multi-class tasks",
         "Global |SHAP| rankings barely move under label permutation on two datasets - a failed sanity check - so only local relevance is claimed",
         f"Alert authentication is {path_native_total:.1f} ms on a native PQC provider and {path_soft_total:.1f} ms on a software backend",
     ]:
@@ -504,11 +510,12 @@ def main() -> None:
          "src_ip, dst_ip, src_port, dst_port, dns_query, http_uri, http_user_agent, certificate "
          "subject and issuer fields, and selected MIME and weird add-ons. proto and service are "
          "kept: they are protocol and Zeek service labels, not identifiers or port proxies. "
-         "Removing both columns changes multi-class macro-F1 by at most 0.012 (UNSW-NB15; "
-         "0.001 on ToN-IoT, none on Edge-IIoTset), so they do not carry the dropped port "
-         "information in any way that changes the result. A probe trained on the retained features "
-         "to predict the dropped destination port does no better than the majority class "
-         "(accuracy 0.371 against 0.409), so the port information is not recoverable. "
+         "Removing both columns changes multi-class macro-F1 by 0.017 on ToN-IoT and 0.013 on "
+         "UNSW-NB15 (Edge-IIoTset has no such columns), so they carry some signal but not enough "
+         "to change any conclusion. A probe trained on the retained features to predict the "
+         "dropped destination port (21 port classes) reaches accuracy 0.398 against a 0.369 "
+         "majority baseline and macro-F1 0.043, so the port information is essentially not "
+         "recoverable. "
          "The targets are label "
          "(binary) and type (multi-class).")
     para(doc,
@@ -517,8 +524,8 @@ def main() -> None:
          "carry binary label 0. The registry records each raw file's SHA-256 and row count, so a "
          "mirror copy can be checked against it. On the authors' official train/test partition, "
          "with encoders fitted on the training file only, the same LightGBM reaches binary "
-         "macro-F1 0.904 (F1 0.919) and multi-class 0.524, below the re-split values (0.942 and "
-         "0.624), so re-splitting is more optimistic than the official partition.")
+         "macro-F1 0.903 (F1 0.919) and multi-class 0.524, below the re-split values (0.941 and "
+         "0.628), so re-splitting is more optimistic than the official partition.")
     para(doc,
          "Edge-IIoTset. The ML-ready CSV has host, port, URI, payload and topic identifiers "
          "removed, and binary polarity is verified against normal attack types.")
@@ -529,39 +536,49 @@ def main() -> None:
     doc.add_heading("4.2. Preprocessing and splitting", level=2)
     para(doc,
          "In order: dedupe raw rows; replace dash placeholders and coerce numeric-looking objects; "
-         "drop leakage columns; hash each remaining feature vector and keep identical vectors on "
-         "one side of a stratified group split that targets 80/20 on the multi-class label; "
+         "drop leakage columns; quantise and hash the remaining feature vector and place whole "
+         "groups into five folds by class-weighted assignment over the multi-class label; "
          "median-impute numerics from training statistics; ordinal-encode categoricals with "
          "unknown mapped to -1; fit the multi-class label encoder on training labels only. "
          "Grouping is necessary because raw-row dedupe runs while identifiers are still present: "
          "rows that differed only in IP or port can collapse to the same feature vector after the "
          "drops. A single-feature AUC sentinel monitors every feature, numeric and encoded "
-         "categorical, and a duplicate probe reports any test row whose feature vector also "
-         "occurs in training. The sentinel warns when a feature's single-feature AUC exceeds "
-         "0.995, and the probe when more than 0.5% of test rows have a train twin.")
+         "categorical, and a duplicate probe reports any test row whose group key also occurs in "
+         "training. The sentinel warns when a feature's single-feature AUC exceeds 0.995, and the "
+         "probe when more than 0.5% of test rows share a training key.")
     para(doc,
          "The group key is a stable hash of the cleaned feature values before imputation and "
-         "encoding, so a test row cannot share a feature vector with a training row. The split "
-         "size is approximate because a group is indivisible; the realised train and test counts "
-         "are reported per seed. Identical vectors that carry different labels are kept together "
-         "as genuine label noise rather than split across the boundary.")
+         "encoding, coarsened first: numeric columns with at most 32 distinct observed values stay "
+         "exact (rounded to ten decimals, missing filled at the median), higher-cardinality "
+         "numeric columns are cut into at most 20 quantile bins, and strings stay exact with "
+         "missing values held as a distinct token. The key uses no label information. Whole groups "
+         "go to one fold, so no group straddles the boundary and a test row cannot fall in a "
+         "training bin; the cost is indivisibility. Groups are assigned largest first in a seeded "
+         "permuted order to the fold that minimises the inverse-class-total-squared weighted "
+         "squared deviation from the equal class-share target; the test fold is the fold whose "
+         "largest per-class inclusion-fraction deviation from 0.20 is smallest among folds "
+         "holding 15-25% of rows (tie-break: closeness to 20%). The realised train and test counts "
+         "and every per-class fraction are reported per seed (Table A2). Identical vectors or "
+         "near-duplicates that fall in the same coarse group and carry different labels stay "
+         "together as genuine label noise rather than split across the boundary.")
     para(doc,
-         "Measured on the cleaned data, a random 80/20 split leaves 53.7% of ToN-IoT test rows and "
-         "45.3% of UNSW-NB15 test rows sharing a feature vector with training (4.1% for "
-         "Edge-IIoTset). The grouped split reports no such rows at any seed. Its effect on accuracy "
-         "is not uniformly negative: multi-class macro-F1 falls on ToN-IoT (0.95 to 0.82) but "
-         "rises on UNSW-NB15 (0.59 to 0.62) and Edge-IIoTset (0.83 to 0.85), and binary F1 "
-         "moves by at most 0.004 (results/random_vs_grouped.md). The rises are consistent with "
-         "fewer conflicting-label twins straddling the boundary; the ToN-IoT fall is the duplicate "
-         "memorisation the random split allowed. On Edge-IIoTset binary the forest leads "
-         "LightGBM under both splits, so that lead is not an inflation artefact.")
+         "Measured on the cleaned data, a random 80/20 split leaves 53.7% of ToN-IoT test rows, "
+         "45.3% of UNSW-NB15 test rows and 4.1% of Edge-IIoTset test rows sharing a feature vector "
+         "with training. The grouped split reports no such rows at any seed. Its effect on accuracy "
+         "is modest and mixed: multi-class macro-F1 changes from 0.954 to 0.946 on ToN-IoT, from "
+         "0.593 to 0.628 on UNSW-NB15 and from 0.831 to 0.816 on Edge-IIoTset, while binary F1 "
+         "moves by at most 0.0085 (results/random_vs_grouped.md). The changes are small and do "
+         "not share a direction across datasets: the grouped split removes a bounded rather than a "
+         "decisive share of the random-split advantage. On Edge-IIoTset binary the forest "
+         "still leads LightGBM under both splits, so that lead is not an inflation artefact.")
     para(doc,
-         "Exact grouping is not near-duplicate grouping. In standardised feature space, 99.9% of "
-         "sampled ToN-IoT test rows and 97.2% of Edge-IIoTset rows have a training neighbour "
-         "within distance 0.1 (UNSW-NB15: 16.3%), with median nearest-neighbour distances of "
-         "0.000, 0.013 and 0.275 (results/near_duplicate.json). The grouped results therefore "
-         "remove exact leakage only and remain an upper bound against a near-duplicate-aware "
-         "split, which is why we do not claim that all duplicate leakage is gone.")
+         "Coarse grouping is not near-duplicate grouping. In standardised feature space, 99.4% of "
+         "sampled ToN-IoT test rows and 76.2% of Edge-IIoTset rows still have a training neighbour "
+         "within distance 0.1 (UNSW-NB15: 15.8%), with median nearest-neighbour distances of "
+         "0.000, 0.030 and 0.290 (results/near_duplicate.json). Bin-boundary jitter therefore "
+         "leaves nearby rows on both sides even though no group key is shared, so the grouped "
+         "results remain an upper bound against a stricter near-duplicate-aware split and we do "
+         "not claim that all duplicate leakage is gone.")
     if artefact:
         dropped = artefact["_meta"]["dropped_available"]
         para(doc,
@@ -579,19 +596,23 @@ def main() -> None:
              "is between two complete protocols, not a paired edit of one, and Section 5.1 adds a "
              "control on the original splits that isolates the feature effect.")
     para(doc,
-         "Class shares are approximate too. On the same groups, a StratifiedGroupKFold "
-         "assignment keeps each class within 0.000 to 0.105 of its overall share, against 0.281 "
-         "to 0.827 for the greedy class-balanced assignment used here (worst classes: Edge-IIoTset "
-         "ransomware, UNSW-NB15 exploits, ToN-IoT injection). The greedy version was chosen because "
-         "it runs in seconds rather than tens of seconds and is recomputed by every downstream "
-         "script; Table A2 discloses the realised per-class fractions, and a switch to the library "
+         "Class shares are approximate too. On the same coarse groups, a StratifiedGroupKFold "
+         "assignment (seed 42) keeps each class within 0.001 of its nominal share on UNSW-NB15, "
+         "0.152 on Edge-IIoTset (ddos_udp 4.8%) and 0.150 on ToN-IoT (scanning 5.0%), against "
+         "0.001, 0.152 (ddos_udp 4.8%) and 0.142 (scanning 5.8%) for the class-weighted greedy "
+         "placement used here. Both assignments leave the same 0.001 residual on UNSW-NB15 and "
+         "the same ddos_udp floor on Edge-IIoTset; on ToN-IoT the greedy placement is 0.008 "
+         "closer than the library assignment, and it runs in seconds rather than tens of seconds "
+         "and is recomputed by every downstream script. The residual deviations on ToN-IoT and "
+         "Edge-IIoTset are the indivisibility floor of the data, not a failure of the placement "
+         "rule; Table A2 discloses the realised per-class fractions, and a switch to the library "
          "assignment would be a full rerun.")
     para(doc,
          "Treating the coded categoricals as native LightGBM categoricals rather than ordered "
-         "codes changes multi-class macro-F1 by at most 0.001 (UNSW-NB15 0.6290 to 0.6280; "
-         "ToN-IoT and Edge-IIoTset unchanged), but on UNSW-NB15 it changes two of the five top "
-         "global SHAP features, so that ranking is encoding-sensitive. The reported models keep "
-         "the ordinal encoding of the frozen plan.")
+         "codes changes multi-class macro-F1 by at most 0.0004 (0.9433 to 0.9437 on ToN-IoT, "
+         "0.6223 to 0.6219 on UNSW-NB15, unchanged on Edge-IIoTset), but on UNSW-NB15 it swaps "
+         "one of the five top global SHAP features (proto for smean), so that ranking is "
+         "encoding-sensitive. The reported models keep the ordinal encoding of the frozen plan.")
     doc.add_heading("4.3. Learning models and frozen hyperparameters", level=2)
     add_caption(doc, "Table 2. Frozen hyperparameters.")
     add_table(doc, [
@@ -606,12 +627,13 @@ def main() -> None:
          "Hyperparameters were fixed in a hashed pre-analysis plan on 24 November 2026 and not "
          "tuned on the test set; the plan records the values but not a tuning rationale. An "
          "equal-budget check on ToN-IoT multi-class gives LightGBM, Random Forest and XGBoost "
-         "eight configurations each, scored on a validation fold carved from training rows: "
-         "the best LightGBM configuration scores 0.8188 on the grouped test against 0.8187 for "
-         "the frozen one, and the best XGBoost 0.8190, so tuning buys nothing measurable. The "
-         "same check shows why tuning against a random validation fold is treacherous: that "
-         "fold reads about 0.95 for every learner while the grouped test reads 0.82 for the "
-         "boosters, so a random split would select configurations on an inflated metric. A "
+         "eight configurations each, scored on a random validation fold carved from the grouped "
+         "training rows. The best LightGBM configuration (63 leaves, 500 trees) scores 0.9415 on "
+         "the grouped test against 0.9443 for the frozen model on the same split, the best "
+         "XGBoost 0.9418 and the best forest 0.9330, so tuning buys nothing measurable. The "
+         "validation fold reads about 0.95 for every learner while the grouped test reads 0.93 to "
+         "0.94, so a random validation fold still overstates grouped performance by one to two "
+         "points. A "
          "three-seed sensitivity check at 31, 63 and 127 leaves asks whether the detection "
          "conclusions depend on the frozen 63. Capacity-matched baselines were fixed before "
          "evaluation: pruned Random Forest (depth 8, minimum leaf 5), ExtraTrees (depth 12, "
@@ -623,7 +645,10 @@ def main() -> None:
          "inspecting three-seed variance, especially on UNSW. The three-seed values that motivated the extension predate the grouped rerun and are not comparable to those reported. The extension carries its own hash; "
          "the frozen learner plan is unchanged and no runs are dropped. The deviations from the "
          "original plan are listed here: the grouped split replaced the row-level split after the "
-         "straddle diagnostic (writing/grouped_split_plan.json), the seed set was extended after "
+         "straddle diagnostic (writing/grouped_split_plan.json), the group definition was "
+         "coarsened to quantised keys with class-weighted fold placement after the near-duplicate "
+         "and stratification review (writing/coarse_stratified_split_plan.json), the seed set was "
+         "extended after "
          "three-seed variance (writing/preanalysis_extension.json), the operational metrics and "
          "capacity-matched baselines are post-hoc extensions, and H3 is reported as not supported "
          "as registered rather than reinterpreted. Each master seed drives "
@@ -635,10 +660,14 @@ def main() -> None:
          "variance decomposition on five draws with the frozen LightGBM settings separates "
          "the two sources the master seed bundles: varying the model seed on a fixed split "
          "moves macro-F1 far less than varying the split with a fixed model seed. The gap is "
-         "visible on UNSW-NB15 multi-class (variance 0.000044 across splits versus 0.000003 "
-         "across model seeds, SD 0.0066 against 0.0017), and both variances are at or below "
-         "0.000005 elsewhere. The eight-seed protocol therefore measures split-to-split "
-         "variability, which this decomposition shows dominates model-initialisation variability.")
+         "largest on UNSW-NB15 multi-class (variance 0.000106 across splits versus 0.000001 "
+         "across model seeds, SD 0.0103 against 0.0010), and runs the same way on Edge-IIoTset "
+         "multi-class (0.000008 versus 0.000001, SD 0.0028 against 0.0011) and ToN-IoT "
+         "multi-class (0.000003 versus below 0.000001, SD 0.0017 against 0.0006); on binary "
+         "tasks both variances are at or below 0.000004, with Edge-IIoTset binary the one near-tie "
+         "(0.000004 against 0.000003). The eight-seed protocol therefore measures split-to-split "
+         "variability, which this decomposition shows dominates model-initialisation variability "
+         "for the multi-class results.")
     doc.add_heading("4.5. Alert-level TreeSHAP", level=2)
     para(doc,
          "Cost is measured in one process on one host PC (Intel Core i7-7700HQ, eight hardware "
@@ -788,45 +817,58 @@ def main() -> None:
          "eight-seed means.")
     doc.add_heading("5.1. Detection quality and model size", level=2)
     para(doc,
-         "Table 3 summarises binary and multi-class performance under the grouped split. On "
-         "ToN-IoT, binary LightGBM reaches F1 0.9976\u00b10.0004, a paired difference of +0.0002 "
-         "from Random Forest (0.9975\u00b10.0004; LightGBM ahead on 5/8 seeds). Multi-class behaves "
-         "differently. The same LightGBM configuration under a random 80/20 split scores 0.9543; "
-         "the grouped split gives 0.8192\u00b10.0016 at 25.4 MB. The drop is concentrated in xss "
-         "(F1 0.929 to 0.004) and ransomware (0.948 to 0.558), while mitm is unchanged (0.747 to "
-         "0.745). Random Forest averages 0.9023\u00b10.0701 at 164.3 MB but is bimodal, scoring "
-         "0.817\u20130.818 on seeds 7, 42 and 2025 and 0.951\u20130.957 on the other five. Its swing "
-         "is also xss and ransomware: at the low end it scores xss 0.001 and ransomware 0.56, at "
-         "the high end 0.954 and 0.94. Train and test class counts are nearly identical across "
-         "seeds, so the difference is near-duplicate family structure rather than class coverage: "
-         "exact-hash grouping removes exact twins, but an unlimited-depth forest can still "
-         "memorise near-duplicates that land in training. We therefore read the ToN-IoT forest "
-         "mean as instability, not superiority. On UNSW-NB15, multi-class LightGBM leads at "
-         "0.6238\u00b10.0054 against 0.6099\u00b10.0073, while binary F1 is 0.9559\u00b10.0004 "
-         "against 0.9574\u00b10.0006. On Edge-IIoTset, Random Forest leads both tasks: "
-         "0.8704\u00b10.0025 against 0.8488\u00b10.0018 multi-class, and binary F1 "
-         "0.9802\u00b10.0005 against 0.9696\u00b10.0008. Across the 24 dataset-seed runs the "
-         "duplicate probe finds no test row sharing a feature vector with training, the expanded "
-         "sentinel raises no warning, and the realised test fraction is 0.1987\u20130.2000.")
+         "Table 3 summarises binary and multi-class performance under the coarse grouped split. "
+         "On ToN-IoT, binary F1 is 0.9979\u00b10.0017 for LightGBM against 0.9985\u00b10.0006 for "
+         "Random Forest (paired LightGBM-minus-forest \u22120.0006, 2/8 seeds, Nadeau-Bengio "
+         "p = 0.45) and binary macro-F1 0.9954 against 0.9967. Multi-class is clearer: LightGBM "
+         "reaches 0.9457\u00b10.0052 at 25.5 MB against 0.9284\u00b10.0100 at 146.2 MB for the "
+         "forest, ahead by 0.0173 on 8/8 seeds (p = 0.006). The classes whose duplicate families "
+         "dominated the random split now score xss 0.910\u00b10.018 and ransomware "
+         "0.993\u00b10.005, with mitm 0.716\u00b10.030; the forest is not bimodal under this "
+         "split (SD 0.010 across the eight master seeds and 0.009 across 28 splits) and trails "
+         "on mitm 0.672\u00b10.072, xss 0.831 and injection 0.911. "
+         "Against the random split the same multi-class LightGBM loses 0.0086 (0.9543 to 0.9457). "
+         "On UNSW-NB15, binary F1 is 0.9553\u00b10.0011 against 0.9570\u00b10.0008 for the forest "
+         "(p = 0.043), while multi-class LightGBM leads 0.6279\u00b10.0088 against "
+         "0.6089\u00b10.0076 (8/8, p = 0.003). On Edge-IIoTset the forest leads binary on both "
+         "macro-F1 (0.9132\u00b10.0124 against 0.9032\u00b10.0100) and F1 (0.9716\u00b10.0055 "
+         "against 0.9648\u00b10.0046), while LightGBM leads multi-class 0.8156\u00b10.0032 "
+         "against 0.8092\u00b10.0032 (8/8, p = 0.003). Across the 24 dataset-seed runs the "
+         "duplicate probe finds no test row sharing a grouped key with training, the expanded "
+         "sentinel raises no warning, and the realised test fraction is 0.1885 (Edge-IIoTset) to "
+         "0.2000 (UNSW-NB15).")
     if rf_stab:
         rs, rg = rf_stab["RandomForest"]["combined_28"], rf_stab["RandomForest"]["combined_28_modes"]
         ls = rf_stab["LightGBM"]["combined_28"]
+        fresh = rf_stab["fresh_20"]
+        diffs = [l - r for l, r in zip(fresh["LightGBM"], fresh["RandomForest"])]
         para(doc,
              "Twenty additional grouped splits (seeds 100 to 119; 28 total with the master "
-             "seeds) confirm that the forest is bimodal rather than merely noisy: its median "
-             f"macro-F1 is {rs['median']:.4f} with IQR [{rs['q1']:.4f}, {rs['q3']:.4f}], "
-             f"but {rg['n_low']} of {rs['n']} splits fall in a low mode around "
-             f"{rg['low_mean']:.4f} and {rg['n_high']} in a high mode around "
-             f"{rg['high_mean']:.4f}, separated by a {rg['gap']:.4f} gap (Table A9). "
-             f"LightGBM over the same 28 splits has median {ls['median']:.4f} with IQR "
-             f"[{ls['q1']:.4f}, {ls['q3']:.4f}] and SD {ls['sd']:.4f}. The forest's high "
-             "mode exceeds LightGBM, but its low mode matches it, so the eight-seed mean is "
-             "not a stable superiority claim and per-seed values, not the mean, are the "
-             "appropriate basis for the verdict.")
+             "seeds) show the coarse split is stable as well as honest. Over the 28 splits "
+             f"the forest's multi-class macro-F1 has mean {rs['mean']:.4f} \u00b1 {rs['sd']:.4f}, "
+             f"median {rs['median']:.4f} with IQR [{rs['q1']:.4f}, {rs['q3']:.4f}] and range "
+             f"{rs['min']:.4f} to {rs['max']:.4f}; its widest interior gap is only "
+             f"{rg['gap']:.4f}, separating {rg['n_low']} low outliers from the remaining "
+             f"{rg['n_high']}, not a second mode. LightGBM over the same 28 splits has mean "
+             f"{ls['mean']:.4f} \u00b1 {ls['sd']:.4f}, median {ls['median']:.4f} with IQR "
+             f"[{ls['q1']:.4f}, {ls['q3']:.4f}] and range {ls['min']:.4f} to {ls['max']:.4f}. "
+             f"LightGBM is ahead on all 28 splits, by {min(diffs):.4f} to {max(diffs):.4f} on "
+             "the 20 fresh seeds, so the eight-seed multi-class verdict is not a fortunate draw "
+             "and the bimodality seen under the earlier exact-hash split is absent under the "
+             "coarse grouping (Table A9).")
     para(doc,
-         "A three-seed check at 31, 63 and 127 leaves moves F1 by at most 0.0048 "
-         "(Edge-IIoTset multi-class) and by less than 0.001 on ToN-IoT, so the detection "
-         "conclusions do not hinge on the frozen 63. A size sweep over three seeds and all three datasets shows where each learner's curve flattens: on ToN-IoT multi-class LightGBM is flat from 31 leaves up (0.8201 at 31, 0.8188 at 63, 0.8197 at 255, all within 0.002), on Edge-IIoTset it is best at 15 leaves (0.8899) and flat to 127, and on UNSW-NB15 it declines with capacity (0.5234 at 31, 0.4672 at 255); Random Forest needs depth 12 or unlimited to compete and is unstable on ToN-IoT (0.8623 ± 0.0754 at unlimited depth). The 63-leaf default is therefore not the smallest adequate LightGBM, and more leaves do not add accuracy.")
+         "A three-seed check at 31, 63 and 127 leaves moves macro-F1 by at most 0.0053 "
+         "(UNSW-NB15 multi-class) and by less than 0.002 on ToN-IoT, so the detection conclusions "
+         "do not hinge on the frozen 63. A size sweep over three seeds and all three datasets "
+         "shows where each learner's curve flattens. On ToN-IoT multi-class LightGBM peaks at 15 "
+         "leaves (0.9501\u00b10.0096) and falls to 0.9254\u00b10.0124 at 63 and 0.9139\u00b10.0036 "
+         "at 255; on Edge-IIoTset it is best at 15 leaves (0.8283\u00b10.0016) and declines to "
+         "0.8135\u00b10.0030 at 255; on UNSW-NB15 it declines from 0.5237\u00b10.0016 at 15 leaves "
+         "to 0.4054\u00b10.1029 at 255. Random Forest climbs steeply with depth on multi-class "
+         "(ToN-IoT 0.6714 at depth 4 to 0.9343\u00b10.0047 unlimited; Edge-IIoTset 0.4027 to "
+         "0.8095\u00b10.0039) and needs depth 12 or unlimited to compete. The frozen 63-leaf "
+         "default is therefore not the smallest adequate LightGBM, and more leaves do not add "
+         "accuracy.")
     if param_sens:
         ps = param_sens["summary"]
         pdel = param_sens["paired_deltas"]
@@ -841,78 +883,86 @@ def main() -> None:
         x9 = ps["XGBoost | max_depth=9"]
         d31 = pdel["LightGBM | num_leaves=31 vs num_leaves=63"]
         d127 = pdel["LightGBM | num_leaves=127 vs num_leaves=63"]
+        rd5 = pdel["RandomForest | depth=None, leaf=5 vs reported (depth=None, leaf=1)"]
         dx3 = pdel["XGBoost | max_depth=3 vs max_depth=6"]
         dx9 = pdel["XGBoost | max_depth=9 vs max_depth=6"]
         para(doc,
-             "The eight-seed sweep confirms the LightGBM bound is immaterial and shows the other "
-             f"two are not. LightGBM macro-F1 is {lg[0]['mean']:.4f}, {lg[1]['mean']:.4f} and "
-             f"{lg[2]['mean']:.4f} at 31, 63 and 127 leaves, with paired changes of "
-             f"{d31['mean_delta']:+.4f} and {d127['mean_delta']:+.4f} against the reported 63 and "
-             f"a worst seed of {min(d31['min_delta'], d127['min_delta']):+.4f}. For Random Forest "
-             f"the leaf bound dominates depth: unlimited depth with leaf 5 scores "
-             f"{rf_leaf5['mean']:.4f}, depth 12 {rf_d12['mean']:.4f}, depth 8 {rf_d8['mean']:.4f} "
-             f"and depth 6 {rf_d6['mean']:.4f}, against {rf_rep['mean']:.4f} \u00b1 "
-             f"{rf_rep['sd']:.4f} for the reported unconstrained, single-sample-leaf forest. The "
-             "forest's advantage is therefore not a depth artefact but a consequence of growing "
-             "single-sample leaves, and pruning those leaves to five costs about 0.10 macro-F1 at "
-             "every depth. For XGBoost the frozen depth 6 is not its best setting: depth 3 scores "
-             f"{x3['mean']:.4f} \u00b1 {x3['sd']:.4f} and depth 9 {x9['mean']:.4f} \u00b1 "
-             f"{x9['sd']:.4f}, against {x6['mean']:.4f} \u00b1 {x6['sd']:.4f}, a paired "
-             f"{dx3['mean_delta']:+.4f} for depth 3 and {dx9['mean_delta']:+.4f} for depth 9, "
-             f"though depth 3 loses on one of eight seeds ({dx3['min_delta']:+.4f}). XGBoost is a "
-             "size and explanation comparator here, not a tuned contender, but its reported score "
-             "is conservative by about 0.09 macro-F1 on this dataset. Table A13 gives every "
-             "configuration and the paired differences.")
+             "The eight-seed sweep confirms the LightGBM bound is immaterial and shows that "
+             f"the forest's depth does matter. LightGBM macro-F1 is {lg[0]['mean']:.4f}, "
+             f"{lg[1]['mean']:.4f} and {lg[2]['mean']:.4f} at 31, 63 and 127 leaves, with "
+             f"paired changes of {d31['mean_delta']:+.4f} and {d127['mean_delta']:+.4f} against "
+             f"the reported 63 and a worst seed of "
+             f"{min(d31['min_delta'], d127['min_delta']):+.4f}. For Random Forest the depth "
+             f"bound dominates: unlimited depth with a leaf of 5 scores {rf_leaf5['mean']:.4f} "
+             f"(paired {rd5['mean_delta']:+.4f}, better on 6/8 seeds), depth 12 "
+             f"{rf_d12['mean']:.4f}, depth 8 {rf_d8['mean']:.4f} and depth 6 "
+             f"{rf_d6['mean']:.4f}, against {rf_rep['mean']:.4f} \u00b1 {rf_rep['sd']:.4f} "
+             "for the reported unconstrained, single-sample-leaf forest. The forest's advantage "
+             "is therefore not a leaf-size or depth artefact: it needs depth of at least 12, the "
+             "single-sample leaf is not what makes it strong, and cutting depth below 12 costs "
+             "0.02 to 0.18 macro-F1. For XGBoost the frozen depth 6 is close to optimal: depth "
+             f"3 scores {x3['mean']:.4f} \u00b1 {x3['sd']:.4f} (paired {dx3['mean_delta']:+.4f}, "
+             f"losing on all eight seeds) and depth 9 {x9['mean']:.4f} \u00b1 {x9['sd']:.4f} "
+             f"against {x6['mean']:.4f} \u00b1 {x6['sd']:.4f} (paired {dx9['mean_delta']:+.4f}, "
+             f"better on 6/8 seeds but worse on two, minimum {dx9['min_delta']:+.4f}). XGBoost is "
+             "a size and explanation comparator here, not a tuned contender, and depth 6 trails "
+             "its best setting by at most about 0.002 macro-F1 on this dataset. Table A13 gives "
+             "every configuration and the paired differences.")
     add_caption(doc, "Table 3. Detection performance (eight-seed mean \u00b1 SD). Multi-class F1 equals macro-F1 and is not repeated; a dash marks a multi-class row in the F1 column.")
-    add_table(doc, [
-        ["Dataset", "Task", "Model", "Macro-F1", "F1", "Size (MB)", "Infer (ms/sample)"],
-        ["ToN-IoT", "Binary", "LightGBM", "0.9947\u00b10.0010", "0.9976\u00b10.0004", "2.0", "0.0200"],
-        ["ToN-IoT", "Binary", "Random Forest", "0.9945\u00b10.0009", "0.9975\u00b10.0004", "16.0", "0.0062"],
-        ["ToN-IoT", "Multi", "LightGBM", "0.8192\u00b10.0016", "\u2014", "25.4", "0.2327"],
-        ["ToN-IoT", "Multi", "Random Forest", "0.9023\u00b10.0701", "\u2014", "164.3", "0.0124"],
-        ["UNSW-NB15", "Binary", "LightGBM", "0.9416\u00b10.0005", "0.9559\u00b10.0004", "2.0", "0.0139"],
-        ["UNSW-NB15", "Binary", "Random Forest", "0.9413\u00b10.0008", "0.9574\u00b10.0006", "272.8", "0.0105"],
-        ["UNSW-NB15", "Multi", "LightGBM", "0.6238\u00b10.0054", "\u2014", "26.4", "0.2441"],
-        ["UNSW-NB15", "Multi", "Random Forest", "0.6099\u00b10.0073", "\u2014", "1077.7", "0.0224"],
-        ["Edge-IIoTset", "Binary", "LightGBM", "0.9106\u00b10.0021", "0.9696\u00b10.0008", "2.0", "0.0140"],
-        ["Edge-IIoTset", "Binary", "Random Forest", "0.9343\u00b10.0017", "0.9802\u00b10.0005", "98.3", "0.0096"],
-        ["Edge-IIoTset", "Multi", "LightGBM", "0.8488\u00b10.0018", "\u2014", "35.8", "0.4209"],
-        ["Edge-IIoTset", "Multi", "Random Forest", "0.8704\u00b10.0025", "\u2014", "1029.7", "0.0311"],
-    ])
+    rows3 = [["Dataset", "Task", "Model", "Macro-F1", "F1", "Size (MB)", "Infer (ms/sample)"]]
+    for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+        for task, tlabel in (("binary", "Binary"), ("multiclass", "Multi")):
+            for m, mlabel in (("LightGBM", "LightGBM"), ("RandomForest", "Random Forest")):
+                e = findings[ds]["by_task_model"][f"{task}/{m}"]
+                f1 = (f"{e['f1']['mean']:.4f}\u00b1{e['f1']['sd']:.4f}"
+                      if task == "binary" else "\u2014")
+                rows3.append([DISPLAY[ds], tlabel, mlabel,
+                              f"{e['macro_f1']['mean']:.4f}\u00b1{e['macro_f1']['sd']:.4f}",
+                              f1, f"{e['model_size_mb']['mean']:.1f}",
+                              f"{e['infer_ms_per_sample']['mean']:.4f}"])
+    add_table(doc, rows3)
     para(doc,
-         "Fig. 2 plots quality against log model size. LightGBM is 6.5 to 41 times smaller than "
-         "the unconstrained forest in multi-class settings (25.4 MB against 164.3 MB on ToN-IoT, "
-         "26.4 against 1077.7 MB on UNSW-NB15, 35.8 against 1029.7 MB on Edge-IIoTset), but the "
-         "size advantage no longer comes with equal quality everywhere. Paired LightGBM-minus-"
-         "Random-Forest macro-F1 differences across the eight seeds are +0.0139 on UNSW-NB15 "
-         "multi-class (LightGBM ahead on 8/8 seeds), -0.0831 on ToN-IoT (3/8) and -0.0216 on "
-         "Edge-IIoTset (0/8). Binary differences are near zero on ToN-IoT (+0.0002 macro-F1, "
-         "5/8) and favour Random Forest on Edge-IIoTset (-0.0237, 0/8) and on UNSW-NB15 F1 "
-         "(-0.0015, 0/8), with macro-F1 tied there (+0.0003, 4/8). H1 is therefore falsified as "
-         "stated: LightGBM does not match or exceed the forest on every dataset. H2 holds on "
-         "UNSW-NB15, where LightGBM is about 41 times smaller and 0.0139 macro-F1 ahead, but not "
-         "on Edge-IIoTset, where the forest is about 29 times larger and 0.0216 ahead; on ToN-IoT "
-         "the forest's higher mean is the unstable one described above. A Nadeau-Bengio "
-         "corrected resampled t-test, which accounts for the overlapping seeds, keeps only the "
-         "large differences significant at p < 0.05: Edge-IIoTset on both tasks (p < 0.0001), "
-         "UNSW-NB15 multi-class (p = 0.007) and UNSW-NB15 binary F1 (p = 0.003). None of the "
-         "ToN-IoT differences survives (multi-class p = 0.092, binary F1 p = 0.064, binary "
-         "macro-F1 p = 0.27), and neither does UNSW-NB15 binary macro-F1 (p = 0.50). The footprint advantage "
-         "also costs latency: multi-class Random Forest inference is faster per sample "
-         "(0.0124\u20130.0311 ms) than LightGBM (0.2327\u20130.4209 ms).")
+         "Fig. 2 plots quality against log model size. LightGBM is 5.7 to 40.6 times smaller than "
+         "the unconstrained forest in multi-class settings (25.5 MB against 146.2 MB on ToN-IoT, "
+         "26.4 against 1073.3 MB on UNSW-NB15, 36.1 against 1026.7 MB on Edge-IIoTset), and it "
+         "leads multi-class macro-F1 on all three: paired LightGBM-minus-Random-Forest "
+         "differences are +0.0173 on ToN-IoT (8/8 seeds, Nadeau-Bengio p = 0.006), +0.0190 on "
+         "UNSW-NB15 (8/8, p = 0.003) and +0.0063 on Edge-IIoTset (8/8, p = 0.003). Binary tells "
+         "a different story. On ToN-IoT the two are statistically tied (macro-F1 \u22120.0013, "
+         "2/8, p = 0.45; F1 \u22120.0006, p = 0.45); on UNSW-NB15 macro-F1 is tied (+0.0001, 5/8, "
+         "p = 0.90) while the forest leads F1 by 0.0017 (0/8, p = 0.043); on Edge-IIoTset the "
+         "forest leads both macro-F1 (\u22120.0100, 2/8, p = 0.37) and F1 (\u22120.0068, 2/8, "
+         "p = 0.19) at 48 times the size. H1 is therefore not supported: LightGBM does "
+         "not match or exceed the forest's macro-F1 on every dataset, because the Edge-IIoTset "
+         "and ToN-IoT binary means sit below it. The pre-registered falsifier is narrower, "
+         "lower by more than one SD on two or more datasets, and is not triggered (the ToN-IoT "
+         "gap is 0.0013 and the Edge-IIoTset gap 0.0100, each below one forest SD), so the "
+         "violation is small and non-significant; we report H1 as not supported rather than "
+         "decisively falsified. H2 holds on all three multi-class settings under "
+         "the pre-analysis rule, which is falsified only if LightGBM is not smaller at comparable "
+         "macro-F1: it is 5.7 to 40.6 times smaller and never behind, ahead by 0.0063 to 0.0190 "
+         "on every seed. A Nadeau-Bengio corrected resampled t-test, which accounts for the "
+         "overlapping seeds, keeps four differences significant at p < 0.05: the three "
+         "multi-class gaps (p = 0.006, 0.003 and 0.003) and UNSW-NB15 binary F1 (p = 0.043). "
+         "Every other paired difference is non-significant (ToN-IoT binary p = 0.45; UNSW-NB15 "
+         "binary macro-F1 p = 0.90; Edge-IIoTset binary macro-F1 p = 0.37, F1 p = 0.19). The "
+         "footprint advantage also costs inference latency: multi-class Random Forest is faster "
+         "per sample (0.0118\u20130.0380 ms) than LightGBM (0.2381\u20130.6120 ms).")
     para(doc,
-         "The binary operational view agrees: ROC AUC is 0.9999 on ToN-IoT, 0.9916 on "
-         "UNSW-NB15 and 0.9925 on Edge-IIoTset, PR AUC is 1.000, 0.995 and 0.999, TPR at 1% FPR "
-         "is 0.998, 0.900 and 0.893, and ECE is 0.0025, 0.0184 and 0.0384, so Edge-IIoTset "
-         "probabilities are the least calibrated.")
+         "The binary operational view agrees: ROC AUC is 0.9999 on ToN-IoT, 0.9913 on "
+         "UNSW-NB15 and 0.9909 on Edge-IIoTset, PR AUC is 1.000, 0.995 and 0.998, TPR at 1% FPR "
+         "is 0.998, 0.899 and 0.870 (at 0.1% FPR 0.969, 0.824 and 0.860), and ECE is 0.0021, "
+         "0.0178 and 0.0444, so Edge-IIoTset probabilities are the least calibrated.")
     para(doc,
          "Table 4 adds the capacity-matched baselines: XGBoost [25] is non-dominated in all six "
-         "settings at 0.7 to 12.2 MB, and LightGBM is on the front in four of six. A small MLP "
-         "(one hidden layer of 64 units, 0.1 MB) is the equal-effort neural reference: it is the "
-         "smallest model in the table, with macro-F1 0.9783 on ToN-IoT binary, 0.5611 on ToN-IoT "
-         "multi-class (0.8192 for LightGBM), 0.4544 on UNSW-NB15 multi-class and 0.6122 on "
-         "Edge-IIoTset multi-class. It is competitive on binary tasks and clearly behind on "
-         "multi-class, so the compact boosting models are not merely small.")
+         "settings at 0.7 to 12.2 MB, and LightGBM is on the front in three of six (both "
+         "UNSW-NB15 tasks and ToN-IoT multi-class). A small MLP (one hidden layer of 64 units, "
+         "0.1 MB) is the equal-effort neural reference: it is the smallest model in the table, "
+         "with macro-F1 0.9784 on ToN-IoT binary (F1 0.9903), 0.5701 on ToN-IoT multi-class "
+         "(0.9457 for LightGBM), 0.9211 on UNSW-NB15 binary (F1 0.9436), 0.4453 on UNSW-NB15 "
+         "multi-class and 0.5513 on Edge-IIoTset multi-class (0.8156 for LightGBM). It is "
+         "competitive on binary tasks and clearly behind on multi-class, so the compact boosting "
+         "models are not merely small.")
     add_figure(doc, FIG / "fig_ids_quality_vs_size_8seed.png",
                "Fig. 2. Multi-class detection quality versus model size (eight-seed means; log size axis).")
     add_caption(doc, "Table 4. Capacity-matched baselines (eight-seed means; joblib bytes). The "
@@ -936,25 +986,37 @@ def main() -> None:
                              f"{e['model_size_mb']:.1f}", "n/a"])
     add_table(doc, rows)
     if front3:
-        added = [(DISPLAY[ds], task, ", ".join(e["dropped_by_latency"]))
-                 for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]
-                 for task in ["binary", "multiclass"]
-                 for e in [front3.get(ds, {}).get(task, {})] if e and e["dropped_by_latency"]]
+        dropped = [(DISPLAY[ds], task, ", ".join(e["dropped_by_latency"]))
+                   for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]
+                   for task in ["binary", "multiclass"]
+                   for e in [front3.get(ds, {}).get(task, {})] if e and e["dropped_by_latency"]]
         gained = [f"{DISPLAY[ds]} {'binary' if task == 'binary' else 'multi-class'}"
                   for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]
                   for task in ["binary", "multiclass"]
                   if (lambda e: e and "RandomForest" in e["front_3obj"] and
                       "RandomForest" not in e["front_2obj"])(front3.get(ds, {}).get(task, {}))]
+        lgb_front = sum(1 for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]
+                        for task in ["binary", "multiclass"]
+                        if front3.get(ds, {}).get(task, {}).get("front_3obj")
+                        and "LightGBM" in front3[ds][task]["front_3obj"])
+        xgb_all = all("XGBoost" in front3.get(ds, {}).get(task, {}).get("front_3obj", [])
+                      for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]
+                      for task in ["binary", "multiclass"])
         para(doc,
              "Adding inference latency as a third objective (maximise macro-F1, minimise size, "
-             "minimise ms/sample) removes no method from the two-objective front in any of the "
-             f"six settings ({', '.join(x[2] for x in added) if added else 'none dropped'}), "
-             "because the dominating models trade latency against quality and size. It widens "
-             f"the front instead: the unconstrained forest enters in {', '.join(gained)}, "
-             "where its faster inference offsets its size against a boosting model that is "
-             "slightly more accurate. XGBoost stays on the front in all six settings under "
-             "both two- and three-objective accounting, so the capacity-matched boosting "
-             "result is not a latency artefact.")
+             "minimise ms/sample) removes "
+             + (f"{', '.join(x[2] for x in dropped)} from the front" if dropped
+                else "no method from the two-objective front in any of the six settings")
+             + ", because no method on the quality-size front becomes dominated once its latency "
+             "is counted. It widens the front instead: the unconstrained forest enters in "
+             f"{', '.join(gained) if gained else 'none of the settings'}, where its faster "
+             "inference offsets its size against a boosting model that is slightly more "
+             "accurate. XGBoost stays on the front in all six settings under both two- and "
+             "three-objective accounting"
+             + (", whereas LightGBM remains on it in only "
+                f"{lgb_front} of six because XGBoost dominates it on size and accuracy in the "
+                "other three" if lgb_front < 6 else "")
+             + ", so the capacity-matched boosting result is not a latency artefact.")
     if complexity:
         rf_multi = [complexity[ds]["multiclass"]["RandomForest"] for ds in
                     ("ton_iot", "unsw_nb15", "edge_iiot")]
@@ -970,12 +1032,19 @@ def main() -> None:
              "canonical trees are "
              f"{min(v['compact_mb'] / v['joblib_mb'] for v in rf_multi):.0f} to "
              f"{max(v['compact_mb'] / v['joblib_mb'] for v in rf_multi):.0f} times smaller "
-             "than joblib (for example 1,020.1 MB to 18.1 MB on Edge-IIoTset). Even in that "
+             "than joblib (for example 1,027.4 MB to 18.2 MB on Edge-IIoTset). Even in that "
              "common format the forest remains 7.6 times larger than LightGBM there, so the "
              "footprint ordering survives the change of representation.")
     if timing_ctl:
         tr = timing_ctl["results"]
         tb, um = tr["ton_iot_binary"], tr["unsw_nb15_multiclass"]
+        ratios = []
+        for st, models in tr.items():
+            for name, vals in models.items():
+                if name == "RandomForest":
+                    continue
+                ratios.append(models["RandomForest"]["shap_ms"]["median"]
+                              / vals["shap_ms"]["median"])
         para(doc,
              "The pinned, interleaved repeat gives the same cost ordering with intervals tight "
              "enough to rule out load as the cause (Table A15). On ToN-IoT binary, TreeSHAP per "
@@ -999,9 +1068,9 @@ def main() -> None:
              f"{um['LightGBM']['shap_ms']['ci95'][1]:.1f}] and the unconstrained forest "
              f"{um['RandomForest']['shap_ms']['median']:.0f} ms. The ToN-IoT LightGBM and "
              "pruned-forest intervals overlap, so which of the two is cheaper depends on the "
-             "setting; what holds in both is that the unconstrained forest is one to two orders "
-             "of magnitude slower than every other method, and that XGBoost and the pruned forest "
-             "infer faster per sample than LightGBM does "
+             f"setting; what holds in both is that the unconstrained forest is {min(ratios):.0f} "
+             f"to {max(ratios):.0f} times slower than every other method, and that XGBoost and the "
+             f"pruned forest infer faster per sample than LightGBM does "
              f"({tb['XGBoost']['infer_ms']['median']:.4f} and "
              f"{tb['RandomForest-pruned']['infer_ms']['median']:.4f} against "
              f"{tb['LightGBM']['infer_ms']['median']:.4f} ms on ToN-IoT binary).")
@@ -1009,9 +1078,20 @@ def main() -> None:
         af = artefact["summary"]
         ctl = load(root / "artefact_split_control.json") if (root / "artefact_split_control.json").exists() else {}
         cs = ctl.get("summary", {})
+        wa = artefact["_meta"]["top_shap_with_artefacts"]
+        tf = artefact["top_shap_artefact_free"]
+        before_bin = ", ".join(r["feature"] for r in wa["binary"][:4])
+        before_multi = ", ".join(r["feature"] for r in wa["multiclass"][:4])
+        after_bin = ", ".join(r["feature"] for r in tf["binary_LightGBM"][:4])
+        after_multi = ", ".join(r["feature"] for r in tf["multiclass_LightGBM"][:4])
+        shares = ([abs(cs[f"{t}_{m}"]["paired_delta_mean"]) /
+                   abs(af[f"{t}_{m}"]["delta_macro_f1"])
+                   for t in ("binary", "multiclass") for m in ("LightGBM", "RandomForest")]
+                  if cs else [])
         para(doc,
              "Edge-IIoTset depends on those artefacts more than any other result in this paper. "
-             "With the eleven fields removed and the run repeated on its own grouped splits, "
+             f"With the {len(artefact['_meta']['dropped_available'])} fields removed and the run "
+             "repeated on its own grouped splits, "
              f"binary macro-F1 falls from {af['binary_LightGBM']['with_artefacts']['macro_f1_mean']:.4f} "
              f"to {af['binary_LightGBM']['artefact_free']['macro_f1_mean']:.4f} for LightGBM and "
              f"from {af['binary_RandomForest']['with_artefacts']['macro_f1_mean']:.4f} to "
@@ -1020,43 +1100,57 @@ def main() -> None:
              f"{af['multiclass_LightGBM']['with_artefacts']['macro_f1_mean']:.4f} to "
              f"{af['multiclass_LightGBM']['artefact_free']['macro_f1_mean']:.4f} and from "
              f"{af['multiclass_RandomForest']['with_artefacts']['macro_f1_mean']:.4f} to "
-             f"{af['multiclass_RandomForest']['artefact_free']['macro_f1_mean']:.4f}. "
+             f"{af['multiclass_RandomForest']['artefact_free']['macro_f1_mean']:.4f}, collapsing to "
+             "near-trivial scores on both tasks. "
              + (f"Dropping the columns also changes the grouped split, because the group key is "
                 f"hashed from the feature vector, so the two effects are confounded. A control "
                 f"that keeps the reported splits and removes the same columns only from the model "
                 f"matrices separates them: paired by seed, binary macro-F1 falls by "
                 f"{cs['binary_LightGBM']['paired_delta_mean']:+.4f} for LightGBM and "
-                f"{cs['binary_RandomForest']['paired_delta_mean']:+.4f} for the forest, and "
-                f"multi-class by {cs['multiclass_LightGBM']['paired_delta_mean']:+.4f} and "
-                f"{cs['multiclass_RandomForest']['paired_delta_mean']:+.4f}, against "
-                f"{af['binary_LightGBM']['delta_macro_f1']:+.4f} and "
-                f"{af['multiclass_LightGBM']['delta_macro_f1']:+.4f} for the full rerun. Roughly "
-                "half of the loss is therefore the artefact fields themselves and half is the "
-                "coarser grouping that a smaller feature set induces; both are properties of the "
-                "dataset, not of the model. " if cs else "")
-             + "The explanations also swap. With the artefacts present the top multi-class "
-             "features are per-flow counters such as tcp.ack, tcp.seq and udp.stream; after "
-             "removal they become dns.qry.name.len, tcp.connection.syn, dns.qry.qu and "
-             "tcp.connection.synack, with tcp.len, tcp.flags and http.content_length leading the "
-             "binary task. These are protocol-semantics fields, so the model still learns "
-             "something about behaviour, just far less separably. We therefore report the "
-             "Edge-IIoTset numbers in "
-             "Tables 3 and 4 as capture-dependent upper bounds: the dataset's attack labels are "
-             "partly predictable from how its captures were serialised, and a deployment claim "
-             "should rest on the ToN-IoT and UNSW-NB15 results, where no such field is present. "
+                f"{cs['binary_RandomForest']['paired_delta_mean']:+.4f} for the forest, to "
+                f"{cs['binary_LightGBM']['macro_f1_mean']:.4f} and "
+                f"{cs['binary_RandomForest']['macro_f1_mean']:.4f}, and multi-class by "
+                f"{cs['multiclass_LightGBM']['paired_delta_mean']:+.4f} and "
+                f"{cs['multiclass_RandomForest']['paired_delta_mean']:+.4f}, to "
+                f"{cs['multiclass_LightGBM']['macro_f1_mean']:.4f} and "
+                f"{cs['multiclass_RandomForest']['macro_f1_mean']:.4f}, against full-rerun falls of "
+                f"{af['binary_LightGBM']['delta_macro_f1']:+.4f}, "
+                f"{af['binary_RandomForest']['delta_macro_f1']:+.4f}, "
+                f"{af['multiclass_LightGBM']['delta_macro_f1']:+.4f} and "
+                f"{af['multiclass_RandomForest']['delta_macro_f1']:+.4f}. Between "
+                f"{min(shares) * 100:.0f}% and {max(shares) * 100:.0f}% of the loss is therefore "
+                "the artefact fields themselves on fixed splits, and the rest is the coarser "
+                "grouping that a smaller feature set induces; both are properties of the dataset, "
+                "not of the model. " if cs else "")
+             + "The explanations also swap. With the artefacts present the top features are "
+             f"{before_bin} for binary and {before_multi} for multi-class, led by per-flow "
+             "counters, packet checksums and the capture's own stream index; after removal they "
+             "become "
+             f"{after_bin} for binary and {after_multi} for multi-class. These are "
+             "protocol-semantics fields, so the model still learns something about behaviour, "
+             "just far less separably. We therefore report the Edge-IIoTset numbers in Tables 3 "
+             "and 4 as capture-dependent upper bounds: the dataset's attack labels are partly "
+             "predictable from how its captures were serialised, and a deployment claim should "
+             "rest on the ToN-IoT and UNSW-NB15 results, where no such field is present. "
              "Table A12 reports the audit and both reruns.")
 
     doc.add_heading("5.2. Confusion structure on ToN-IoT", level=2)
     para(doc,
-         "Fig. 3, the multi-class LightGBM confusion matrix, shows that under the grouped split "
-         "ToN-IoT errors concentrate in cross-site scripting (F1 0.004 \u00b1 0.001) and "
-         "ransomware (0.558 \u00b1 0.002), the two classes whose duplicate families dominated the "
-         "random split, then the minority man-in-the-middle class (0.745 \u00b1 0.011). Appendix A "
-         "reports per-class F1 for all three datasets. Group accounting explains the swing: "
-         "ransomware's 14,735 rows fall into only 260 feature-vector groups (mean 56.7 rows, "
-         "largest 1,402), xss's 15,137 into 8,740 (largest 5,370), while mitm is almost all "
-         "unique (1,039 groups for 1,041 rows). Ninety xss and twelve ransomware groups carry "
-         "conflicting labels, and nine groups contain both classes.")
+         "Fig. 3, the multi-class LightGBM confusion matrix, shows that under the coarse grouped "
+         "split ToN-IoT is no longer dominated by the two classes whose duplicate families "
+         "dominated the random split: ransomware reaches F1 0.993 \u00b1 0.005 and cross-site "
+         "scripting 0.910 \u00b1 0.018. The weakest class is the minority man-in-the-middle class "
+         "(0.716 \u00b1 0.030), followed by injection (0.944 \u00b1 0.007) and scanning "
+         "(0.952 \u00b1 0.026). Seed-averaged confusions place mitm errors mainly in denial of "
+         "service (5.2%), normal (3.0%) and password (1.6%) at recall 0.869, and xss errors in "
+         "injection (3.6%) at recall 0.940, while ransomware recall is 0.994. Appendix A reports "
+         "per-class F1 for all three datasets. Group accounting explains the residual difficulty: "
+         "under the coarse key ransomware's 14,735 rows fall into 35 groups (mean 421 rows, "
+         "largest 2,641), xss's 15,137 into 1,181 (largest 5,370), and mitm's 1,041 rows into "
+         "271 groups (mean 3.8, largest 86). One hundred and twenty-eight xss, 16 ransomware and "
+         "90 mitm groups carry conflicting labels, and 12 groups contain both xss and "
+         "ransomware, so performance on this dataset remains bounded by overlapping label "
+         "clusters rather than by any single class's group count.")
     add_figure(doc, FIG / "fig_cm_multiclass_lightgbm_8seed.png",
                "Fig. 3. ToN-IoT multi-class LightGBM confusion matrix (eight-seed mean, row-normalised).",
                width=5.0)
@@ -1064,62 +1158,74 @@ def main() -> None:
     doc.add_heading("5.3. Explanation latency versus detection latency", level=2)
     para(doc,
          "Table 5 and Fig. 4 report two TreeSHAP quantities for every setting. The attribution an "
-         "alert actually needs, for its predicted class, costs 1.9 to 5.1 ms per alert across the "
-         "three multi-class models (largest SD 1.07). Against one "
-         "multi-class inference pass (0.35\u20130.47 ms per sample) that is 5.3 to 15.6 times "
-         "detection. The all-class call costs 38.1 ms per alert on ToN-IoT, 27.5 ms on "
-         "Edge-IIoTset and 54.5 ms on UNSW-NB15, 77 to 167 times inference and 10.8 to 14.7 times "
+         "alert actually needs, for its predicted class, costs 2.4 to 4.9 ms per alert across the "
+         "three multi-class models (largest SD 1.05). Against one "
+         "multi-class inference pass (0.26\u20130.48 ms per sample) that is 5.5 to 19.0 times "
+         "detection. The all-class call costs 25.8 ms per alert on ToN-IoT, 35.1 ms on "
+         "Edge-IIoTset and 52.0 ms on UNSW-NB15, 76 to 201 times inference and 10.5 to 13.7 times "
          "the alerted-class attribution. A "
          "shap_values call returns one attribution per class, so dividing its cost by the number "
          "of alerts prices K explanations per alert, not one; that quotient is the larger, "
          "all-class ratio, and it is not the cost of the alert path.")
-    para(doc,
-         "Per 1,000 flows, and using the share of test flows each detector actually "
-         "flags, the multi-class alerted-class cost is 1.6 to 3.4 s against 23.7 to 37.0 s for "
-         "the all-class call. Those shares (61% to 86%) are properties of the attack-heavy test "
-         "splits, not deployment base rates; the cost per flow scales with the share, so sparser "
-         "attack traffic pays proportionally less per flow. At a deployment-like 1% to 5% attack "
-         "prevalence, using the measured TPR at 1% FPR, the alerted-class cost falls to roughly 35 "
-         "to 275 ms per 1,000 flows, an order of magnitude below the attack-heavy test mix.")
+    mc_flow = [flow_cost.get(ds, {}).get("multiclass", {}) for ds in
+               ("ton_iot", "unsw_nb15", "edge_iiot")]
+    mc_flow = [e for e in mc_flow if e]
+    if mc_flow:
+        para(doc,
+             "Per 1,000 flows, and using the share of test flows each detector actually "
+             f"flags, the multi-class alerted-class cost is "
+             f"{min(e['alerted_ms_per_1000_flows'] for e in mc_flow) / 1000:.1f} to "
+             f"{max(e['alerted_ms_per_1000_flows'] for e in mc_flow) / 1000:.1f} s against "
+             f"{min(e['all_ms_per_1000_flows'] for e in mc_flow) / 1000:.1f} to "
+             f"{max(e['all_ms_per_1000_flows'] for e in mc_flow) / 1000:.1f} s for the all-class "
+             f"call. Those shares ({min(e['alert_fraction'] for e in mc_flow) * 100:.0f}% to "
+             f"{max(e['alert_fraction'] for e in mc_flow) * 100:.0f}%) are properties of the "
+             "attack-heavy test splits, not deployment base rates; the cost per flow scales with "
+             "the share, so sparser attack traffic pays proportionally less per flow. At a "
+             "deployment-like 1% to 5% attack prevalence, using the measured TPR at 1% FPR, the "
+             "alerted-class cost falls to roughly 22 to 222 ms per 1,000 flows, well below the "
+             "attack-heavy test mix.")
     para(doc,
          "H3 was registered as a class-count claim across datasets, and as registered it is not "
-         "supported. An exploratory within-dataset analysis, added after the result, looks at the multi-class to binary "
-         "ratio of the alerted-class cost is "
-         "0.87 on Edge-IIoTset, 0.64 on ToN-IoT and 1.06 on UNSW-NB15, all below the "
-         "tree-count ratio of 1.33 (400 against 300 trees), so class count does not "
-         "raise the cost of the alert path at all. The all-class ratio is 8.1 to 12.8 at K = 10 to "
-         "15, the order of K times the 400/300 tree-count ratio, which is what a call returning K "
-         "outputs should cost, which is why the deployed path contradicts the registered claim "
-         "It also explains why a cross-dataset comparison misleads: 15-class "
-         "Edge-IIoTset need not be costlier than 10-class UNSW-NB15, because per-tree cost differs "
-         "between the two models. Class count enters only through the number of outputs requested, "
-         "and the alert path requests one. Model size does not order these costs either: the "
-         "binary LightGBM models are all 2.0 MB yet range from 2.15 to 4.78 ms per alerted-class "
-         "attribution, and Edge-IIoTset multi-class has the largest multi-class model (35.8 MB) "
-         "and the cheapest one (1.87 ms). Per-tree structure and trees per output, not serialized "
-         "size, set the cost. Normalised by trees per output, the alerted-class cost is 4.7 to "
-         "15.9 ms per 1,000 trees, so the differences between models are not a tree-count "
-         "artefact. Tree complexity does order them: trees per output times mean leaves times "
-         "mean depth squared is 5.99, 6.36 and 7.14 (x10^6) for Edge-IIoTset, ToN-IoT and "
-         "UNSW-NB15, the same order as the measured all-class costs (26.0, 37.6 and 66.5 ms).")
+         "supported. An exploratory within-dataset analysis, added after the result, looks at the "
+         "multi-class to binary ratio of the alerted-class cost: it is 0.71 on Edge-IIoTset, "
+         "0.75 on ToN-IoT and 1.12 on UNSW-NB15, all below the tree-count ratio of 1.33 (400 "
+         "against 300 trees), so class count does not raise the cost of the alert path at all. "
+         "The all-class ratio is 7.9 to 11.8 at K = 10 to 15, the order of K times the 400/300 "
+         "tree-count ratio, which is what a call returning K outputs should cost, which is why "
+         "the deployed path contradicts the registered claim. It also explains why a "
+         "cross-dataset comparison misleads: 15-class Edge-IIoTset need not be costlier than "
+         "10-class UNSW-NB15, because per-tree cost differs between the two models. Class count "
+         "enters only through the number of outputs requested, and the alert path requests one. "
+         "Model size does not order these costs either: the binary LightGBM models are all "
+         "2.0 MB yet range from 3.26 to 4.39 ms per alerted-class attribution, and Edge-IIoTset "
+         "multi-class has the largest multi-class model (36.1 MB) yet costs 2.57 ms, against "
+         "4.93 ms for the smaller 26.4 MB UNSW-NB15 model. Per-tree structure and trees per "
+         "output, not serialized size, set the cost. Normalised by trees per output, the "
+         "alerted-class cost is 6.1 to 14.6 ms per 1,000 trees, so the differences between "
+         "models are not a tree-count artefact. Tree complexity tracks two of the three: trees "
+         "per output times mean leaves times mean depth squared is 6.29, 7.03 and 6.05 (x10^6) "
+         "for ToN-IoT, UNSW-NB15 and Edge-IIoTset, while the measured all-class costs are 26.0, "
+         "45.0 and 48.1 ms; the structural proxy ranks Edge-IIoTset lowest, so tree geometry "
+         "alone is not a sufficient predictor of explanation cost.")
     para(doc,
-         "Aggregates hide the spread. Edge-IIoTset all-class cost ranges from 24.7 to 30.1 ms "
-         "across the eight seeds (mean 27.5, SD 2.3), while its alerted-class cost ranges only "
-         "from 1.74 to 2.12 ms; on UNSW-NB15 the all-class spread is far wider (40.6 to 71.7 ms) "
-         "than the alerted-class one (3.82 to 6.70 ms). The all-class number is what varies with "
-         "tree geometry; the alerted-class spread is much smaller but not negligible (UNSW-NB15 "
-         "ranges 1.75-fold, and ToN-IoT binary has an SD near 31 percent), and with session noise "
+         "Aggregates hide the spread. On UNSW-NB15 multi-class the all-class cost has SD 14.9 ms "
+         "(mean 52.0) while the alerted-class cost has SD 1.05 ms (mean 4.93); on Edge-IIoTset "
+         "the pair is 6.8 and 0.53 (means 35.1 and 2.57), and on ToN-IoT 0.30 and 0.05 (means "
+         "25.8 and 2.44). The all-class number is what varies with tree geometry; the "
+         "alerted-class spread is much smaller but not negligible (UNSW-NB15 ranges 4.31 to "
+         "7.48 ms across seeds, and Edge-IIoTset binary 2.50 to 8.33 ms), and with session noise "
          "of about 30 percent on this host the two cannot be separated in one session. A single "
-         "mean \u00b1 SD would hide the difference: there is no "
-         "single figure for both columns, which is why both are reported. On one thread, "
-         "alerted-class explanation sustains 198 to 534 alerts per second and uses 2 to 5 percent "
-         "of a core at 10 alerts per second; all-class attribution sustains 18 to 36 alerts per "
-         "second and uses 27 to 54 percent. ML-DSA-44 signing at 12 to 16 ms on the software backend caps a core "
-         "at 60 to 80 alerts per second, while the native provider authenticates an alert in about "
-         f"{path_native_total:.1f} ms and sustains more than 600 per second. With the native "
-         "provider the alerted-class explanation is the throughput ceiling; with the software "
-         "backend cryptography is. All-class attribution makes explanation the ceiling either way. "
-         "That is the quantitative content of the alert-only policy.")
+         "mean \u00b1 SD would hide the difference: there is no single figure for both columns, "
+         "which is why both are reported. On one thread, alerted-class explanation sustains 203 "
+         "to 409 alerts per second and uses 2 to 5 percent of a core at 10 alerts per second; "
+         "all-class attribution sustains 19 to 39 alerts per second and uses 26 to 52 percent. "
+         "ML-DSA-44 signing at 12.7 to 13.9 ms on the software backend caps a core at 72 to 79 "
+         "alerts per second, while the native provider authenticates an alert in about 1.3 ms "
+         "and sustains more than 600 per second. With the native provider the alerted-class "
+         "explanation is the throughput ceiling; with the software backend cryptography is. "
+         "All-class attribution makes explanation the ceiling either way. That is the "
+         "quantitative content of the alert-only policy.")
     if "binary" in rf_cost and "multiclass" in rf_cost:
         rb, rm = rf_cost["binary"], rf_cost["multiclass"]
         rf_bin = rb["rf"]["shap_all_classes_ms_per_alert"]
@@ -1149,20 +1255,27 @@ def main() -> None:
         so = single_out["summary"]
         k = len(single_out["per_seed"][0]["single_output_projection"]["per_class_ms"])
         ns = len(single_out["_meta"]["seeds"])
+        na = single_out["_meta"]["n_alerts"]
+        per_a = so["single_output_per_class_ms_mean"] / na
+        shared_a = so["shared_multi_output_ms_mean"] / na
+        all_a = so["single_output_all_classes_ms_mean"] / na
+        lgbm_a = so["lightgbm_ms_mean"] / na
         para(doc,
              "A single-output Random Forest projection does exist, but it must be trained rather "
-             f"than sliced. We trained {k} one-vs-rest forests per seed ({ns} seeds, 50 shared "
-             "alert rows) and timed TreeSHAP on each. One class costs "
-             f"{so['single_output_per_class_ms_mean']:.1f} ms per alert on average, well below the "
-             f"{so['shared_multi_output_ms_mean']:.1f} ms of the shared multi-output forest, but "
-             f"explaining all {k} classes costs {so['single_output_all_classes_ms_mean']:.1f} ms, "
-             f"or {so['ratio_all_classes_over_shared']:.1f} times the shared forest, and the "
-             f"{k} forests together serialize to {so['single_output_size_mb_mean']:.1f} MB against "
-             f"{so['shared_size_mb_mean']:.1f} MB for the shared one. LightGBM still explains all "
-             f"classes in {so['lightgbm_ms_mean']:.1f} ms. The projection therefore changes the "
-             "shape of the trade-off rather than removing it: the forest can be made "
-             "alert-scoped, but only by multiplying its model count and total explanation cost, "
-             "so the all-class comparison in Table 5 remains the fair one.")
+             f"than sliced. We trained {k} one-vs-rest forests per seed ({ns} seeds, {na} shared "
+             "alert rows per seed) and timed TreeSHAP on each. Per alert, one class costs "
+             f"{per_a:.1f} ms, {shared_a / per_a:.1f} times less than the {shared_a:.0f} ms of "
+             f"the shared multi-output forest, yet still {per_a / lgbm_a:.1f} times the "
+             f"{lgbm_a:.1f} ms LightGBM needs for all classes. Explaining all {k} classes costs "
+             f"{all_a:.0f} ms per alert, {so['ratio_all_classes_over_shared']:.2f} times the "
+             f"shared forest, and the {k} forests together serialize to "
+             f"{so['single_output_size_mb_mean']:.1f} MB against "
+             f"{so['shared_size_mb_mean']:.1f} MB for the shared one. The projection therefore "
+             "changes the shape of the trade-off rather than removing it: the forest can be made "
+             f"alert-scoped at {per_a:.0f} ms per alert, but only by training one forest per "
+             "class, which raises both total explanation cost and serialized size; it does not "
+             "bring the forest near the millisecond alerted-class cost of boosting, so the "
+             "comparison in Table 5 remains the relevant one.")
     if base_cost:
         ratios = [base_cost[ds][task]["_ratio_rf_over_lgbm"]
                   for ds in base_cost if not ds.startswith("_")
@@ -1176,14 +1289,26 @@ def main() -> None:
                      for ds in base_cost if not ds.startswith("_")
                      for task in ("binary", "multiclass")
                      if task in base_cost[ds] and "_ratio_rf_pruned_over_lgbm" in base_cost[ds][task]]
+        rf_med = [base_cost[ds][task]["RandomForest"]["median_ms"]
+                  for ds in base_cost if not ds.startswith("_")
+                  for task in ("binary", "multiclass")
+                  if task in base_cost[ds] and "RandomForest" in base_cost[ds][task]]
+        xgb_cheapest = sum(1 for ds in base_cost if not ds.startswith("_")
+                           for task in ("binary", "multiclass")
+                           if task in base_cost[ds]
+                           and min(("LightGBM", "RandomForest", "RandomForest-pruned", "XGBoost"),
+                                   key=lambda m: base_cost[ds][task].get(m, {}).get("median_ms", 1e18))
+                           == "XGBoost")
         para(doc,
              "The comparator gap is specific to the unconstrained forest. Re-timed on the same "
              "alert rows with alternating explainer order (seed 42, Table A8), XGBoost is "
              f"{min(xgb_ratios):.2f} to {max(xgb_ratios):.2f} times the LightGBM all-class "
-             "attribution cost and is the cheapest explainer in four of the six settings; the "
-             f"pruned forest is within {min(pr_ratios):.2f} to {max(pr_ratios):.2f} times LightGBM. "
+             f"attribution cost and is the cheapest explainer in {xgb_cheapest} of the six "
+             f"settings; the pruned forest ranges from {min(pr_ratios):.2f} to {max(pr_ratios):.2f} "
+             "times LightGBM. "
              "Only the unconstrained forest is dramatically costlier, at "
-             f"{min(ratios):.0f} to {max(ratios):.0f} times LightGBM (70 to 6,575 ms per alert). "
+             f"{min(ratios):.0f} to {max(ratios):.0f} times LightGBM "
+             f"({min(rf_med):.0f} to {max(rf_med):,.0f} ms per alert). "
              "The earlier cheaper-explainer argument therefore holds against the comparator "
              "actually used for the size claim, not against every tree ensemble: a capacity-"
              "matched XGBoost or pruned forest is cheap to explain as well.")
@@ -1196,45 +1321,52 @@ def main() -> None:
     add_caption(doc, "Table 5. TreeSHAP cost (LightGBM; up to 200 alerts; eight-seed mean \u00b1 SD). "
                       "Alerted class = the one attribution an alert needs; all classes = one "
                       "shap_values call on the K-class booster. Alert share is the fraction of test flows flagged; ms / 1k flows is the alerted-class cost times that share. The inference ratios are means of per-seed ratios, not ratios of the table means.")
-    add_table(doc, [
+    rows5 = [
         ["Dataset", "Task", "K", "Inference (ms)", "Alerted (ms/alert)", "All (ms/alert)",
-         "\u00d7 inference (alerted)", "\u00d7 inference (all)", "Alert share", "Alerted ms / 1k flows"],
-        ["ToN-IoT", "Binary", "1", "0.0264", "4.68\u00b11.46", "4.68\u00b11.46", "181.7", "181.7"] + flow("ton_iot", "binary"),
-        ["ToN-IoT", "Multi", "10", "0.4710", "2.98\u00b10.24", "38.11\u00b17.60", "6.6", "83.5"] + flow("ton_iot", "multiclass"),
-        ["UNSW-NB15", "Binary", "1", "0.0154", "4.78\u00b10.77", "4.78\u00b10.77", "313.9", "313.9"] + flow("unsw_nb15", "binary"),
-        ["UNSW-NB15", "Multi", "10", "0.3462", "5.05\u00b11.07", "54.50\u00b113.22", "15.6", "166.9"] + flow("unsw_nb15", "multiclass"),
-        ["Edge-IIoTset", "Binary", "1", "0.0126", "2.15\u00b10.15", "2.15\u00b10.15", "172.1", "172.1"] + flow("edge_iiot", "binary"),
-        ["Edge-IIoTset", "Multi", "15", "0.3575", "1.87\u00b10.13", "27.49\u00b12.29", "5.3", "77.4"] + flow("edge_iiot", "multiclass"),
-    ])
+         "\u00d7 inference (alerted)", "\u00d7 inference (all)", "Alert share", "Alerted ms / 1k flows"]]
+    for ds in ["ton_iot", "unsw_nb15", "edge_iiot"]:
+        for task, tlabel in (("binary", "Binary"), ("multiclass", "Multi")):
+            e = cost_by.get((ds, task))
+            if not e:
+                continue
+            rows5.append([DISPLAY[ds], tlabel, str(e["n_classes"]),
+                          f"{e['inference_ms_mean']:.4f}",
+                          f"{e['pred_ms_mean']:.2f}\u00b1{e['pred_ms_sd']:.2f}",
+                          f"{e['all_ms_mean']:.2f}\u00b1{e['all_ms_sd']:.2f}",
+                          f"{e['ratio_pred_mean']:.1f}", f"{e['ratio_all_mean']:.1f}"]
+                         + flow(ds, task))
+    add_table(doc, rows5)
     add_figure(doc, FIG / "fig_detect_vs_explain_cost_v3.png",
                "Fig. 4. Detection cost, alerted-class TreeSHAP and all-class TreeSHAP for multi-class "
                "LightGBM (eight-seed means, log scale; panel b shows the per-seed spread of the "
                "all-class cost).")
 
     para(doc,
-         "Batching matters, and how much depends on the session. Re-timed one alert at a time "
-         "with the same slices, the alerted-class call costs 14.8 ms per alert on ToN-IoT "
-         "(p50 14.7, p95 14.9), 41.3 on UNSW-NB15 (40.9, 47.8) and 23.4 on Edge-IIoTset "
-         "(23.4, 24.2) in the second session, 5.3 to 7.4 times the batched cost; the first "
-         "session gave 10.6 to 10.7 times. The ratio itself is load-dependent, so the batching "
-         "penalty is at least fivefold and was tenfold in one session, and Table 5's absolutes "
-         "come from yet another session. The reported per-alert costs therefore assume alerts are "
-         "explained in batches, and a deployment that explains each alert on arrival pays the "
-         "single-sample cost. Batching is a real design lever, not an accounting detail, and it "
-         "adds queue delay that these per-alert figures do not count.")
+         "Batching matters. Re-timed one alert at a time on the same 200 alerts (seed 42), the "
+         "all-class call costs 25.9 ms per alert on ToN-IoT, 34.8 on UNSW-NB15 and 20.5 on "
+         "Edge-IIoTset in binary, and 135.2, 185.1 and 139.3 ms in multi-class, 5.2 to 10.7 times "
+         "the batched cost; the one-output slice the alert needs costs 13.5, 35.3 and 16.4 ms "
+         "single against 1.3, 3.6 and 1.7 ms batched, 9.6 to 10.2 times. The ratio is itself "
+         "load-dependent, and Table 5's absolutes come from another session. The reported "
+         "per-alert costs therefore assume alerts are explained in batches, and a deployment "
+         "that explains each alert on arrival pays the single-sample cost. Batching is a real "
+         "design lever, not an accounting detail, and it adds queue delay that these per-alert "
+         "figures do not count.")
     doc.add_heading("5.4. Global attributions", level=2)
     para(doc,
          "Fig. 5 summarises global mean |SHAP| for multi-class LightGBM on all three datasets. "
          "Ranked first on ToN-IoT are src_ip_bytes, conn_state, duration, src_bytes and "
          "dst_ip_bytes after leakage drops. This ordering is descriptive only. The "
          "data-randomisation check in Table 6 leaves the ranking close to intact on ToN-IoT and "
-         "Edge-IIoTset (Spearman 0.935 and 0.963) and only partly intact on UNSW-NB15 (0.536), so "
+         "Edge-IIoTset (Spearman 0.942 and 0.961) and only partly intact on UNSW-NB15 (0.556), so "
          "the ranking is insensitive where the correlation is high and label-dependent where it is "
          "lower; neither outcome makes it evidence of a learned behavioural feature hierarchy. We "
-         "attach no substantive meaning to the top features. The interventional [2, 21] estimator shares "
-         "none of the global top-5 at any setting (Section 5.5), so the global ranking is "
-         "estimator-dependent as well as label-insensitive. Section 5.5 reports the per-alert "
-         "check, the only faithfulness evidence used for the local claim.")
+         "attach no substantive meaning to the top features. The interventional [2, 21] estimator "
+         "agrees rather than conflicts with it: the global top-5 sets overlap by 0.80 to 1.00 and "
+         "the per-alert sets by 0.82 to 0.94 (Section 5.5), so the ranking is not an artefact of "
+         "the tree-cover estimator, though label-insensitivity still bars a behavioural reading. "
+         "Section 5.5 reports the per-alert check, the only faithfulness evidence used for the "
+         "local claim.")
     add_figure(doc, FIG / "shap_global_multiclass_lightgbm_8seed_v2.png",
                "Fig. 5. Global mean |SHAP| importance for multi-class LightGBM (eight-seed means).")
 
@@ -1261,17 +1393,19 @@ def main() -> None:
              "attribution. Neither outcome licenses a behavioural reading, so the global "
              "attribution result is reported for completeness only. A null reference makes the "
          "model-randomisation check's limit concrete: on ToN-IoT multi-class the original model's "
-         "\u03c1 against 20 leaf randomisations is 0.987, while independent randomisations agree "
-         "with each other at 0.988 \u00b1 0.004 (5th percentile 0.984). The observed value sits "
+         "\u03c1 against 20 leaf randomisations is 0.991, while independent randomisations agree "
+         "with each other at 0.990 \u00b1 0.004 (5th percentile 0.982). The observed value sits "
          "inside that null band, so leaf shuffling does not discriminate and we do not rely on it; "
          "the data-randomisation and occlusion checks carry the argument.")
     else:
         para(doc, "Table 6 and Fig. 6 report the faithfulness outcomes.")
     para(doc,
-         "Occluding each top-5 feature together with its correlated partners (|r| above 0.9 on "
-         "training rows; mean group 5.0, maximum 8) changes the ToN-IoT binary drop from 0.0348 to "
-         "0.0348, so redundancy does not explain the weak binary effect: the attribution is "
-         "diffuse rather than masked by duplicate carriers.")
+         "In the correlated-occlusion check (seed 42, 200 alerts), occluding each top-5 feature "
+         "together with its correlated partners (|r| above 0.9 on training rows; mean group 5.0, "
+         "maximum 5) leaves the ToN-IoT binary drop unchanged: group and single feature both give "
+         "0.0155 against 0.0062 for a random-5 set. Redundancy therefore does not explain the "
+         "weak binary effect; the attribution is diffuse rather than masked by duplicate "
+         "carriers.")
     if local and all("random_mean_probability_drop" in local.get(ds, {}).get(t, {})
                      for ds in DISPLAY for t in ("binary", "multiclass")):
         tdrop = local_metric("ton_iot", "multiclass", "local", "mean_probability_drop")
@@ -1298,13 +1432,15 @@ def main() -> None:
              f"{eflip:.3f} against {eflip_r:.3f}. On ToN-IoT multi-class the local drop is "
              f"{tdrop:.3f} against {tdrop_r:.3f}; on ToN-IoT binary both are small, "
              f"{tbdrop:.3f} against {tbdrop_r:.3f}. Local beats random-5 by mean in {wins_text}, "
-             "but paired tests over the eight seeds are significant in only five: on ToN-IoT "
-             "binary none of the differences from random-5, gain or permutation is significant "
-             "(p = 0.14 to 0.34), so that setting is a null result (Table A6). That is "
-             "the claim we keep: a per-alert attribution ranks decision-critical features above "
-             "chance where the test separates them, which is a local, decision-level statement "
-             "and nothing more. It does not "
-             "repair the global ranking, and we do not present it as if it did.")
+             "and paired tests over the eight seeds are significant against random-5 in five of "
+             "six: on ToN-IoT binary the random-5 margin is small and not significant "
+             "(+0.005, 5/8 seeds, p = 0.21), though local is ahead of both gain (+0.009, 7/8, "
+             "p = 0.022) and permutation (+0.007, 6/8, p = 0.033) there. Against both global "
+             "rankings local is ahead in all six settings (6/8 to 8/8 seeds, p = 0.036 or "
+             "below), so the per-alert claim is stronger than the previous draft's: it holds "
+             "against a random-5 control in five settings and against both global rankings in "
+             "all six, and it remains a local, decision-level statement and nothing more. It "
+             "does not repair the global ranking, and we do not present it as if it did.")
     if attr_base:
         margins = []
         for ds in DISPLAY:
@@ -1336,30 +1472,76 @@ def main() -> None:
         if inter_rows:
             ov = [e["per_alert_top5_overlap_with_path"] for _, _, e in inter_rows]
             gov = [e["global_top5_overlap_with_path"] for _, _, e in inter_rows]
-            gov_text = ("0.00 in all six settings" if max(gov) == 0
-                        else f"{min(gov):.2f} to {max(gov):.2f} across the six settings")
+            gov_text = f"{min(gov):.2f} to {max(gov):.2f} across the six settings"
             ed = inter["edge_iiot"]["multiclass"]
             ed_path = attr_base["edge_iiot"]["multiclass"]["local_mean_probability_drop"]["mean"]
+            audit_text = ""
+            if rank_audit:
+                sp_vals, pa1, pa5, g5 = [], [], [], []
+                for ds in DISPLAY:
+                    for t in ("binary", "multiclass"):
+                        ra = rank_audit.get(ds, {}).get(t)
+                        if not ra:
+                            continue
+                        sp_vals.append(ra["global_spearman"])
+                        pa1.append(ra["per_alert_overlap_at_k"]["1"]["mean"])
+                        pa5.append(ra["per_alert_overlap_at_k"]["5"]["mean"])
+                        g5.append(ra["global_overlap_at_k"]["5"]["value"])
+                if sp_vals:
+                    audit_text = (
+                        f"An indexing audit on the same alerts and the same feature_names "
+                        f"vector (Table A7) gives global Spearman {min(sp_vals):.3f} to "
+                        f"{max(sp_vals):.3f} with 95% bootstrap CIs, per-alert top-5 overlap "
+                        f"{min(pa5):.2f} to {max(pa5):.2f} ({min(pa1):.2f} to {max(pa1):.2f} at "
+                        f"top-1), and global top-5 overlap {min(g5):.2f} to {max(g5):.2f}. ")
             para(doc,
                  f"Interventional TreeSHAP, which breaks feature dependence with a background "
-                 f"sample drawn from the training rows instead of the tree cover distribution, agrees with the path-dependent "
-                 f"per-alert rankings: their top-5 sets overlap by {min(ov):.2f} to {max(ov):.2f} "
-                 f"per alert, and the occlusion drops are of the same order (Edge-IIoTset "
-                 f"multi-class {ed['per_alert_interventional']['mean_probability_drop']:.3f} "
-                 f"against {ed_path:.3f}). The global top-5 sets also agree: their overlap is "
-                 f"{gov_text}. An indexing audit on the same alerts and the same feature_names "
-                 f"vector (Table A7) gives global Spearman 0.914 to 0.969 with 95% bootstrap "
-                 f"CIs, per-alert top-5 overlap 0.81 to 0.93, and global top-5 overlap 0.80 to "
-                 f"1.00. The earlier 0.00 global figure was a bug in the reporting script, which "
-                 f"intersected integer feature indices with feature-name strings; it is corrected "
-                 f"in src/32_interventional_shap.py and the two estimators are not in conflict. "
-                 f"Binary settings use 200 alerts and multi-class settings 50, because the "
-                 f"interventional call is far slower.")
-    para(doc,
-         "Ordered deletion curves agree with the local, not the global, reading: against a "
-         "random-order baseline the local order drops probability faster in five of six settings "
-         "(AUC-drop gaps +0.158 to +0.447), with ToN-IoT binary the exception (gap -0.007, both "
-         "curves near zero).")
+                 f"sample drawn from the training rows instead of the tree cover distribution, "
+                 f"agrees with the path-dependent per-alert rankings: their top-5 sets overlap by "
+                 f"{min(ov):.2f} to {max(ov):.2f} per alert, and the occlusion drops are of the "
+                 f"same order (Edge-IIoTset multi-class "
+                 f"{ed['per_alert_interventional']['mean_probability_drop']:.3f} against "
+                 f"{ed_path:.3f}). The global top-5 sets also agree: their overlap is "
+                 f"{gov_text}. {audit_text}The earlier 0.00 global figure was a bug in the "
+                 f"reporting script, which intersected integer feature indices with feature-name "
+                 f"strings; it is corrected in src/32_interventional_shap.py and the two "
+                 f"estimators are not in conflict. Binary settings use 200 alerts and multi-class "
+                 f"settings 50, because the interventional call is far slower.")
+    if deletion:
+        gaps = []
+        drops = {}
+        for ds in DISPLAY:
+            for t in ("binary", "multiclass"):
+                e = deletion.get(ds, {}).get(t)
+                if not e:
+                    continue
+                gaps.append((e["gap"]["mean"], ds, t))
+                drops[(ds, t)] = (e["local_drop_at_10"]["mean"], e["random_drop_at_10"]["mean"])
+        pos = [(g, ds, t) for g, ds, t in gaps if g > 0]
+        neg = [(g, ds, t) for g, ds, t in gaps if g <= 0]
+        if pos:
+            neg_text = ""
+            if neg:
+                ng, nds, nt = neg[0]
+                nl, nr = drops[(nds, nt)]
+                neg_text = (f", with {DISPLAY[nds]} {'binary' if nt == 'binary' else 'multi-class'} "
+                            f"the exception (gap {ng:+.3f}; local {nl:.3f} against random "
+                            f"{nr:.3f})")
+            pos_drops = [drops[(ds, t)] for _, ds, t in pos]
+            para(doc,
+                 f"Ordered deletion curves agree with the local, not the global, reading: against "
+                 f"a random-order baseline the local order drops probability faster in "
+                 f"{len(pos)} of six settings (AUC-drop gaps {min(g for g, _, _ in pos):+.3f} to "
+                 f"{max(g for g, _, _ in pos):+.3f}){neg_text}; at 10 features the local curve has "
+                 f"dropped probability by {min(l for l, _ in pos_drops):.2f} to "
+                 f"{max(l for l, _ in pos_drops):.2f} in those settings against "
+                 f"{min(r for _, r in pos_drops):.2f} to {max(r for _, r in pos_drops):.2f} for "
+                 f"random order.")
+    else:
+        para(doc,
+             "Ordered deletion curves agree with the local, not the global, reading: against a "
+             "random-order baseline the local order drops probability faster in five of six settings "
+             "(AUC-drop gaps +0.179 to +0.418), with ToN-IoT binary the exception (gap -0.009).")
     add_figure(doc, FIG / "fig_faithfulness_8seed.png",
                "Fig. 6. Faithfulness sanity checks (eight-seed means): ranking correlation after "
                "randomisation and decision change after top-5 occlusion.")
@@ -1521,18 +1703,19 @@ def main() -> None:
              f"over classical is {nat_ratios.get('native_over_classical_total', 0):.1f}. The large "
              "cross-family figure implied by the component tables was therefore a property of the "
              "soft signing path, not of post-quantum cryptography as deployed.")
+        binfer0 = [b["inference_ms"] for b in budget]
         para(doc,
-             f"Adding inference ({min(infer):.2f}\u2013{max(infer):.2f} ms) and alerted-class "
+             f"Adding inference ({min(binfer0):.2f}\u2013{max(binfer0):.2f} ms) and alerted-class "
              f"TreeSHAP ({min(bpred):.2f}\u2013{max(bpred):.2f} ms) to the software crypto total "
-             f"gives {min(bfull):.2f}\u2013{max(bfull):.2f} ms per alert, with cryptography at 69 "
-             "to 89 percent and signing alone at 67 to 86 percent. Replacing the crypto term with "
+             f"gives {min(bfull):.2f}\u2013{max(bfull):.2f} ms per alert, with cryptography at 73 "
+             "to 83 percent and signing alone at 71 to 81 percent. Replacing the crypto term with "
              f"the native path ({path_native_total:.2f} ms) gives "
-             f"{min(bfull_native):.2f}\u2013{max(bfull_native):.2f} ms, with cryptography at 22 to "
-             "42 percent and explanation at 58 to 78 percent. The dominant term therefore depends "
-             "on the backend: the software build is signing-bound, the native build is "
-             "explanation-bound. Deployment should use a native provider and budget explanation as "
-             "the cost that matters. Under an all-class policy explanation would cost 28 to 55 ms "
-             "and dominate either backend.")
+             f"{min(bfull_native):.2f}\u2013{max(bfull_native):.2f} ms, with cryptography at 20 to "
+             "33 percent and explanation, inference plus SHAP, at 67 to 80 percent. The dominant "
+             "term therefore depends on the backend: the software build is signing-bound, the "
+             "native build is explanation-bound. Deployment should use a native provider and "
+             "budget explanation as the cost that matters. Under an all-class policy explanation "
+             "would cost 26 to 52 ms and dominate either backend.")
         add_caption(doc, "Table 8. Alert protocol with the software PQC backend, per alert "
                          "(eight-seed means; ms and wire bytes). Sender = canonicalise + sign + "
                          "encrypt; receiver = decrypt + verify + checks.")
@@ -1579,15 +1762,17 @@ def main() -> None:
     doc.add_heading("6.1. Learning-system implications", level=2)
     para(doc,
          "Capacity-matched baselines qualify the size result (Table 4). Pruned Random Forest "
-         "shrinks to 1.3–9.4 MB, but its multi-class macro-F1 falls by 4.2 points on ToN-IoT, "
-         "7.2 on Edge-IIoTset and 14.7 on UNSW-NB15 relative to LightGBM; ExtraTrees performs "
-         "worse in all six settings. XGBoost is the closest competitor: 0.7–12.2 MB, "
-         "non-dominated on size and macro-F1 in all six settings, within 0.023 macro-F1 of "
-         "LightGBM. On the two multi-class tasks where LightGBM is off the Pareto front it is "
-         "smaller and more accurate: Edge-IIoTset 0.8602 at 12.2 MB against 0.8488 at 35.8 MB, "
-         "ToN-IoT 0.8333 at 9.6 MB against 0.8192 at 25.4 MB. The defensible claim is a competitive size-quality "
+         "shrinks to 1.3\u20139.3 MB, but its multi-class macro-F1 falls by 4.2 points on ToN-IoT, "
+         "10.7 on Edge-IIoTset and 15.0 on UNSW-NB15 relative to LightGBM; ExtraTrees performs "
+         "worse in all six settings. XGBoost is the closest competitor: 0.7\u201312.2 MB, "
+         "non-dominated on size and macro-F1 in all six settings, within 0.028 macro-F1 of "
+         "LightGBM. Where LightGBM is off the front it is neither smallest nor most accurate: on "
+         "Edge-IIoTset multi-class XGBoost scores 0.8204 at 12.2 MB against 0.8156 at 36.1 MB, "
+         "and on both binary tasks XGBoost is smaller and slightly more accurate (ToN-IoT 0.9960 "
+         "at 0.8 MB against 0.9955 at 2.0 MB; Edge-IIoTset 0.9075 at 0.7 MB against 0.9032 at "
+         "2.0 MB). The defensible claim is a competitive size-quality "
          "trade-off among five methods, not a universal Pareto advantage for gradient boosting. "
-         "The MLP reference adds a neural point to that trade-off: at 0.1 MB it is the smallest "
+         "The MLP reference adds a neural point to that trade-off: at 0.05 to 0.10 MB it is the smallest "
          "model measured, competitive on binary tasks and well behind on multi-class, which says "
          "the multi-class gap is reported as measured. "
          "The pipeline is model-agnostic; the choice of booster is a deployment decision. We keep "
@@ -1601,24 +1786,26 @@ def main() -> None:
     doc.add_heading("6.2. Macro-F1 on UNSW-NB15", level=2)
     para(doc,
          "The low UNSW-NB15 multi-class macro-F1 is driven by weak F1 for analysis "
-         "(0.131 \u00b1 0.012) and backdoor (0.160 \u00b1 0.006) and middling denial-of-service "
-         "performance (0.485 \u00b1 0.005), while generic (0.990 \u00b1 0.000), normal "
-         "(0.906 \u00b1 0.002) and reconnaissance (0.836 \u00b1 0.004) remain strong. Worms "
-         "(0.662 \u00b1 0.042) is not the main driver. The gap between macro-F1 (0.6238) and "
-         "weighted F1 (0.8186) is why macro and per-class reporting are both necessary here. "
+         "(0.140 \u00b1 0.012) and backdoor (0.159 \u00b1 0.005) and middling denial-of-service "
+         "performance (0.484 \u00b1 0.006), while generic (0.989 \u00b1 0.000), normal "
+         "(0.905 \u00b1 0.002) and reconnaissance (0.847 \u00b1 0.004) remain strong. Worms "
+         "(0.701 \u00b1 0.080) is not the main driver. The gap between macro-F1 (0.6279) and "
+         "weighted F1 (0.8184) is why macro and per-class reporting are both necessary here. "
          "Seed-averaged confusions show that backdoor and analysis are both absorbed mainly into "
-         "denial of service (47.2% each, recalls 0.454 and 0.099), while denial of service leaks "
-         "into backdoor (18.0%) and exploits (10.1%) at recall 0.668; backdoor and denial of "
-         "service are therefore mutually confused, while analysis is pulled only toward denial of "
-         "service. That points to overlapping flow profiles "
-         "rather than a single rare-class effect. A similar within-dataset pattern appears on "
-         "Edge-IIoTset, where fingerprinting recall is 0.753 but F1 is only 0.336 \u00b1 0.015, "
-         "because its alerts are split across port_scanning (13.7%) and ddos_http (9.8%) while "
-         "false positives from larger classes depress precision.")
+         "denial of service (46.1% and 46.0%, recalls 0.454 and 0.108), while denial of service "
+         "leaks into backdoor (18.7%) and exploits (10.6%) at recall 0.656; analysis is also "
+         "pulled to backdoor (27.8%) and normal (13.4%). Backdoor and denial of service are "
+         "therefore mutually confused, while analysis is split mainly across denial of service "
+         "and backdoor. That points to overlapping flow profiles rather than a single rare-class "
+         "effect. A similar within-dataset pattern appears on Edge-IIoTset, where fingerprinting "
+         "F1 is only 0.008 \u00b1 0.012 at recall 0.006, because 52.3% of its alerts are predicted "
+         "as port_scanning and 28.8% as ddos_http, while uploading scores 0.637 \u00b1 0.020, "
+         "ddos_http 0.660 \u00b1 0.005 and sql_injection 0.738 \u00b1 0.009.")
     doc.add_heading("6.3. Explainability policy for boosting models", level=2)
     para(doc,
          "Explaining only the alerted class is what keeps explanation affordable. The same call "
-         "applied to all K classes costs 11 to 15 times more, and at 28 to 55 ms per alert it would "
+         "applied to all K classes costs 10.5 to 13.7 times more on the multi-class tasks, and at "
+         "26 to 52 ms per alert it would "
          "dominate even the software signing path. With a native provider explanation already "
          "leads the alerted-class path, so an all-class policy would make it the only cost that "
          "matters. The faithfulness results counsel "
@@ -1628,8 +1815,11 @@ def main() -> None:
          "data-randomisation column shows that on ToN-IoT and Edge-IIoTset the global ranking is "
          "insensitive to the labels. Weak binary occlusion shows that the top five features may "
          "not be decision-critical when many weak signals exist. Against the random-5 control, "
-         "per-alert local occlusion is stronger in all six settings, most clearly on Edge-IIoTset "
-         "multi-class; the smallest margin is ToN-IoT binary. Local attributions are therefore more "
+         "per-alert local occlusion is stronger in mean in all six settings and significantly "
+         "stronger in five (ToN-IoT binary is the null, p = 0.21); it also beats the better of the "
+         "two global rankings in all six, by a margin of +0.007 to +0.148, most clearly on "
+         "Edge-IIoTset multi-class and thinnest on ToN-IoT binary and UNSW-NB15 multi-class. Local "
+         "attributions are therefore more "
          "decision-relevant per alert than one global top-5 set. That is a narrow claim, and we "
          "keep it narrow on purpose.")
     doc.add_heading("6.4. PQC beside learning costs", level=2)
@@ -1648,29 +1838,34 @@ def main() -> None:
          "concept-drift study is included, and the grouped split is not a temporal split: the "
          "released CSVs carry no usable timestamp, so drift over time is untested. Five extension seeds were chosen after seeing three-seed "
          "variance, and this is disclosed; all seeds are reported. Cross-dataset comparisons are "
-         "descriptive only. Grouping feature-identical vectors keeps the evaluation free of "
-         "duplicate leakage but is indivisible: where a class is dominated by a few "
-         "high-multiplicity vectors, that class's test share departs from its nominal fraction, and "
-         "the realised per-class test fractions are reported with the split so the deviation stays "
-         "visible. Grouping is exact, so near-duplicates remain and the scores are an upper "
-         "bound (Section 4.2). Edge-IIoTset's labels are also partly predictable from capture-level "
+         "descriptive only. Coarse grouping keeps rows that share quantised feature bins on one "
+         "side of the split but is indivisible: where a class is dominated by a few large groups, "
+         "its test inclusion fraction departs from the nominal 0.20 (0.058 for ToN-IoT scanning, "
+         "0.048 for Edge-IIoTset ddos_udp, 0.316 for ToN-IoT backdoor), and the realised per-class "
+         "fractions are reported with the split so the deviation stays visible (Table A2). "
+         "Quantile bin edges are fitted on the full feature column, which uses the unlabelled "
+         "marginal distribution, and bin-boundary jitter means near-duplicates remain on both "
+         "sides, so the scores are an upper bound (Section 4.2). Edge-IIoTset's labels are also "
+         "partly predictable from capture-level "
          "transport artefacts, so its scores are reported as capture-dependent upper bounds and no "
          "deployment claim rests on them (Section 5.1). Hyperparameters were frozen in the hashed "
          "plan without a recorded tuning rationale; the eight-seed capacity sweep over LightGBM "
          "leaves, forest depth and XGBoost depth is reported so the reader can judge whether the "
-         "headline depends on the frozen choices, and it shows that the reported XGBoost score is "
-         "conservative. The alert protocol runs on one host PC, uses a single signing key per "
+         "headline depends on the frozen choices, and it shows that the LightGBM leaf count is "
+         "immaterial, the forest needs depth of at least 12, and XGBoost's frozen depth 6 is "
+         "within 0.0018 macro-F1 of its best setting. The alert protocol runs on one host PC, uses a single signing key per "
          "node, and implements no key rotation, revocation, replay window or clock-skew handling; "
          "network transport and MCU execution are out of scope. Crypto numbers are host-PC "
          "software values from two backends measured in separate sessions; the paired path in "
          "Table 9 is the ratio we stand behind, not cross-session absolutes. The TreeSHAP "
-         "per-alert costs are batch quotients; single-sample calls are about ten times more "
-         "expensive, so those figures are a batching-dependent lower bound. Timing the whole "
+         "per-alert costs are batch quotients; single-sample calls are 5.2 to 10.7 times more "
+         "expensive all-class (9.6 to 10.2 times for the alerted slice), so those figures are a "
+         "batching-dependent lower bound. Timing the whole "
          "loop in one process - predict, TreeSHAP for the predicted class, envelope, sign, "
-         "encrypt, decrypt, verify - gives 31 to 50 ms per alert when prediction and attribution "
-         "are batched and 59 to 203 ms when each alert is explained on arrival (100 alerts per "
-         "setting, seed 42, software backend), with single-sample TreeSHAP (19 to 187 ms) "
-         "dominating the on-arrival case and signing varying between 11 and 32 ms in a session.")
+         "encrypt, decrypt, verify - gives 33 to 47 ms per alert when prediction and attribution "
+         "are batched and 64 to 200 ms when each alert is explained on arrival (100 alerts per "
+         "setting, seed 42, software backend), with single-sample TreeSHAP (22 to 185 ms) "
+         "dominating the on-arrival case and signing varying between 11 and 35 ms in a session.")
 
     # ---- 7. Conclusion (reframe, not summary) ------------------------------
     doc.add_heading("7. Conclusion", level=1)
@@ -1684,14 +1879,17 @@ def main() -> None:
          "the signature, is the largest stage. Which of the two binds is an engineering choice, "
          "and naming it is part of the price. The "
          "global SHAP ranking, which the field has learned to display first, does not survive the "
-         "sanity checks well enough to carry a story; the local, per-alert attribution survives a "
-         "random-5 control in all six settings, and that is all we ask it to do.")
+         "sanity checks well enough to carry a story; the local, per-alert attribution beats a "
+         "random-5 control in mean in all six settings (significantly in five), and that is all "
+         "we ask it to do.")
     para(doc,
          "That the detector comparison has no single winner is part of the same lesson: under "
-         "the grouped split the forest keeps the higher binary F1 on Edge-IIoTset and UNSW-NB15, "
-         "LightGBM leads UNSW-NB15 multi-class at a fraction of the size, and the ToN-IoT forest "
-         "mean swings with the seed. The Edge-IIoTset margin is the least secure of these, since "
-         "it leans on capture artefacts; the UNSW-NB15 result does not.")
+         "the coarse grouped split LightGBM leads multi-class macro-F1 on all three datasets "
+         "while being 5.7 to 40.6 times smaller, and the forest keeps the binary F1 lead on "
+         "UNSW-NB15 and Edge-IIoTset (significant on UNSW-NB15, capture-dependent on "
+         "Edge-IIoTset) and the mean binary F1 and macro-F1 lead on ToN-IoT. The Edge-IIoTset "
+         "binary margin is the least secure of these, since it leans on capture artefacts; the "
+         "UNSW-NB15 binary result does not.")
     para(doc,
          "The framework says something larger about the design point. A resource-aware detector is "
          "not one that is merely small or fast. It is one whose explanation can be afforded and "
@@ -1737,9 +1935,9 @@ def main() -> None:
     doc.add_heading("Appendix A. Per-class performance", level=1)
     para(doc,
          "Table A1 reports per-class multi-class F1 for LightGBM (eight-seed mean \u00b1 SD), "
-         "sorted ascending within each dataset. The weakest classes are cross-site scripting and "
-         "ransomware on ToN-IoT, backdoor, analysis and denial of service on UNSW-NB15, and "
-         "fingerprinting on Edge-IIoTset.")
+         "sorted ascending within each dataset. The weakest classes are man-in-the-middle, "
+         "cross-site scripting and injection on ToN-IoT, analysis, backdoor and denial of service "
+         "on UNSW-NB15, and fingerprinting, uploading and ddos_http on Edge-IIoTset.")
     add_caption(doc, "Table A1. Per-class multi-class F1 for LightGBM (eight-seed mean \u00b1 SD).")
     rows = [["Dataset", "Class", "F1 (mean \u00b1 SD)"]]
     labels = {"mitm": "MITM", "xss": "XSS", "ddos_http": "DDoS HTTP", "ddos_icmp": "DDoS ICMP",
@@ -1754,11 +1952,14 @@ def main() -> None:
 
     if class_frac:
         para(doc,
-             "Table A2 reports, for the grouped split, the share of each class that lands in "
-             "the test fold (eight-seed mean, with the minimum and maximum across seeds). A "
-             "class whose rows sit in a few large duplicate groups can deviate from the nominal "
-             "20% because a group is indivisible; the table keeps that deviation visible.")
-        add_caption(doc, "Table A2. Realised test fraction per class under the grouped split "
+             "Table A2 reports, for the coarse grouped split, the share of each class that lands "
+             "in the test fold (eight-seed mean, with the minimum and maximum across seeds). A "
+             "class whose rows sit in a few large coarse groups can deviate from the nominal "
+             "20% because a group is indivisible; the table keeps that deviation visible. The "
+             "deviation is structural on ToN-IoT (largest group 15,344 rows, 8.1% of the data) "
+             "and Edge-IIoTset (largest group 8.3%), and negligible on UNSW-NB15 (largest group "
+             "0.8%).")
+        add_caption(doc, "Table A2. Realised test fraction per class under the coarse grouped split "
                          "(eight-seed mean [min, max]).")
         rows = [["Dataset", "Class", "Test fraction", "Rows", "Train (mean)"]]
         for ds, disp in [("ton_iot", "ToN-IoT"), ("unsw_nb15", "UNSW-NB15"),
@@ -1969,14 +2170,15 @@ def main() -> None:
         add_caption(doc, "Table A14. Single-output (one-vs-rest) Random Forest projection against "
                          "the shared multi-output forest and LightGBM, ToN-IoT multi-class, "
                          f"{len(single_out['_meta']['seeds'])} seeds, 50 shared alerts per seed.")
-        rows = [["Seed", "Shared RF (ms)", "One class (ms)", "All classes (ms)",
-                 "LightGBM (ms)", "All-class size (MB)"]]
+        rows = [["Seed", "Shared RF (ms/alert)", "One class (ms/alert)",
+                 "All classes (ms/alert)", "LightGBM (ms/alert)", "All-class size (MB)"]]
         for s in single_out["per_seed"]:
+            na = s["n_alerts"]
             rows.append([str(s["seed"]),
-                         f"{s['shared_multi_output']['ms']:.1f}",
-                         f"{s['single_output_projection']['mean_per_class_ms']:.2f}",
-                         f"{s['single_output_projection']['all_classes_total_ms']:.1f}",
-                         f"{s['lightgbm']['ms']:.2f}",
+                         f"{s['shared_multi_output']['ms'] / na:.1f}",
+                         f"{s['single_output_projection']['mean_per_class_ms'] / na:.2f}",
+                         f"{s['single_output_projection']['all_classes_total_ms'] / na:.1f}",
+                         f"{s['lightgbm']['ms'] / na:.2f}",
                          f"{s['single_output_projection']['size_mb_all']:.1f}"])
         add_table(doc, rows)
     if timing_ctl:

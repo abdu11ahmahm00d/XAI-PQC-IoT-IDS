@@ -2,6 +2,36 @@
 
 **Verdict:** FIX-THEN-SUBMIT (content blockers resolved; remaining are T1 metadata, IEEE template conversion and the Zenodo DOI)
 
+## v5 copy - coarse stratified split (T-024, T-025), 2026-12-26
+
+**Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (37 pages, paper 6 folder)
+**Source:** `Neurocomputing_Manuscript_revised_jbw.docx`, built by `src/18_build_jbw_manuscript.py`
+**Hashes:** PDF `4352f1864471ebe3a04e1cb7250c6ef6b6e9b38d9aed1b3db99395dc216b5d4c`; DOCX `0d884748fdc0ffb66f44083f9a671f582a573435e7b86bb21625bfa9dd633c16`
+**Method:** `cold_read_audit.py` over PDF text, plus number trace to the regenerated `results/` files.
+
+### What changed
+
+- Split replaced by a coarse quantised, class-stratified grouped split (plan `writing/coarse_stratified_split_plan.json`, SHA-256 `52eacb09be749b35d9ee30425fd8bbfa6eb5334d8b3aa6d135024b673b95959a`): numeric columns with at most 32 distinct values stay exact, others cut to at most 20 quantile bins, strings exact; whole groups placed into five folds by class-weighted greedy assignment; test fold minimises max per-class inclusion deviation among folds holding 15-25% of rows.
+- Every split-dependent stage was rerun: 24 benchmark runs, paired differences, operational analysis, cost protocol, alert protocol, faithfulness, local faithfulness, deletion curves, capacity-matched baselines, size and hyperparameter sweeps, PQC/alert path, figures, artefacts audit and controls.
+- Old duplicate-leakage narrative retired. ToN-IoT multi-class LightGBM is 0.9457 +/- 0.0052 at 25.5 MB against forest 0.9284 +/- 0.0100 at 146.2 MB (xss 0.910, ransomware 0.993, mitm 0.716); the forest is not bimodal. Random-to-grouped change is modest and mixed: multi-class macro-F1 ToN-IoT 0.954 to 0.946, UNSW-NB15 0.593 to 0.628, Edge-IIoTset 0.831 to 0.816, binary F1 by at most 0.0085.
+- Near-duplicates remain under coarse grouping: 99.4% of ToN-IoT, 76.2% of Edge-IIoTset and 15.8% of UNSW-NB15 test rows have a training neighbour within 0.1 (median distance 0.000, 0.030, 0.290), so scores remain upper bounds (Section 4.2, limitations).
+- H1 is not supported as registered (the narrower falsifier is not triggered: ToN-IoT gap 0.0013 and Edge-IIoTset gap 0.0100, each below one forest SD) and is not called decisively falsified; H2 holds on all three multi-class settings (5.7-40.6x smaller, ahead by 0.0063-0.0190 on every seed).
+- Edge-IIoTset artefact audit on the new split: removing eleven transport fields collapses binary macro-F1 0.9032 to 0.3010 (forest 0.9132 to 0.3166) and multi-class 0.8156 to 0.0982 (forest 0.8092 to 0.1895). The fixed-split control separates the causes: paired losses -0.2473/-0.3653 (LightGBM) against full-rerun falls -0.6022/-0.7174, so 41-57% of the loss is the fields and the rest the coarser grouping. Top features change from tcp.ack/tcp.seq/tcp.checksum to tcp.len/tcp.flags/connection fields.
+- Cost protocol: alerted-class TreeSHAP 2.4-4.9 ms per alert; all-class 25.8-52.0 ms (10.5-13.7x); per 1,000 flows 1.9-3.4 s against 19.9-35.3 s. Paired RF explainer cost is 15-860x LightGBM. A trained single-output RF projection costs 65.8 ms per class per alert (5.1x less than the 339 ms shared forest, 2.9x LightGBM all-class), all ten classes 658 ms (1.94x shared) and 194.6 MB against 144.5 MB (Table A14).
+- Hyperparameter sweep under the new split: LightGBM 31/63/127 leaves 0.9465/0.9457/0.9441 (paired +0.0008/-0.0016); forest leaf 5 at unlimited depth 0.9352 (+0.0068, 6/8), depth 12 0.9308, depth 8 0.9042, depth 6 0.7461; XGBoost depth 3 0.9306 (-0.0145, 0/8), depth 9 0.9468 (+0.0018, 6/8). Earlier claims that the leaf bound costs 0.10 at every depth and that XGBoost depth 6 is conservative by about 0.09 are withdrawn; depth 6 trails its best setting by at most about 0.002.
+- RF stability over 28 splits (20 fresh seeds 100-119): mean 0.9277 +/- 0.0086, median 0.9274, IQR [0.9222, 0.9344], widest gap 0.0052, not bimodal; LightGBM ahead on all 28 (mean 0.9464).
+- Pinned, interleaved timing repeat (Table A15): ToN-IoT binary TreeSHAP medians 1.46 (XGBoost), 5.71 (LightGBM), 5.81 (pruned forest), 76.69 ms (forest); UNSW-NB15 multi-class 16.17, 20.96, 56.93, 7,117.6 ms; forest 13-440x slower than every other method, intervals rule out load.
+- Three-objective front: no method dropped by latency in any setting; XGBoost on the front in all six; forest enters the three-objective front in four settings; LightGBM on the front in three.
+- Abstract trimmed to 257 words.
+
+### Counts (v5)
+
+- Pages: 37
+- Words (PDF text): 19,855
+- Tables: 9 main + appendix Tables A1-A15
+- Figures: 9 embedded
+- Audit: 43/43 must-have strings present, 0 stale, T1 placeholders unchanged.
+
 ## v4 copy - reviewer batch (2026-12-25)
 
 **Built PDF:** `Neurocomputing_Manuscript_revised_jbw.pdf` (35 pages, paper 6 folder)

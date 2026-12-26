@@ -292,3 +292,56 @@ DOCX/PDF rebuilt: 31 pages; cold-read audit clean (0 missing must-haves, 0 stale
   cannot be locked from user space; the power scheme and measured 2.8 GHz state are recorded.
   Section 4.5 and 5.1 add the controlled repeat and Table A15 reports medians, intervals and
   min-max.
+
+## 26 Dec 2026 - coarse stratified split (T-024, T-025)
+
+Replaced the exact-hash grouped split with a coarse quantised, class-stratified grouped split
+(`src/harness.py`; plan `writing/coarse_stratified_split_plan.json`, SHA-256
+`52eacb09be749b35d9ee30425fd8bbfa6eb5334d8b3aa6d135024b673b95959a`). Numeric columns with at
+most 32 distinct values stay exact, higher-cardinality numeric columns are cut into at most 20
+quantile bins, strings stay exact; whole groups go into five folds by class-weighted greedy
+assignment and the test fold minimises max per-class inclusion deviation among folds holding
+15-25% of rows. Diagnostics added: `src/42_split_stratification.py` (Table A2 and per-class
+fractions), `src/46_class_group_stats.py` (Table A11), `src/40_near_duplicate.py` and
+`results/random_vs_grouped.md`.
+
+All split-dependent stages were rerun through `src/63_rerun_coarse.py`: 24 benchmark runs,
+aggregate/paired differences, operational analysis, cost protocol, alert path, alert protocol,
+faithfulness and local faithfulness, deletion curves, capacity-matched baselines, MLP, leaf and
+capacity sweeps, RF stability, parameter sensitivity, single-output RF, pinned timing, Edge
+artefact audit plus the fixed-split control (`src/62_artefact_control.py`; fixed a namedtuple
+indexing bug at line 72), flow cost, and figures. The manuscript `src/18_build_jbw_manuscript.py`
+was rewritten from the new results: abstract, Sections 4.2, 5.1-5.7, 6.1-6.5, conclusion,
+appendix text and Tables 3, 5, A1-A15; abstract stays at 257 words.
+
+Headlines under the new split (eight-seed mean +/- SD): ToN-IoT binary LightGBM 0.9954/0.9979,
+multi-class 0.9457 +/- 0.0052 at 25.5 MB against forest 0.9284 +/- 0.0100 at 146.2 MB (xss
+0.910, ransomware 0.993, mitm 0.716); UNSW-NB15 binary 0.9553 F1, multi-class 0.6279; Edge-IIoTset
+binary 0.9032 macro, multi-class 0.8156. Random-to-grouped change is modest and mixed: ToN 0.954
+to 0.946, UNSW 0.593 to 0.628, Edge 0.831 to 0.816, binary F1 at most 0.0085. H1 is not supported
+as registered (narrower falsifier not triggered; not called decisively falsified); H2 holds on
+all three multi-class settings. The forest is not bimodal (SD 0.010 across eight seeds, 0.009
+across 28 splits; 20 fresh seeds 100-119 added in `results/rf_stability_20splits.json`), and
+LightGBM leads multi-class macro-F1 on all 28 splits. Near-duplicates remain under coarse
+grouping (99.4% of ToN-IoT, 76.2% of Edge-IIoTset, 15.8% of UNSW-NB15 test rows have a training
+neighbour within 0.1), so scores are still reported as upper bounds.
+
+Edge-IIoTset artefact audit under the new split: removing eleven transport fields drops binary
+macro-F1 0.9032 to 0.3010 (forest 0.9132 to 0.3166) and multi-class 0.8156 to 0.0982 (forest
+0.8092 to 0.1895). The fixed-split control gives paired losses -0.2473/-0.3653 (LightGBM)
+against full falls -0.6022/-0.7174, so 41-57% of the loss is the fields and the rest the coarser
+grouping. Cost and latency under the new split: alerted-class TreeSHAP 2.4-4.9 ms per alert,
+all-class 25.8-52.0 ms (10.5-13.7x), per 1,000 flows 1.9-3.4 s against 19.9-35.3 s; paired RF
+explainer cost 15-860x LightGBM; single-output RF projection 65.8 ms per class vs 339 ms shared
+(all ten classes 658 ms, 1.94x, 194.6 MB vs 144.5 MB). Parameter sweep: LightGBM 31/63/127
+leaves 0.9465/0.9457/0.9441, forest leaf 5 at unlimited depth 0.9352 (+0.0068, 6/8), depth 8
+0.9042, depth 6 0.7461, XGBoost depth 3 0.9306 (-0.0145, 0/8), depth 9 0.9468 (+0.0018, 6/8);
+the old "leaf bound costs 0.10 at every depth" and "XGBoost conservative by 0.09" claims are
+withdrawn. Pinned timing repeat: ToN-IoT binary TreeSHAP 1.46/5.71/5.81/76.69 ms
+(XGBoost/LightGBM/pruned forest/forest), UNSW-NB15 multi-class 16.17/20.96/56.93/7,117.6 ms;
+forest 13-440x slower. Three-objective front: nothing dropped by latency; XGBoost on the front
+in all six, forest in four, LightGBM in three.
+
+Old split-dependent results and artefacts are archived at `_exact_split_archive` (outside the
+repo); `writing/final_form.json` and `writing/cold_read.md` were refreshed. Rebuilt DOCX/PDF:
+37 pages, 19,855 PDF words; audit 43/43 must-have strings, 0 stale, T1 placeholders unchanged.
