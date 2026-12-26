@@ -3,38 +3,37 @@
     "binary": {
       "models": {
         "ExtraTrees": {
-          "macro_f1": 0.656684,
-          "f1": 0.803058,
-          "model_size_mb": 2.934013,
-          "infer_ms_per_sample": 0.006134
+          "macro_f1": 0.65722,
+          "f1": 0.797597,
+          "model_size_mb": 2.882087,
+          "infer_ms_per_sample": 0.005791
         },
         "LightGBM": {
-          "macro_f1": 0.910581,
-          "f1": 0.969556,
-          "model_size_mb": 1.982175,
-          "infer_ms_per_sample": 0.012215
+          "macro_f1": 0.903208,
+          "f1": 0.964766,
+          "model_size_mb": 1.982563,
+          "infer_ms_per_sample": 0.011423
         },
         "RandomForest": {
-          "macro_f1": 0.934278,
-          "f1": 0.980216,
-          "model_size_mb": 98.262637,
-          "infer_ms_per_sample": 0.007308
+          "macro_f1": 0.913203,
+          "f1": 0.971594,
+          "model_size_mb": 96.876175,
+          "infer_ms_per_sample": 0.006844
         },
         "RandomForest-pruned": {
-          "macro_f1": 0.908185,
-          "f1": 0.968067,
-          "model_size_mb": 1.335638,
-          "infer_ms_per_sample": 0.005318
+          "macro_f1": 0.905545,
+          "f1": 0.965655,
+          "model_size_mb": 1.325613,
+          "infer_ms_per_sample": 0.005136
         },
         "XGBoost": {
-          "macro_f1": 0.90853,
-          "f1": 0.968195,
-          "model_size_mb": 0.6685,
-          "infer_ms_per_sample": 0.003374
+          "macro_f1": 0.907474,
+          "f1": 0.966464,
+          "model_size_mb": 0.663288,
+          "infer_ms_per_sample": 0.003218
         }
       },
       "pareto_front": [
-        "LightGBM",
         "RandomForest",
         "XGBoost"
       ]
@@ -42,38 +41,37 @@
     "multiclass": {
       "models": {
         "ExtraTrees": {
-          "macro_f1": 0.644263,
-          "f1": 0.644263,
-          "model_size_mb": 19.142612,
-          "infer_ms_per_sample": 0.013922
+          "macro_f1": 0.570079,
+          "f1": 0.570079,
+          "model_size_mb": 18.188737,
+          "infer_ms_per_sample": 0.013801
         },
         "LightGBM": {
-          "macro_f1": 0.848753,
-          "f1": 0.848753,
-          "model_size_mb": 35.82495,
-          "infer_ms_per_sample": 0.269449
+          "macro_f1": 0.815605,
+          "f1": 0.815605,
+          "model_size_mb": 36.113388,
+          "infer_ms_per_sample": 0.26123
         },
         "RandomForest": {
-          "macro_f1": 0.87038,
-          "f1": 0.87038,
-          "model_size_mb": 1029.744525,
-          "infer_ms_per_sample": 0.019463
+          "macro_f1": 0.809215,
+          "f1": 0.809215,
+          "model_size_mb": 1026.655863,
+          "infer_ms_per_sample": 0.017447
         },
         "RandomForest-pruned": {
-          "macro_f1": 0.776748,
-          "f1": 0.776748,
-          "model_size_mb": 4.80875,
-          "infer_ms_per_sample": 0.013024
+          "macro_f1": 0.708536,
+          "f1": 0.708536,
+          "model_size_mb": 4.739725,
+          "infer_ms_per_sample": 0.012838
         },
         "XGBoost": {
-          "macro_f1": 0.86021,
-          "f1": 0.86021,
-          "model_size_mb": 12.202163,
-          "infer_ms_per_sample": 0.055245
+          "macro_f1": 0.820391,
+          "f1": 0.820391,
+          "model_size_mb": 12.168088,
+          "infer_ms_per_sample": 0.051965
         }
       },
       "pareto_front": [
-        "RandomForest",
         "RandomForest-pruned",
         "XGBoost"
       ]
@@ -83,77 +81,77 @@
     "binary": {
       "models": {
         "ExtraTrees": {
-          "macro_f1": 0.898137,
-          "f1": 0.96023,
-          "model_size_mb": 2.152825,
-          "infer_ms_per_sample": 0.006357
+          "macro_f1": 0.733882,
+          "f1": 0.913362,
+          "model_size_mb": 2.147438,
+          "infer_ms_per_sample": 0.005
         },
         "LightGBM": {
-          "macro_f1": 0.994694,
-          "f1": 0.997641,
-          "model_size_mb": 1.984037,
-          "infer_ms_per_sample": 0.0222
+          "macro_f1": 0.995455,
+          "f1": 0.997918,
+          "model_size_mb": 1.983725,
+          "infer_ms_per_sample": 0.017758
         },
         "RandomForest": {
-          "macro_f1": 0.994475,
-          "f1": 0.997547,
-          "model_size_mb": 15.983937,
-          "infer_ms_per_sample": 0.008848
+          "macro_f1": 0.996696,
+          "f1": 0.99849,
+          "model_size_mb": 16.170162,
+          "infer_ms_per_sample": 0.006177
         },
         "RandomForest-pruned": {
-          "macro_f1": 0.989579,
-          "f1": 0.995393,
-          "model_size_mb": 2.5416,
-          "infer_ms_per_sample": 0.005653
+          "macro_f1": 0.988248,
+          "f1": 0.994703,
+          "model_size_mb": 2.4839,
+          "infer_ms_per_sample": 0.005867
         },
         "XGBoost": {
-          "macro_f1": 0.994,
-          "f1": 0.99733,
-          "model_size_mb": 0.829963,
-          "infer_ms_per_sample": 0.004588
+          "macro_f1": 0.995971,
+          "f1": 0.998157,
+          "model_size_mb": 0.832225,
+          "infer_ms_per_sample": 0.003287
         }
       },
       "pareto_front": [
-        "LightGBM",
+        "RandomForest",
         "XGBoost"
       ]
     },
     "multiclass": {
       "models": {
         "ExtraTrees": {
-          "macro_f1": 0.553769,
-          "f1": 0.553769,
-          "model_size_mb": 6.018525,
-          "infer_ms_per_sample": 0.013365
+          "macro_f1": 0.458149,
+          "f1": 0.458149,
+          "model_size_mb": 6.079425,
+          "infer_ms_per_sample": 0.012023
         },
         "LightGBM": {
-          "macro_f1": 0.819216,
-          "f1": 0.819216,
-          "model_size_mb": 25.421188,
-          "infer_ms_per_sample": 0.309908
+          "macro_f1": 0.945735,
+          "f1": 0.945735,
+          "model_size_mb": 25.4519,
+          "infer_ms_per_sample": 0.236216
         },
         "RandomForest": {
-          "macro_f1": 0.902265,
-          "f1": 0.902265,
-          "model_size_mb": 164.296125,
-          "infer_ms_per_sample": 0.014693
+          "macro_f1": 0.928435,
+          "f1": 0.928435,
+          "model_size_mb": 146.2263,
+          "infer_ms_per_sample": 0.011454
         },
         "RandomForest-pruned": {
-          "macro_f1": 0.776908,
-          "f1": 0.776908,
-          "model_size_mb": 7.989875,
-          "infer_ms_per_sample": 0.014073
+          "macro_f1": 0.904182,
+          "f1": 0.904182,
+          "model_size_mb": 7.925612,
+          "infer_ms_per_sample": 0.010245
         },
         "XGBoost": {
-          "macro_f1": 0.833316,
-          "f1": 0.833316,
-          "model_size_mb": 9.636825,
-          "infer_ms_per_sample": 0.053563
+          "macro_f1": 0.945019,
+          "f1": 0.945019,
+          "model_size_mb": 9.572688,
+          "infer_ms_per_sample": 0.043208
         }
       },
       "pareto_front": [
         "ExtraTrees",
-        "RandomForest",
+        "LightGBM",
         "RandomForest-pruned",
         "XGBoost"
       ]
@@ -163,34 +161,34 @@
     "binary": {
       "models": {
         "ExtraTrees": {
-          "macro_f1": 0.910174,
-          "f1": 0.93505,
-          "model_size_mb": 8.798887,
-          "infer_ms_per_sample": 0.00741
+          "macro_f1": 0.909038,
+          "f1": 0.93441,
+          "model_size_mb": 8.904887,
+          "infer_ms_per_sample": 0.008899
         },
         "LightGBM": {
-          "macro_f1": 0.941596,
-          "f1": 0.955912,
-          "model_size_mb": 1.970512,
-          "infer_ms_per_sample": 0.015146
+          "macro_f1": 0.9407,
+          "f1": 0.955283,
+          "model_size_mb": 1.970125,
+          "infer_ms_per_sample": 0.015411
         },
         "RandomForest": {
-          "macro_f1": 0.94124,
-          "f1": 0.957401,
-          "model_size_mb": 272.80755,
-          "infer_ms_per_sample": 0.011415
+          "macro_f1": 0.940579,
+          "f1": 0.957003,
+          "model_size_mb": 272.270512,
+          "infer_ms_per_sample": 0.013038
         },
         "RandomForest-pruned": {
-          "macro_f1": 0.919335,
-          "f1": 0.938838,
-          "model_size_mb": 3.3813,
-          "infer_ms_per_sample": 0.005646
+          "macro_f1": 0.915601,
+          "f1": 0.935942,
+          "model_size_mb": 3.360387,
+          "infer_ms_per_sample": 0.006212
         },
         "XGBoost": {
-          "macro_f1": 0.93713,
-          "f1": 0.95243,
-          "model_size_mb": 0.848688,
-          "infer_ms_per_sample": 0.003792
+          "macro_f1": 0.936545,
+          "f1": 0.952034,
+          "model_size_mb": 0.85,
+          "infer_ms_per_sample": 0.004396
         }
       },
       "pareto_front": [
@@ -201,34 +199,34 @@
     "multiclass": {
       "models": {
         "ExtraTrees": {
-          "macro_f1": 0.408957,
-          "f1": 0.408957,
-          "model_size_mb": 33.389175,
-          "infer_ms_per_sample": 0.013898
+          "macro_f1": 0.405197,
+          "f1": 0.405197,
+          "model_size_mb": 33.126987,
+          "infer_ms_per_sample": 0.017642
         },
         "LightGBM": {
-          "macro_f1": 0.623818,
-          "f1": 0.623818,
-          "model_size_mb": 26.396113,
-          "infer_ms_per_sample": 0.272324
+          "macro_f1": 0.627856,
+          "f1": 0.627856,
+          "model_size_mb": 26.409075,
+          "infer_ms_per_sample": 0.28987
         },
         "RandomForest": {
-          "macro_f1": 0.609917,
-          "f1": 0.609917,
-          "model_size_mb": 1077.693775,
-          "infer_ms_per_sample": 0.021925
+          "macro_f1": 0.608891,
+          "f1": 0.608891,
+          "model_size_mb": 1073.259788,
+          "infer_ms_per_sample": 0.035084
         },
         "RandomForest-pruned": {
-          "macro_f1": 0.476824,
-          "f1": 0.476824,
-          "model_size_mb": 9.35345,
-          "infer_ms_per_sample": 0.011969
+          "macro_f1": 0.477922,
+          "f1": 0.477922,
+          "model_size_mb": 9.25175,
+          "infer_ms_per_sample": 0.015467
         },
         "XGBoost": {
-          "macro_f1": 0.601014,
-          "f1": 0.601014,
-          "model_size_mb": 11.937587,
-          "infer_ms_per_sample": 0.046444
+          "macro_f1": 0.599678,
+          "f1": 0.599678,
+          "model_size_mb": 11.936175,
+          "infer_ms_per_sample": 0.049898
         }
       },
       "pareto_front": [

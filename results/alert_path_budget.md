@@ -4,12 +4,12 @@ The protocol JSON also stores a detect_explain_sign_verify_ms field, but it adds
 
 | Dataset / task | Inference | Alerted-class SHAP | Crypto total | Full path | Crypto share |
 |---|---:|---:|---:|---:|---:|
-| edge_iiot / binary | 0.0126 | 2.15 | 16.77 | 18.93 | 89% |
-| edge_iiot / multiclass | 0.3575 | 1.87 | 15.28 | 17.51 | 87% |
-| ton_iot / binary | 0.0264 | 4.68 | 12.30 | 17.01 | 72% |
-| ton_iot / multiclass | 0.4710 | 2.98 | 12.61 | 16.07 | 79% |
-| unsw_nb15 / binary | 0.0154 | 4.78 | 12.10 | 16.90 | 72% |
-| unsw_nb15 / multiclass | 0.3462 | 5.05 | 12.15 | 17.55 | 69% |
+| edge_iiot / binary | 0.0167 | 3.62 | 13.09 | 16.73 | 78% |
+| edge_iiot / multiclass | 0.4757 | 2.57 | 14.33 | 17.38 | 82% |
+| ton_iot / binary | 0.0206 | 3.26 | 13.31 | 16.59 | 80% |
+| ton_iot / multiclass | 0.2857 | 2.44 | 13.55 | 16.28 | 83% |
+| unsw_nb15 / binary | 0.0148 | 4.39 | 14.23 | 18.64 | 76% |
+| unsw_nb15 / multiclass | 0.2586 | 4.93 | 14.32 | 19.51 | 73% |
 
 ## Native crypto backend (OpenSSL 3.5.5 provider)
 
@@ -17,9 +17,9 @@ Native crypto term is the paired per-alert authentication path from results/pqc_
 
 | Dataset / task | Full path (ms) | Crypto share | Sign share |
 |---|---:|---:|---:|
-| edge_iiot / binary | 3.48 | 38% | 31% |
-| edge_iiot / multiclass | 3.55 | 37% | 30% |
-| ton_iot / binary | 6.02 | 22% | 18% |
-| ton_iot / multiclass | 4.77 | 28% | 22% |
-| unsw_nb15 / binary | 6.12 | 22% | 17% |
-| unsw_nb15 / multiclass | 6.71 | 20% | 16% |
+| edge_iiot / binary | 4.95 | 27% | 21% |
+| edge_iiot / multiclass | 4.37 | 30% | 24% |
+| ton_iot / binary | 4.60 | 29% | 23% |
+| ton_iot / multiclass | 4.05 | 33% | 26% |
+| unsw_nb15 / binary | 5.73 | 23% | 19% |
+| unsw_nb15 / multiclass | 6.51 | 20% | 16% |

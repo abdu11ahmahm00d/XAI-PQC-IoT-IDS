@@ -5,12 +5,12 @@ High Spearman after randomisation means the ranking barely changed; a large occl
 
 | Dataset / task | Model randomisation rho | Data randomisation rho | Occlusion drop | Flip rate |
 |---|---|---|---|---|
-| ToN-IoT / binary | 0.942 +/- 0.010 | 0.852 +/- 0.017 | 0.00245 | 0.001 |
-| ToN-IoT / multiclass | 0.986 +/- 0.006 | 0.935 +/- 0.011 | 0.87376 | 0.891 |
-| UNSW-NB15 / binary | 0.764 +/- 0.021 | 0.184 +/- 0.073 | 0.09751 | 0.026 |
-| UNSW-NB15 / multiclass | 0.921 +/- 0.016 | 0.536 +/- 0.027 | 0.54302 | 0.731 |
-| Edge-IIoTset / binary | 0.980 +/- 0.005 | 0.920 +/- 0.014 | 0.32626 | 0.382 |
-| Edge-IIoTset / multiclass | 0.995 +/- 0.001 | 0.963 +/- 0.004 | 0.50043 | 0.573 |
+| ToN-IoT / binary | 0.958 +/- 0.010 | 0.844 +/- 0.034 | 0.01273 | 0.000 |
+| ToN-IoT / multiclass | 0.987 +/- 0.004 | 0.942 +/- 0.008 | 0.90355 | 0.916 |
+| UNSW-NB15 / binary | 0.791 +/- 0.045 | 0.217 +/- 0.097 | 0.09422 | 0.024 |
+| UNSW-NB15 / multiclass | 0.940 +/- 0.019 | 0.556 +/- 0.048 | 0.54232 | 0.726 |
+| Edge-IIoTset / binary | 0.983 +/- 0.005 | 0.916 +/- 0.019 | 0.30605 | 0.381 |
+| Edge-IIoTset / multiclass | 0.995 +/- 0.001 | 0.961 +/- 0.004 | 0.50558 | 0.624 |
 
 ## Reading the result
 

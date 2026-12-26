@@ -24,7 +24,7 @@
     60,
     23
   ],
-  "macro_f1": 0.0755,
-  "accuracy": 0.3706,
-  "majority_accuracy": 0.4087
+  "macro_f1": 0.0431,
+  "accuracy": 0.3979,
+  "majority_accuracy": 0.3686
 }

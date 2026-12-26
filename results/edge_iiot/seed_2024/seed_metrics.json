@@ -2,18 +2,18 @@
   "dataset": "edge_iiot",
   "display": "Edge-IIoTset",
   "seed": 2024,
-  "timestamp": "2026-12-11T18:11:18Z",
-  "git_commit": "ceb0443",
-  "config_hash": "3759e663159b22285bd796dd6c190406da035290dac96855d8587f2cf22c7d36",
+  "timestamp": "2026-12-25T11:56:33Z",
+  "git_commit": "126e8a2",
+  "config_hash": "3eb44f9b63d34ac0c69b3ab74e13e25ff5b1cf1d678401fd50528ef1bfc76076",
   "raw_rows": 157800,
   "rows_after_dedup": 156986,
   "duplicates_removed": 814,
-  "n_train": 125799,
-  "n_test": 31187,
-  "split_mode": "grouped_feature_hash",
-  "n_groups": 151604,
-  "test_fold": 1,
-  "realized_test_fraction": 0.198661,
+  "n_train": 127395,
+  "n_test": 29591,
+  "split_mode": "grouped_coarse_hash_stratified",
+  "n_groups": 17824,
+  "test_fold": 2,
+  "realized_test_fraction": 0.188495,
   "test_train_twin_rows": 0,
   "test_train_twin_fraction": 0.0,
   "n_features": 42,
@@ -152,135 +152,135 @@
     "binary": {
       "RandomForest": {
         "metrics": {
-          "accuracy": 0.9672620001923878,
-          "precision": 0.9756619718309859,
-          "recall": 0.9858444022770398,
-          "f1": 0.980726757904672,
-          "macro_f1": 0.9360490901982133,
-          "weighted_f1": 0.9668680424978588
+          "accuracy": 0.958771248014599,
+          "precision": 0.9676200326186404,
+          "recall": 0.9835833569204642,
+          "f1": 0.9755363946260277,
+          "macro_f1": 0.9222613244607802,
+          "weighted_f1": 0.9580366926218303
         },
         "per_class": {
           "normal": {
-            "precision": 0.9182376150811048,
-            "recall": 0.8660326648749225,
-            "f1-score": 0.8913714224917545,
-            "support": 4837.0
+            "precision": 0.9088050314465409,
+            "recall": 0.8325102880658436,
+            "f1-score": 0.8689862542955327,
+            "support": 4860.0
           },
           "attack": {
-            "precision": 0.9756619718309859,
-            "recall": 0.9858444022770398,
-            "f1-score": 0.980726757904672,
-            "support": 26350.0
+            "precision": 0.9676200326186404,
+            "recall": 0.9835833569204642,
+            "f1-score": 0.9755363946260277,
+            "support": 24731.0
           },
-          "accuracy": 0.9672620001923878,
+          "accuracy": 0.958771248014599,
           "macro avg": {
-            "precision": 0.9469497934560454,
-            "recall": 0.9259385335759811,
-            "f1-score": 0.9360490901982133,
-            "support": 31187.0
+            "precision": 0.9382125320325907,
+            "recall": 0.9080468224931539,
+            "f1-score": 0.9222613244607802,
+            "support": 29591.0
           },
           "weighted avg": {
-            "precision": 0.9667556450410038,
-            "recall": 0.9672620001923878,
-            "f1-score": 0.9668680424978588,
-            "support": 31187.0
+            "precision": 0.9579603081856572,
+            "recall": 0.958771248014599,
+            "f1-score": 0.9580366926218303,
+            "support": 29591.0
           }
         },
         "confusion_matrix": [
           [
-            4189,
-            648
+            4046,
+            814
           ],
           [
-            373,
-            25977
+            406,
+            24325
           ]
         ],
-        "train_seconds": 13.11247000000003,
-        "infer_seconds_mean": 0.28472168000025705,
-        "infer_seconds_std": 0.011846510174323945,
-        "model_size_mb": 99.09502506256104
+        "train_seconds": 17.52935389999766,
+        "infer_seconds_mean": 0.3169852400009404,
+        "infer_seconds_std": 0.01229977758578153,
+        "model_size_mb": 96.48577213287354
       },
       "LightGBM": {
         "metrics": {
-          "accuracy": 0.9512296790329304,
-          "precision": 0.9887790857907791,
-          "recall": 0.9530929791271348,
-          "f1": 0.9706081276932887,
-          "macro_f1": 0.913727593258409,
-          "weighted_f1": 0.952964164178907
+          "accuracy": 0.9422459531614342,
+          "precision": 0.9857371930120685,
+          "recall": 0.9445635032954591,
+          "f1": 0.9647112267443061,
+          "macro_f1": 0.902889417891822,
+          "weighted_f1": 0.9444041069428075
         },
         "per_class": {
           "normal": {
-            "precision": 0.7864547339322737,
-            "recall": 0.9410791813107298,
-            "f1-score": 0.8568470588235294,
-            "support": 4837.0
+            "precision": 0.7673510945189208,
+            "recall": 0.9304526748971194,
+            "f1-score": 0.8410676090393379,
+            "support": 4860.0
           },
           "attack": {
-            "precision": 0.9887790857907791,
-            "recall": 0.9530929791271348,
-            "f1-score": 0.9706081276932887,
-            "support": 26350.0
+            "precision": 0.9857371930120685,
+            "recall": 0.9445635032954591,
+            "f1-score": 0.9647112267443061,
+            "support": 24731.0
           },
-          "accuracy": 0.9512296790329304,
+          "accuracy": 0.9422459531614342,
           "macro avg": {
-            "precision": 0.8876169098615264,
-            "recall": 0.9470860802189323,
-            "f1-score": 0.913727593258409,
-            "support": 31187.0
+            "precision": 0.8765441437654946,
+            "recall": 0.9375080890962892,
+            "f1-score": 0.902889417891822,
+            "support": 29591.0
           },
           "weighted avg": {
-            "precision": 0.9573992515669169,
-            "recall": 0.9512296790329304,
-            "f1-score": 0.952964164178907,
-            "support": 31187.0
+            "precision": 0.9498696508986996,
+            "recall": 0.9422459531614342,
+            "f1-score": 0.9444041069428075,
+            "support": 29591.0
           }
         },
         "confusion_matrix": [
           [
-            4552,
-            285
+            4522,
+            338
           ],
           [
-            1236,
-            25114
+            1371,
+            23360
           ]
         ],
-        "train_seconds": 5.739309700000376,
-        "infer_seconds_mean": 0.4515295600000172,
-        "infer_seconds_std": 0.06395120289423337,
-        "model_size_mb": 1.9809989929199219
+        "train_seconds": 6.317758799999865,
+        "infer_seconds_mean": 0.5499631199993018,
+        "infer_seconds_std": 0.011078722794736094,
+        "model_size_mb": 1.9792900085449219
       }
     },
     "multiclass": {
       "RandomForest": {
         "metrics": {
-          "accuracy": 0.8783146823997179,
-          "precision": 0.8783343889684624,
-          "recall": 0.8700324674677025,
-          "f1": 0.8735504402148216,
-          "macro_f1": 0.8735504402148216,
-          "weighted_f1": 0.8781612093820456
+          "accuracy": 0.8520496096786185,
+          "precision": 0.8214625587328501,
+          "recall": 0.8053825179931422,
+          "f1": 0.8071293560768414,
+          "macro_f1": 0.8071293560768414,
+          "weighted_f1": 0.8521926859680766
         },
         "per_class": {
           "backdoor": {
-            "precision": 0.9634533898305084,
-            "recall": 0.9210126582278481,
-            "f1-score": 0.9417551126067822,
-            "support": 1975.0
+            "precision": 0.9973586899101955,
+            "recall": 0.9259440902403139,
+            "f1-score": 0.960325534079349,
+            "support": 2039.0
           },
           "ddos_http": {
-            "precision": 0.7234146341463414,
-            "recall": 0.7018457169900615,
-            "f1-score": 0.7124669709344222,
-            "support": 2113.0
+            "precision": 0.7475672581568403,
+            "recall": 0.6183712121212122,
+            "f1-score": 0.6768592899714952,
+            "support": 2112.0
           },
           "ddos_icmp": {
-            "precision": 1.0,
+            "precision": 0.9996993385447985,
             "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 2818.0
+            "f1-score": 0.9998496466696737,
+            "support": 3325.0
           },
           "ddos_tcp": {
             "precision": 1.0,
@@ -290,123 +290,123 @@
           },
           "ddos_udp": {
             "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 2900.0
+            "recall": 0.9985754985754985,
+            "f1-score": 0.9992872416250891,
+            "support": 702.0
           },
           "fingerprinting": {
-            "precision": 0.8378378378378378,
-            "recall": 0.7251461988304093,
-            "f1-score": 0.7774294670846394,
-            "support": 171.0
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 88.0
           },
           "mitm": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 79.0
+            "support": 78.0
           },
           "normal": {
-            "precision": 0.8636181307661452,
-            "recall": 0.8902212114947281,
-            "f1-score": 0.8767179069530693,
-            "support": 4837.0
+            "precision": 0.8378695907577834,
+            "recall": 0.8804526748971193,
+            "f1-score": 0.8586334905187117,
+            "support": 4860.0
           },
           "password": {
-            "precision": 0.7559467174119886,
-            "recall": 0.7937062937062938,
-            "f1-score": 0.7743664717348928,
-            "support": 2002.0
+            "precision": 0.4902019897497739,
+            "recall": 0.8138138138138138,
+            "f1-score": 0.6118532455315145,
+            "support": 1998.0
           },
           "port_scanning": {
-            "precision": 0.8715504264927245,
-            "recall": 0.9736547085201793,
-            "f1-score": 0.9197776012708498,
-            "support": 1784.0
+            "precision": 0.843045512547852,
+            "recall": 0.9841112214498511,
+            "f1-score": 0.9081328751431844,
+            "support": 2014.0
           },
           "ransomware": {
-            "precision": 0.948943661971831,
-            "recall": 0.8901734104046243,
-            "f1-score": 0.9186195142735407,
-            "support": 2422.0
+            "precision": 0.8682447521214828,
+            "recall": 0.8897025171624714,
+            "f1-score": 0.8788426763110307,
+            "support": 2185.0
           },
           "sql_injection": {
-            "precision": 0.7328800388538125,
-            "recall": 0.7339494163424124,
-            "f1-score": 0.7334143377885783,
-            "support": 2056.0
+            "precision": 0.8143413007226237,
+            "recall": 0.7104752667313288,
+            "f1-score": 0.7588707588707588,
+            "support": 2062.0
           },
           "uploading": {
-            "precision": 0.6888999502239921,
-            "recall": 0.6744639376218323,
-            "f1-score": 0.6816055158827875,
-            "support": 2052.0
+            "precision": 0.8404494382022472,
+            "recall": 0.5462512171372931,
+            "f1-score": 0.662142224845087,
+            "support": 2054.0
           },
           "vulnerability_scanner": {
-            "precision": 0.9762746087834427,
-            "recall": 0.9612326043737575,
-            "f1-score": 0.968695216629101,
-            "support": 2012.0
+            "precision": 0.9912686183872624,
+            "recall": 0.9578163771712159,
+            "f1-score": 0.9742554265522464,
+            "support": 2015.0
           },
           "xss": {
-            "precision": 0.8121964382083109,
-            "recall": 0.7850808555033907,
-            "f1-score": 0.7984084880636605,
-            "support": 1917.0
+            "precision": 0.8918918918918919,
+            "recall": 0.755223880597015,
+            "f1-score": 0.8178879310344828,
+            "support": 2010.0
           },
-          "accuracy": 0.8783146823997179,
+          "accuracy": 0.8520496096786185,
           "macro avg": {
-            "precision": 0.8783343889684624,
-            "recall": 0.8700324674677025,
-            "f1-score": 0.8735504402148216,
-            "support": 31187.0
+            "precision": 0.8214625587328501,
+            "recall": 0.8053825179931422,
+            "f1-score": 0.8071293560768414,
+            "support": 29591.0
           },
           "weighted avg": {
-            "precision": 0.878771562405197,
-            "recall": 0.8783146823997179,
-            "f1-score": 0.8781612093820456,
-            "support": 31187.0
+            "precision": 0.8653820022231687,
+            "recall": 0.8520496096786185,
+            "f1-score": 0.8521926859680766,
+            "support": 29591.0
           }
         },
         "confusion_matrix": [
           [
-            1819,
-            19,
+            1888,
+            12,
             0,
             0,
             0,
-            2,
             0,
-            13,
-            14,
-            29,
-            8,
+            0,
             9,
-            52,
+            54,
+            45,
+            15,
+            0,
+            15,
             1,
-            9
-          ],
-          [
-            19,
-            1483,
-            0,
-            0,
-            0,
-            8,
-            0,
-            115,
-            83,
-            0,
-            37,
-            150,
-            133,
-            13,
-            72
+            0
           ],
           [
             0,
+            1306,
             0,
-            2818,
+            0,
+            0,
+            0,
+            0,
+            156,
+            450,
+            0,
+            84,
+            79,
+            11,
+            5,
+            21
+          ],
+          [
+            0,
+            0,
+            3325,
             0,
             0,
             0,
@@ -440,9 +440,9 @@
           [
             0,
             0,
+            1,
             0,
-            0,
-            2900,
+            701,
             0,
             0,
             0,
@@ -460,203 +460,203 @@
             0,
             0,
             0,
-            124,
             0,
-            1,
-            0,
-            26,
             0,
             3,
-            7,
-            0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            79,
-            0,
-            0,
-            0,
-            0,
+            24,
+            50,
+            1,
             0,
             0,
             0,
             0
           ],
           [
-            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
             78,
             0,
             0,
             0,
-            1,
             0,
-            4306,
-            128,
             0,
-            12,
-            122,
-            105,
-            4,
-            77
+            0,
+            0,
+            0
           ],
           [
-            6,
-            67,
+            0,
+            78,
             0,
             0,
             0,
-            1,
             0,
-            127,
-            1589,
             0,
-            6,
+            4279,
+            294,
+            0,
+            32,
             80,
-            63,
-            3,
+            36,
+            1,
             60
           ],
           [
-            5,
+            0,
+            43,
             0,
             0,
             0,
             0,
+            0,
+            160,
+            1626,
+            0,
+            37,
+            66,
+            27,
+            0,
+            39
+          ],
+          [
             2,
             0,
             0,
             0,
-            1737,
-            4,
             0,
-            36,
+            0,
+            0,
+            0,
+            0,
+            1982,
+            0,
+            0,
+            30,
             0,
             0
           ],
           [
-            6,
-            42,
+            2,
+            23,
             0,
             0,
             0,
-            3,
             0,
-            20,
-            21,
-            54,
-            2156,
-            13,
-            96,
-            3,
-            8
-          ],
-          [
-            7,
-            155,
-            0,
-            0,
-            0,
-            4,
-            0,
-            142,
-            86,
             0,
             8,
-            1509,
-            68,
-            11,
-            66
+            99,
+            73,
+            1944,
+            3,
+            33,
+            0,
+            0
           ],
           [
-            16,
-            124,
+            0,
+            131,
             0,
             0,
             0,
+            0,
+            0,
+            171,
+            206,
+            0,
+            25,
+            1465,
+            27,
             3,
-            0,
-            115,
-            94,
-            147,
-            35,
-            74,
-            1384,
-            9,
-            51
+            34
           ],
           [
             1,
-            14,
+            87,
             0,
             0,
             0,
             0,
             0,
-            16,
-            17,
-            0,
-            0,
-            21,
-            4,
-            1934,
-            5
+            150,
+            360,
+            201,
+            74,
+            31,
+            1122,
+            2,
+            26
           ],
           [
-            5,
-            58,
+            0,
+            27,
             0,
             0,
             0,
             0,
             0,
-            131,
-            70,
+            15,
+            20,
             0,
-            6,
-            78,
-            61,
             3,
-            1505
+            12,
+            4,
+            1930,
+            4
+          ],
+          [
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            156,
+            184,
+            0,
+            24,
+            63,
+            30,
+            5,
+            1518
           ]
         ],
-        "train_seconds": 27.159022099999675,
-        "infer_seconds_mean": 0.650666739999906,
-        "infer_seconds_std": 0.0075485224762751124,
-        "model_size_mb": 1032.380539894104
+        "train_seconds": 34.586798700001964,
+        "infer_seconds_mean": 0.8125550800003112,
+        "infer_seconds_std": 0.0071393400357233445,
+        "model_size_mb": 1023.0473184585571
       },
       "LightGBM": {
         "metrics": {
-          "accuracy": 0.8781864238304422,
-          "precision": 0.847781532166097,
-          "recall": 0.8748888600641286,
-          "f1": 0.8486579776996449,
-          "macro_f1": 0.8486579776996449,
-          "weighted_f1": 0.8839417485255282
+          "accuracy": 0.860869859078774,
+          "precision": 0.8150723661852098,
+          "recall": 0.816603177441541,
+          "f1": 0.8143435629510165,
+          "macro_f1": 0.8143435629510165,
+          "weighted_f1": 0.8622356509770984
         },
         "per_class": {
           "backdoor": {
-            "precision": 0.9896457765667575,
-            "recall": 0.9194936708860759,
-            "f1-score": 0.9532808398950131,
-            "support": 1975.0
+            "precision": 0.9389578163771712,
+            "recall": 0.9279058361942129,
+            "f1-score": 0.9333991119881598,
+            "support": 2039.0
           },
           "ddos_http": {
-            "precision": 0.6199551569506726,
-            "recall": 0.7851396119261713,
-            "f1-score": 0.6928377531843809,
-            "support": 2113.0
+            "precision": 0.6040372670807453,
+            "recall": 0.7367424242424242,
+            "f1-score": 0.6638225255972696,
+            "support": 2112.0
           },
           "ddos_icmp": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 2818.0
+            "support": 3325.0
           },
           "ddos_tcp": {
             "precision": 1.0,
@@ -668,121 +668,121 @@
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 2900.0
+            "support": 702.0
           },
           "fingerprinting": {
-            "precision": 0.2018348623853211,
-            "recall": 0.7719298245614035,
-            "f1-score": 0.32,
-            "support": 171.0
+            "precision": 0.03225806451612903,
+            "recall": 0.011363636363636364,
+            "f1-score": 0.01680672268907563,
+            "support": 88.0
           },
           "mitm": {
             "precision": 1.0,
             "recall": 1.0,
             "f1-score": 1.0,
-            "support": 79.0
+            "support": 78.0
           },
           "normal": {
-            "precision": 0.9539023277042447,
-            "recall": 0.8641720074426297,
-            "f1-score": 0.9068228658205879,
-            "support": 4837.0
+            "precision": 0.9441797140912185,
+            "recall": 0.8561728395061728,
+            "f1-score": 0.8980252508902558,
+            "support": 4860.0
           },
           "password": {
-            "precision": 0.7629310344827587,
-            "recall": 0.7957042957042957,
-            "f1-score": 0.7789731051344744,
-            "support": 2002.0
+            "precision": 0.7267225325884544,
+            "recall": 0.7812812812812813,
+            "f1-score": 0.7530149541726966,
+            "support": 1998.0
           },
           "port_scanning": {
-            "precision": 0.8706417382516423,
-            "recall": 0.9658071748878924,
-            "f1-score": 0.9157587031623704,
-            "support": 1784.0
+            "precision": 0.8457216940363008,
+            "recall": 0.9716981132075472,
+            "f1-score": 0.9043438077634011,
+            "support": 2014.0
           },
           "ransomware": {
-            "precision": 0.9853143643873337,
-            "recall": 0.8864574731626754,
-            "f1-score": 0.933275374918496,
-            "support": 2422.0
+            "precision": 0.9619429143715573,
+            "recall": 0.8791762013729977,
+            "f1-score": 0.9186991869918699,
+            "support": 2185.0
           },
           "sql_injection": {
-            "precision": 0.7509842519685039,
-            "recall": 0.7422178988326849,
-            "f1-score": 0.7465753424657534,
-            "support": 2056.0
+            "precision": 0.7475490196078431,
+            "recall": 0.7395732298739088,
+            "f1-score": 0.7435397367137981,
+            "support": 2062.0
           },
           "uploading": {
-            "precision": 0.7410270568746549,
-            "recall": 0.6539961013645225,
-            "f1-score": 0.6947967900595392,
-            "support": 2052.0
+            "precision": 0.6124105011933174,
+            "recall": 0.624634858812074,
+            "f1-score": 0.6184622800674862,
+            "support": 2054.0
           },
           "vulnerability_scanner": {
-            "precision": 0.9902862985685071,
-            "recall": 0.9627236580516899,
-            "f1-score": 0.9763104838709677,
-            "support": 2012.0
+            "precision": 0.9928094504365691,
+            "recall": 0.9593052109181142,
+            "f1-score": 0.9757698132256436,
+            "support": 2015.0
           },
           "xss": {
-            "precision": 0.8502001143510578,
-            "recall": 0.7756911841418883,
-            "f1-score": 0.8112384069830878,
-            "support": 1917.0
+            "precision": 0.8194965184788431,
+            "recall": 0.7611940298507462,
+            "f1-score": 0.7892700541655919,
+            "support": 2010.0
           },
-          "accuracy": 0.8781864238304422,
+          "accuracy": 0.860869859078774,
           "macro avg": {
-            "precision": 0.847781532166097,
-            "recall": 0.8748888600641286,
-            "f1-score": 0.8486579776996449,
-            "support": 31187.0
+            "precision": 0.8150723661852098,
+            "recall": 0.816603177441541,
+            "f1-score": 0.8143435629510165,
+            "support": 29591.0
           },
           "weighted avg": {
-            "precision": 0.8950203595483958,
-            "recall": 0.8781864238304422,
-            "f1-score": 0.8839417485255282,
-            "support": 31187.0
+            "precision": 0.8664786755528922,
+            "recall": 0.860869859078774,
+            "f1-score": 0.8622356509770984,
+            "support": 29591.0
           }
         },
         "confusion_matrix": [
           [
-            1816,
-            50,
+            1892,
+            48,
             0,
             0,
             0,
-            20,
+            0,
+            0,
+            4,
+            1,
+            44,
+            5,
+            1,
+            41,
+            0,
+            3
+          ],
+          [
+            35,
+            1556,
+            0,
             0,
             0,
             3,
-            31,
-            6,
             0,
-            48,
+            27,
+            75,
             0,
-            1
-          ],
-          [
-            0,
-            1659,
-            0,
-            0,
-            0,
-            166,
-            0,
-            18,
-            47,
-            0,
-            0,
-            110,
-            76,
-            5,
-            32
+            20,
+            98,
+            223,
+            9,
+            66
           ],
           [
             0,
             0,
-            2818,
+            3325,
             0,
             0,
             0,
@@ -818,7 +818,7 @@
             0,
             0,
             0,
-            2900,
+            702,
             0,
             0,
             0,
@@ -831,180 +831,180 @@
             0
           ],
           [
+            3,
+            17,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            48,
+            3,
+            3,
+            10,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            78,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            134,
+            0,
+            0,
+            0,
+            3,
+            0,
+            4161,
+            174,
+            0,
+            4,
+            142,
+            136,
+            0,
+            93
+          ],
+          [
+            8,
+            133,
+            0,
+            0,
+            0,
+            2,
+            0,
+            55,
+            1561,
+            0,
+            5,
+            86,
+            88,
+            0,
+            60
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
             0,
             11,
             0,
             0,
             0,
-            132,
+            1957,
+            3,
             0,
+            43,
             0,
+            0
+          ],
+          [
+            9,
+            77,
             0,
-            26,
             0,
             0,
             2,
             0,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            79,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          [
-            0,
-            143,
-            0,
-            0,
-            0,
-            56,
-            0,
-            4180,
-            162,
-            0,
-            0,
-            134,
-            79,
-            5,
-            78
-          ],
-          [
-            0,
-            127,
-            0,
-            0,
-            0,
-            40,
-            0,
-            46,
-            1593,
-            0,
-            0,
-            96,
-            52,
             1,
-            47
-          ],
-          [
+            10,
+            73,
+            1921,
             7,
+            80,
             0,
-            0,
-            0,
-            0,
-            14,
-            0,
-            0,
-            0,
-            1723,
-            9,
-            0,
-            31,
-            0,
-            0
+            5
           ],
           [
-            4,
-            102,
-            0,
-            0,
-            0,
-            45,
-            0,
-            0,
-            3,
-            53,
-            2147,
-            0,
-            68,
-            0,
-            0
-          ],
-          [
-            0,
-            194,
-            0,
-            0,
-            0,
-            49,
-            0,
-            51,
-            113,
-            0,
-            0,
-            1526,
-            55,
-            4,
-            64
-          ],
-          [
-            8,
-            250,
-            0,
-            0,
-            0,
-            95,
-            0,
-            32,
-            69,
-            146,
             17,
-            62,
-            1342,
-            0,
-            31
-          ],
-          [
-            0,
-            23,
+            197,
             0,
             0,
             0,
-            3,
-            0,
-            6,
-            14,
             0,
             0,
-            14,
-            6,
-            1937,
-            9
-          ],
-          [
-            0,
+            63,
             117,
             0,
+            6,
+            1525,
+            89,
+            2,
+            46
+          ],
+          [
+            28,
+            279,
             0,
             0,
-            34,
             0,
-            49,
-            84,
+            8,
+            0,
+            36,
+            82,
+            192,
+            25,
+            64,
+            1283,
+            1,
+            56
+          ],
+          [
+            0,
+            24,
             0,
             0,
-            90,
-            52,
+            0,
+            0,
+            0,
+            5,
+            14,
+            0,
+            1,
+            18,
+            13,
+            1933,
+            7
+          ],
+          [
+            10,
+            111,
+            0,
+            0,
+            0,
+            1,
+            0,
+            55,
+            112,
+            0,
             4,
-            1487
+            96,
+            89,
+            2,
+            1530
           ]
         ],
-        "train_seconds": 120.88320680000015,
-        "infer_seconds_mean": 10.144468559999769,
-        "infer_seconds_std": 1.3863374545283185,
-        "model_size_mb": 35.77693176269531
+        "train_seconds": 106.21693980000055,
+        "infer_seconds_mean": 15.833242620000238,
+        "infer_seconds_std": 0.3212697014512787,
+        "model_size_mb": 36.075927734375
       }
     }
   },
@@ -1015,20 +1015,20 @@
       "seed": 2024,
       "task": "binary",
       "model": "RandomForest",
-      "accuracy": 0.9673,
-      "precision": 0.9757,
-      "recall": 0.9858,
-      "f1": 0.9807,
-      "macro_f1": 0.936,
-      "weighted_f1": 0.9669,
-      "train_seconds": 13.112,
-      "infer_ms_per_sample": 0.0091,
-      "model_size_mb": 99.095,
-      "n_train": 125799,
-      "n_test": 31187,
-      "config_hash": "3759e663159b22285bd796dd6c190406da035290dac96855d8587f2cf22c7d36",
-      "git_commit": "ceb0443",
-      "timestamp": "2026-12-11T18:11:18Z"
+      "accuracy": 0.9588,
+      "precision": 0.9676,
+      "recall": 0.9836,
+      "f1": 0.9755,
+      "macro_f1": 0.9223,
+      "weighted_f1": 0.958,
+      "train_seconds": 17.529,
+      "infer_ms_per_sample": 0.0107,
+      "model_size_mb": 96.486,
+      "n_train": 127395,
+      "n_test": 29591,
+      "config_hash": "3eb44f9b63d34ac0c69b3ab74e13e25ff5b1cf1d678401fd50528ef1bfc76076",
+      "git_commit": "126e8a2",
+      "timestamp": "2026-12-25T11:56:33Z"
     },
     {
       "run_id": "edge_iiot_s2024_binary_LightGBM",
@@ -1036,20 +1036,20 @@
       "seed": 2024,
       "task": "binary",
       "model": "LightGBM",
-      "accuracy": 0.9512,
-      "precision": 0.9888,
-      "recall": 0.9531,
-      "f1": 0.9706,
-      "macro_f1": 0.9137,
-      "weighted_f1": 0.953,
-      "train_seconds": 5.739,
-      "infer_ms_per_sample": 0.0145,
-      "model_size_mb": 1.981,
-      "n_train": 125799,
-      "n_test": 31187,
-      "config_hash": "3759e663159b22285bd796dd6c190406da035290dac96855d8587f2cf22c7d36",
-      "git_commit": "ceb0443",
-      "timestamp": "2026-12-11T18:11:18Z"
+      "accuracy": 0.9422,
+      "precision": 0.9857,
+      "recall": 0.9446,
+      "f1": 0.9647,
+      "macro_f1": 0.9029,
+      "weighted_f1": 0.9444,
+      "train_seconds": 6.318,
+      "infer_ms_per_sample": 0.0186,
+      "model_size_mb": 1.979,
+      "n_train": 127395,
+      "n_test": 29591,
+      "config_hash": "3eb44f9b63d34ac0c69b3ab74e13e25ff5b1cf1d678401fd50528ef1bfc76076",
+      "git_commit": "126e8a2",
+      "timestamp": "2026-12-25T11:56:33Z"
     },
     {
       "run_id": "edge_iiot_s2024_multiclass_RandomForest",
@@ -1057,20 +1057,20 @@
       "seed": 2024,
       "task": "multiclass",
       "model": "RandomForest",
-      "accuracy": 0.8783,
-      "precision": 0.8783,
-      "recall": 0.87,
-      "f1": 0.8736,
-      "macro_f1": 0.8736,
-      "weighted_f1": 0.8782,
-      "train_seconds": 27.159,
-      "infer_ms_per_sample": 0.0209,
-      "model_size_mb": 1032.381,
-      "n_train": 125799,
-      "n_test": 31187,
-      "config_hash": "3759e663159b22285bd796dd6c190406da035290dac96855d8587f2cf22c7d36",
-      "git_commit": "ceb0443",
-      "timestamp": "2026-12-11T18:11:18Z"
+      "accuracy": 0.852,
+      "precision": 0.8215,
+      "recall": 0.8054,
+      "f1": 0.8071,
+      "macro_f1": 0.8071,
+      "weighted_f1": 0.8522,
+      "train_seconds": 34.587,
+      "infer_ms_per_sample": 0.0275,
+      "model_size_mb": 1023.047,
+      "n_train": 127395,
+      "n_test": 29591,
+      "config_hash": "3eb44f9b63d34ac0c69b3ab74e13e25ff5b1cf1d678401fd50528ef1bfc76076",
+      "git_commit": "126e8a2",
+      "timestamp": "2026-12-25T11:56:33Z"
     },
     {
       "run_id": "edge_iiot_s2024_multiclass_LightGBM",
@@ -1078,71 +1078,71 @@
       "seed": 2024,
       "task": "multiclass",
       "model": "LightGBM",
-      "accuracy": 0.8782,
-      "precision": 0.8478,
-      "recall": 0.8749,
-      "f1": 0.8487,
-      "macro_f1": 0.8487,
-      "weighted_f1": 0.8839,
-      "train_seconds": 120.883,
-      "infer_ms_per_sample": 0.3253,
-      "model_size_mb": 35.777,
-      "n_train": 125799,
-      "n_test": 31187,
-      "config_hash": "3759e663159b22285bd796dd6c190406da035290dac96855d8587f2cf22c7d36",
-      "git_commit": "ceb0443",
-      "timestamp": "2026-12-11T18:11:18Z"
+      "accuracy": 0.8609,
+      "precision": 0.8151,
+      "recall": 0.8166,
+      "f1": 0.8143,
+      "macro_f1": 0.8143,
+      "weighted_f1": 0.8622,
+      "train_seconds": 106.217,
+      "infer_ms_per_sample": 0.5351,
+      "model_size_mb": 36.076,
+      "n_train": 127395,
+      "n_test": 29591,
+      "config_hash": "3eb44f9b63d34ac0c69b3ab74e13e25ff5b1cf1d678401fd50528ef1bfc76076",
+      "git_commit": "126e8a2",
+      "timestamp": "2026-12-25T11:56:33Z"
     }
   ],
   "xai": {
     "binary": {
       "task": "binary",
-      "n_alerts_available": 25399,
+      "n_alerts_available": 23698,
       "n_alerts_explained": 200,
-      "shap_seconds_mean": 0.4946035333335506,
-      "shap_seconds_std": 0.00437397189033683,
-      "ms_per_alert": 2.473017666667753,
+      "shap_seconds_mean": 0.654630666665374,
+      "shap_seconds_std": 0.008086768759585687,
+      "ms_per_alert": 3.2731533333268694,
       "feature_perturbation": "tree_path_dependent",
       "top_features": [
         {
           "feature": "tcp.ack",
-          "mean_abs_shap": 2.3537561506912748
+          "mean_abs_shap": 2.4673341622513694
         },
         {
           "feature": "tcp.seq",
-          "mean_abs_shap": 1.2758151692493582
-        },
-        {
-          "feature": "udp.stream",
-          "mean_abs_shap": 0.7566787948500894
+          "mean_abs_shap": 1.3214584035672372
         },
         {
           "feature": "tcp.flags",
-          "mean_abs_shap": 0.7392415549043766
+          "mean_abs_shap": 0.744473193873661
         },
         {
           "feature": "tcp.len",
-          "mean_abs_shap": 0.6449146896685619
+          "mean_abs_shap": 0.6285748496154002
         },
         {
-          "feature": "tcp.checksum",
-          "mean_abs_shap": 0.3456341432159814
-        },
-        {
-          "feature": "tcp.connection.rst",
-          "mean_abs_shap": 0.32690958489589605
+          "feature": "udp.stream",
+          "mean_abs_shap": 0.5273576413937959
         },
         {
           "feature": "icmp.checksum",
-          "mean_abs_shap": 0.3020471842214026
+          "mean_abs_shap": 0.41061778408106236
         },
         {
-          "feature": "icmp.seq_le",
-          "mean_abs_shap": 0.2381155792950031
+          "feature": "tcp.connection.rst",
+          "mean_abs_shap": 0.34429521135982405
+        },
+        {
+          "feature": "tcp.checksum",
+          "mean_abs_shap": 0.2947573385288018
         },
         {
           "feature": "tcp.ack_raw",
-          "mean_abs_shap": 0.2326865910796707
+          "mean_abs_shap": 0.2066159104424324
+        },
+        {
+          "feature": "icmp.seq_le",
+          "mean_abs_shap": 0.1899796848835331
         }
       ],
       "top_features_file": "C:\\Users\\YourName\\Documents\\Papers\\paper 6\\XAI-PQC-IoT-IDS\\results\\edge_iiot\\seed_2024\\xai_global_importance_binary.csv",
@@ -1150,52 +1150,52 @@
     },
     "multiclass": {
       "task": "multiclass",
-      "n_alerts_available": 26805,
+      "n_alerts_available": 25184,
       "n_alerts_explained": 200,
-      "shap_seconds_mean": 5.2115035333329915,
-      "shap_seconds_std": 0.3070983288629418,
-      "ms_per_alert": 26.057517666664957,
+      "shap_seconds_mean": 7.255315633335461,
+      "shap_seconds_std": 0.1310507410694939,
+      "ms_per_alert": 36.27657816667731,
       "feature_perturbation": "tree_path_dependent",
       "top_features": [
         {
           "feature": "tcp.ack",
-          "mean_abs_shap": 1.4467673930277536
+          "mean_abs_shap": 1.4284831240058553
         },
         {
           "feature": "tcp.checksum",
-          "mean_abs_shap": 0.7128739755528162
-        },
-        {
-          "feature": "tcp.ack_raw",
-          "mean_abs_shap": 0.6871444761993548
-        },
-        {
-          "feature": "tcp.flags",
-          "mean_abs_shap": 0.5800856465067133
+          "mean_abs_shap": 0.6700512059056776
         },
         {
           "feature": "tcp.seq",
-          "mean_abs_shap": 0.5679624627061525
+          "mean_abs_shap": 0.5663051349175781
         },
         {
-          "feature": "udp.stream",
-          "mean_abs_shap": 0.4336746535893864
+          "feature": "tcp.ack_raw",
+          "mean_abs_shap": 0.5583106153679875
+        },
+        {
+          "feature": "tcp.flags",
+          "mean_abs_shap": 0.5398193458167845
         },
         {
           "feature": "tcp.len",
-          "mean_abs_shap": 0.40121484235588506
+          "mean_abs_shap": 0.4308305859639489
         },
         {
-          "feature": "tcp.connection.rst",
-          "mean_abs_shap": 0.27734223866370306
-        },
-        {
-          "feature": "icmp.seq_le",
-          "mean_abs_shap": 0.2392810637967628
+          "feature": "udp.stream",
+          "mean_abs_shap": 0.32771107472719274
         },
         {
           "feature": "icmp.checksum",
-          "mean_abs_shap": 0.20978591398008045
+          "mean_abs_shap": 0.27839779619657234
+        },
+        {
+          "feature": "icmp.seq_le",
+          "mean_abs_shap": 0.26848608359181547
+        },
+        {
+          "feature": "tcp.connection.rst",
+          "mean_abs_shap": 0.2624414171654624
         }
       ],
       "top_features_file": "C:\\Users\\YourName\\Documents\\Papers\\paper 6\\XAI-PQC-IoT-IDS\\results\\edge_iiot\\seed_2024\\xai_global_importance_multiclass.csv",
@@ -1203,335 +1203,335 @@
         "backdoor": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 1.69269905827045
+            "mean_abs_shap": 1.3386761551600483
           },
           {
             "feature": "tcp.ack_raw",
-            "mean_abs_shap": 1.1152855070550205
+            "mean_abs_shap": 1.1342621274293225
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 0.6255156924462693
+            "mean_abs_shap": 0.7960512604295608
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 0.4141143571881552
+            "mean_abs_shap": 0.4212375289576286
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.37261639191640916
+            "mean_abs_shap": 0.3841996729788542
           }
         ],
         "ddos_http": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 1.1972138006170174
-          },
-          {
-            "feature": "tcp.checksum",
-            "mean_abs_shap": 1.1082327124416351
+            "mean_abs_shap": 1.4287093807478555
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 0.9610165685336933
+            "mean_abs_shap": 1.0712211686580209
+          },
+          {
+            "feature": "tcp.checksum",
+            "mean_abs_shap": 0.984414631859377
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.614470974203829
+            "mean_abs_shap": 0.44146693881858695
           },
           {
             "feature": "tcp.len",
-            "mean_abs_shap": 0.3379501595186165
+            "mean_abs_shap": 0.3235444373460836
           }
         ],
         "ddos_icmp": [
           {
             "feature": "icmp.seq_le",
-            "mean_abs_shap": 2.699345611296238
+            "mean_abs_shap": 3.228293244602928
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 1.9049145515529404
+            "mean_abs_shap": 1.6795330205877463
           },
           {
             "feature": "icmp.checksum",
-            "mean_abs_shap": 0.8107512164334382
+            "mean_abs_shap": 0.852625049100088
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.80173434412511
+            "mean_abs_shap": 0.6165626953999598
           },
           {
-            "feature": "udp.stream",
-            "mean_abs_shap": 0.12872214918579974
+            "feature": "tcp.ack",
+            "mean_abs_shap": 0.11776165770983736
           }
         ],
         "ddos_tcp": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 2.890252278992939
+            "mean_abs_shap": 2.9838533822045927
           },
           {
             "feature": "tcp.len",
-            "mean_abs_shap": 1.571755307949779
-          },
-          {
-            "feature": "tcp.connection.rst",
-            "mean_abs_shap": 0.976583429867101
+            "mean_abs_shap": 1.9319362115675676
           },
           {
             "feature": "tcp.connection.syn",
-            "mean_abs_shap": 0.6697450182000955
+            "mean_abs_shap": 0.9490506832065029
+          },
+          {
+            "feature": "tcp.connection.rst",
+            "mean_abs_shap": 0.903783543043343
           },
           {
             "feature": "tcp.ack_raw",
-            "mean_abs_shap": 0.612966778853953
+            "mean_abs_shap": 0.4055158463078991
           }
         ],
         "ddos_udp": [
           {
             "feature": "udp.stream",
-            "mean_abs_shap": 4.787464896561179
+            "mean_abs_shap": 3.5561553929139715
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 0.7486531869314398
+            "mean_abs_shap": 0.4948952372774095
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.17060009031645837
+            "mean_abs_shap": 0.13861230454869514
           },
           {
             "feature": "icmp.checksum",
-            "mean_abs_shap": 0.15034865870837286
+            "mean_abs_shap": 0.09626900267061643
           },
           {
             "feature": "icmp.seq_le",
-            "mean_abs_shap": 0.11371507867053507
+            "mean_abs_shap": 0.02303204797602794
           }
         ],
         "fingerprinting": [
           {
             "feature": "tcp.ack_raw",
-            "mean_abs_shap": 2.766755648412562
+            "mean_abs_shap": 2.0644937136606503
           },
           {
-            "feature": "tcp.flags",
-            "mean_abs_shap": 0.9191100481747388
-          },
-          {
-            "feature": "tcp.ack",
-            "mean_abs_shap": 0.8635730556656931
+            "feature": "icmp.checksum",
+            "mean_abs_shap": 1.2216372023097093
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 0.5443310903195048
+            "mean_abs_shap": 0.8981768756407456
           },
           {
-            "feature": "icmp.seq_le",
-            "mean_abs_shap": 0.5321867717553546
+            "feature": "tcp.ack",
+            "mean_abs_shap": 0.8715907200771953
+          },
+          {
+            "feature": "tcp.flags",
+            "mean_abs_shap": 0.5519400688923936
           }
         ],
         "mitm": [
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 1.978288377927262
+            "mean_abs_shap": 1.911026443186397
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.8219252361901822
+            "mean_abs_shap": 0.8595135050144443
           },
           {
             "feature": "tcp.len",
-            "mean_abs_shap": 0.4117179192200994
+            "mean_abs_shap": 0.5320229365427863
           },
           {
-            "feature": "tcp.ack",
-            "mean_abs_shap": 0.2441612765144451
+            "feature": "icmp.checksum",
+            "mean_abs_shap": 0.21038883757064164
           },
           {
             "feature": "udp.stream",
-            "mean_abs_shap": 0.20179705909574586
+            "mean_abs_shap": 0.1789581653993727
           }
         ],
         "normal": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 2.455228918645469
+            "mean_abs_shap": 2.2723307265518167
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 1.098090225337651
+            "mean_abs_shap": 1.1049273014534513
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.6977339415043666
+            "mean_abs_shap": 0.6074767496021195
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 0.39302279384362554
+            "mean_abs_shap": 0.36247755394867953
           },
           {
             "feature": "tcp.connection.rst",
-            "mean_abs_shap": 0.34239656395221496
+            "mean_abs_shap": 0.3479403173594928
           }
         ],
         "password": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 2.2802479514613325
+            "mean_abs_shap": 2.2892993006614075
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 1.2477523402470387
+            "mean_abs_shap": 1.0882787903835107
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 0.9803739193240684
+            "mean_abs_shap": 1.0178907790709197
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 0.5705188228714272
+            "mean_abs_shap": 0.5024596094493887
           },
           {
             "feature": "tcp.ack_raw",
-            "mean_abs_shap": 0.2131569081140484
+            "mean_abs_shap": 0.22231361120266246
           }
         ],
         "port_scanning": [
           {
             "feature": "tcp.ack_raw",
-            "mean_abs_shap": 2.7492781056170177
+            "mean_abs_shap": 1.8857688253641358
           },
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 1.1345059388418959
-          },
-          {
-            "feature": "tcp.checksum",
-            "mean_abs_shap": 0.9035975225317814
+            "mean_abs_shap": 1.281143038560468
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.6181191737398726
+            "mean_abs_shap": 0.750165170227238
           },
           {
             "feature": "tcp.len",
-            "mean_abs_shap": 0.5071545595445158
+            "mean_abs_shap": 0.7360283195024221
+          },
+          {
+            "feature": "tcp.checksum",
+            "mean_abs_shap": 0.6382360032520747
           }
         ],
         "ransomware": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 1.5564998725022554
+            "mean_abs_shap": 1.5388946631777287
           },
           {
             "feature": "tcp.ack_raw",
-            "mean_abs_shap": 1.428370151992831
+            "mean_abs_shap": 1.2724401734885218
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 0.6970985594857575
+            "mean_abs_shap": 0.6286033635367675
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.410924762633979
+            "mean_abs_shap": 0.5267475963360119
           },
           {
-            "feature": "tcp.checksum",
-            "mean_abs_shap": 0.3905481205392391
+            "feature": "tcp.len",
+            "mean_abs_shap": 0.45137415126887775
           }
         ],
         "sql_injection": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 1.8980963926550851
+            "mean_abs_shap": 2.1520053888028725
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 1.204632295443527
+            "mean_abs_shap": 0.9962456483761248
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.6379814735152574
+            "mean_abs_shap": 0.6045671815803282
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 0.5061253714866659
+            "mean_abs_shap": 0.4632399196833669
           },
           {
             "feature": "tcp.connection.rst",
-            "mean_abs_shap": 0.42646378586147304
+            "mean_abs_shap": 0.33206979325427377
           }
         ],
         "uploading": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 1.8384480568876875
-          },
-          {
-            "feature": "tcp.len",
-            "mean_abs_shap": 0.6620815547570718
-          },
-          {
-            "feature": "tcp.checksum",
-            "mean_abs_shap": 0.6269919840237896
+            "mean_abs_shap": 1.893710781858929
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 0.5836069103376486
+            "mean_abs_shap": 0.7304879192863423
           },
           {
-            "feature": "tcp.flags",
-            "mean_abs_shap": 0.18230795771676242
+            "feature": "tcp.checksum",
+            "mean_abs_shap": 0.5638819758864047
+          },
+          {
+            "feature": "tcp.len",
+            "mean_abs_shap": 0.5464448966508348
+          },
+          {
+            "feature": "tcp.ack_raw",
+            "mean_abs_shap": 0.18430922344462564
           }
         ],
         "vulnerability_scanner": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 1.2469527098555389
+            "mean_abs_shap": 1.1086047256023581
           },
           {
             "feature": "http.content_length",
-            "mean_abs_shap": 0.9030732150062727
+            "mean_abs_shap": 0.8140913235055228
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 0.7926467835333725
+            "mean_abs_shap": 0.6291395025929899
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.5790498551112446
+            "mean_abs_shap": 0.5665107116465138
           },
           {
             "feature": "tcp.checksum",
-            "mean_abs_shap": 0.367354785981757
+            "mean_abs_shap": 0.4479430822832757
           }
         ],
         "xss": [
           {
             "feature": "tcp.ack",
-            "mean_abs_shap": 2.2853953012994896
-          },
-          {
-            "feature": "tcp.connection.rst",
-            "mean_abs_shap": 0.6904087587206917
+            "mean_abs_shap": 2.0403956462029824
           },
           {
             "feature": "tcp.seq",
-            "mean_abs_shap": 0.5981988674912465
+            "mean_abs_shap": 0.6581057023942425
           },
           {
-            "feature": "tcp.len",
-            "mean_abs_shap": 0.3970905217721713
+            "feature": "tcp.connection.rst",
+            "mean_abs_shap": 0.5212767503895135
           },
           {
             "feature": "tcp.flags",
-            "mean_abs_shap": 0.3519589010376528
+            "mean_abs_shap": 0.5135709865616255
+          },
+          {
+            "feature": "tcp.len",
+            "mean_abs_shap": 0.4319854444607779
           }
         ]
       }
     }
   },
-  "elapsed_seconds": 298.3
+  "elapsed_seconds": 339.6
 }

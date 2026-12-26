@@ -3,8 +3,8 @@
   "seed": 7,
   "task": "multiclass",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.9957,
-  "spearman_data_randomisation": 0.9721,
+  "spearman_model_randomisation": 0.9955,
+  "spearman_data_randomisation": 0.9616,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "tcp.ack",
@@ -13,6 +13,6 @@
     "tcp.flags",
     "tcp.seq"
   ],
-  "occlusion_mean_probability_drop": 0.443129,
-  "occlusion_flip_rate": 0.51
+  "occlusion_mean_probability_drop": 0.481089,
+  "occlusion_flip_rate": 0.56
 }

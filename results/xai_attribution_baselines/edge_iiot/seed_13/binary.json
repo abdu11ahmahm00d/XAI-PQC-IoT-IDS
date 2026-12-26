@@ -5,20 +5,20 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.454026,
-    "flip_rate": 0.425
+    "mean_probability_drop": 0.478965,
+    "flip_rate": 0.515
   },
   "random": {
-    "mean_probability_drop": 0.013259,
-    "flip_rate": 0.015
+    "mean_probability_drop": 0.015123,
+    "flip_rate": 0.02
   },
   "gain": {
-    "mean_probability_drop": 0.297045,
-    "flip_rate": 0.415
+    "mean_probability_drop": 0.297658,
+    "flip_rate": 0.405
   },
   "permutation": {
-    "mean_probability_drop": 0.137341,
-    "flip_rate": 0.155
+    "mean_probability_drop": 0.12105,
+    "flip_rate": 0.125
   },
   "gain_top_features": [
     "tcp.seq",
@@ -30,9 +30,9 @@
   "permutation_top_features": [
     "tcp.ack",
     "tcp.seq",
-    "mqtt.hdrflags",
-    "tcp.len",
-    "mqtt.msgtype"
+    "mqtt.len",
+    "mqtt.msgtype",
+    "udp.stream"
   ],
-  "measured_utc": "2026-12-14T20:05:28Z"
+  "measured_utc": "2026-12-26T00:59:01Z"
 }

@@ -5,22 +5,22 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.107648,
-    "mean_absolute_change": 0.11737,
-    "median_probability_drop": 0.05858,
-    "flip_rate": 0.04
+    "mean_probability_drop": 0.076227,
+    "mean_absolute_change": 0.08283,
+    "median_probability_drop": 0.052276,
+    "flip_rate": 0.025
   },
   "random": {
-    "mean_probability_drop": 0.011439,
-    "mean_absolute_change": 0.02416,
-    "median_probability_drop": 2.6e-05,
+    "mean_probability_drop": 0.01166,
+    "mean_absolute_change": 0.017423,
+    "median_probability_drop": 0.000187,
     "flip_rate": 0.01
   },
   "global": {
-    "mean_probability_drop": 0.123438,
-    "mean_absolute_change": 0.124714,
-    "median_probability_drop": 0.059775,
-    "flip_rate": 0.06
+    "mean_probability_drop": 0.110277,
+    "mean_absolute_change": 0.110482,
+    "median_probability_drop": 0.074931,
+    "flip_rate": 0.015
   },
   "global_top_features": [
     "sttl",
@@ -31,14 +31,14 @@
   ],
   "local_top_feature_counts": {
     "sttl": 200,
-    "service": 169,
-    "ct_dst_sport_ltm": 133,
-    "proto": 126,
-    "ct_state_ttl": 121,
-    "ct_dst_src_ltm": 99,
-    "sbytes": 45,
-    "dbytes": 33,
-    "dloss": 15,
-    "smean": 14
+    "service": 175,
+    "ct_state_ttl": 145,
+    "ct_dst_sport_ltm": 144,
+    "proto": 125,
+    "ct_dst_src_ltm": 115,
+    "dbytes": 27,
+    "sbytes": 26,
+    "smean": 10,
+    "dloss": 7
   }
 }

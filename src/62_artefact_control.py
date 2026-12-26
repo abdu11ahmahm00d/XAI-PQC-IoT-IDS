@@ -69,7 +69,7 @@ def main() -> int:
             sel = [r for r in runs if r["task"] == task and r["model"] == model]
             v = [r["macro_f1"] for r in sel]
             b = base[(base["task"] == task) & (base["model"] == model)].sort_values("seed")
-            by_seed = {int(r["seed"]): r["macro_f1"] for r in b.itertuples()}
+            by_seed = {int(r.seed): r.macro_f1 for r in b.itertuples()}
             deltas = [r["macro_f1"] - by_seed[r["seed"]] for r in sel if r["seed"] in by_seed]
             summary[f"{task}_{model}"] = {
                 "macro_f1_mean": round(float(np.mean(v)), 6),

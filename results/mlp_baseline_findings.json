@@ -1,44 +1,44 @@
 {
   "edge_iiot": {
     "binary": {
-      "macro_f1": 0.783511,
-      "f1": 0.949352,
-      "model_size_mb": 0.073535,
-      "infer_ms_per_sample": 0.000881
+      "macro_f1": 0.781847,
+      "f1": 0.94643,
+      "model_size_mb": 0.073538,
+      "infer_ms_per_sample": 0.000706
     },
     "multiclass": {
-      "macro_f1": 0.612213,
-      "f1": 0.612213,
-      "model_size_mb": 0.095658,
-      "infer_ms_per_sample": 0.001308
+      "macro_f1": 0.551333,
+      "f1": 0.551333,
+      "model_size_mb": 0.096134,
+      "infer_ms_per_sample": 0.001133
     }
   },
   "ton_iot": {
     "binary": {
-      "macro_f1": 0.978272,
-      "f1": 0.990376,
-      "model_size_mb": 0.054443,
-      "infer_ms_per_sample": 0.000682
+      "macro_f1": 0.978433,
+      "f1": 0.990251,
+      "model_size_mb": 0.054447,
+      "infer_ms_per_sample": 0.000629
     },
     "multiclass": {
-      "macro_f1": 0.56109,
-      "f1": 0.56109,
-      "model_size_mb": 0.068975,
-      "infer_ms_per_sample": 0.00105
+      "macro_f1": 0.570083,
+      "f1": 0.570083,
+      "model_size_mb": 0.068933,
+      "infer_ms_per_sample": 0.000945
     }
   },
   "unsw_nb15": {
     "binary": {
-      "macro_f1": 0.923065,
-      "f1": 0.94472,
-      "model_size_mb": 0.07362,
-      "infer_ms_per_sample": 0.000858
+      "macro_f1": 0.921082,
+      "f1": 0.94363,
+      "model_size_mb": 0.073722,
+      "infer_ms_per_sample": 0.000774
     },
     "multiclass": {
-      "macro_f1": 0.454397,
-      "f1": 0.454397,
-      "model_size_mb": 0.088137,
-      "infer_ms_per_sample": 0.00125
+      "macro_f1": 0.445289,
+      "f1": 0.445289,
+      "model_size_mb": 0.087998,
+      "infer_ms_per_sample": 0.001029
     }
   }
 }

@@ -3,16 +3,16 @@
   "seed": 2025,
   "task": "binary",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.9764,
-  "spearman_data_randomisation": 0.9226,
+  "spearman_model_randomisation": 0.9868,
+  "spearman_data_randomisation": 0.9459,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "tcp.ack",
     "tcp.seq",
-    "udp.stream",
     "tcp.flags",
+    "udp.stream",
     "tcp.len"
   ],
-  "occlusion_mean_probability_drop": 0.308206,
-  "occlusion_flip_rate": 0.38
+  "occlusion_mean_probability_drop": 0.311924,
+  "occlusion_flip_rate": 0.385
 }

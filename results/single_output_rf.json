@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "measured_utc": "2026-12-25T05:48:29Z",
+    "measured_utc": "2026-12-26T08:42:29Z",
     "seeds": [
       42,
       2024,
@@ -11,13 +11,13 @@
     "repeats": 3
   },
   "summary": {
-    "shared_multi_output_ms_mean": 18959.767,
-    "lightgbm_ms_mean": 1212.086,
-    "single_output_per_class_ms_mean": 3704.151,
-    "single_output_all_classes_ms_mean": 37041.508,
-    "single_output_size_mb_mean": 217.18,
-    "shared_size_mb_mean": 163.63,
-    "ratio_all_classes_over_shared": 1.95
+    "shared_multi_output_ms_mean": 16933.748,
+    "lightgbm_ms_mean": 1122.46,
+    "single_output_per_class_ms_mean": 3291.077,
+    "single_output_all_classes_ms_mean": 32910.77,
+    "single_output_size_mb_mean": 194.63,
+    "shared_size_mb_mean": 144.46,
+    "ratio_all_classes_over_shared": 1.94
   },
   "per_seed": [
     {
@@ -25,44 +25,44 @@
       "n_alerts": 50,
       "n_classes": 10,
       "shared_multi_output": {
-        "ms": 19068.682,
-        "sd_ms": 664.676,
-        "size_mb": 163.9
+        "ms": 16121.307,
+        "sd_ms": 128.411,
+        "size_mb": 140.88
       },
       "single_output_projection": {
         "per_class_ms": {
-          "backdoor": 257.624,
-          "ddos": 4969.095,
-          "dos": 3570.774,
-          "injection": 7690.282,
-          "mitm": 4363.77,
-          "normal": 4540.536,
-          "password": 2701.279,
-          "ransomware": 203.077,
-          "scanning": 2524.503,
-          "xss": 6988.133
+          "backdoor": 296.265,
+          "ddos": 4800.395,
+          "dos": 3754.751,
+          "injection": 5457.279,
+          "mitm": 4113.395,
+          "normal": 4165.27,
+          "password": 2635.606,
+          "ransomware": 220.589,
+          "scanning": 1953.029,
+          "xss": 5254.245
         },
         "per_class_sd_ms": {
-          "backdoor": 5.306,
-          "ddos": 30.912,
-          "dos": 27.323,
-          "injection": 565.351,
-          "mitm": 327.543,
-          "normal": 299.504,
-          "password": 127.148,
-          "ransomware": 3.319,
-          "scanning": 82.341,
-          "xss": 156.423
+          "backdoor": 7.694,
+          "ddos": 24.578,
+          "dos": 13.648,
+          "injection": 162.802,
+          "mitm": 32.327,
+          "normal": 91.077,
+          "password": 13.189,
+          "ransomware": 2.85,
+          "scanning": 14.542,
+          "xss": 57.235
         },
-        "mean_per_class_ms": 3780.907,
-        "all_classes_total_ms": 37809.073,
-        "size_mb_all": 217.56,
-        "build_seconds": 253.09
+        "mean_per_class_ms": 3265.082,
+        "all_classes_total_ms": 32650.824,
+        "size_mb_all": 191.14,
+        "build_seconds": 229.81
       },
       "lightgbm": {
-        "ms": 1449.376,
-        "sd_ms": 171.77,
-        "size_mb": 25.43
+        "ms": 1126.068,
+        "sd_ms": 6.782,
+        "size_mb": 25.47
       }
     },
     {
@@ -70,44 +70,44 @@
       "n_alerts": 50,
       "n_classes": 10,
       "shared_multi_output": {
-        "ms": 20003.485,
-        "sd_ms": 732.722,
-        "size_mb": 163.24
+        "ms": 17225.623,
+        "sd_ms": 773.669,
+        "size_mb": 146.74
       },
       "single_output_projection": {
         "per_class_ms": {
-          "backdoor": 279.647,
-          "ddos": 5807.377,
-          "dos": 3834.867,
-          "injection": 6708.587,
-          "mitm": 4050.828,
-          "normal": 4011.401,
-          "password": 2675.521,
-          "ransomware": 194.081,
-          "scanning": 2212.821,
-          "xss": 7374.676
+          "backdoor": 307.227,
+          "ddos": 4699.182,
+          "dos": 3882.941,
+          "injection": 5731.518,
+          "mitm": 4011.872,
+          "normal": 4041.253,
+          "password": 2587.693,
+          "ransomware": 255.954,
+          "scanning": 2176.848,
+          "xss": 5444.749
         },
         "per_class_sd_ms": {
-          "backdoor": 6.645,
-          "ddos": 620.037,
-          "dos": 163.33,
-          "injection": 52.249,
-          "mitm": 281.454,
-          "normal": 87.274,
-          "password": 181.537,
-          "ransomware": 5.846,
-          "scanning": 23.05,
-          "xss": 467.647
+          "backdoor": 10.867,
+          "ddos": 41.511,
+          "dos": 68.658,
+          "injection": 63.616,
+          "mitm": 49.088,
+          "normal": 23.775,
+          "password": 16.396,
+          "ransomware": 8.836,
+          "scanning": 18.393,
+          "xss": 56.98
         },
-        "mean_per_class_ms": 3714.981,
-        "all_classes_total_ms": 37149.806,
-        "size_mb_all": 216.31,
-        "build_seconds": 246.0
+        "mean_per_class_ms": 3313.924,
+        "all_classes_total_ms": 33139.237,
+        "size_mb_all": 196.93,
+        "build_seconds": 232.03
       },
       "lightgbm": {
-        "ms": 1097.83,
-        "sd_ms": 35.332,
-        "size_mb": 25.42
+        "ms": 1113.742,
+        "sd_ms": 12.438,
+        "size_mb": 25.5
       }
     },
     {
@@ -115,44 +115,44 @@
       "n_alerts": 50,
       "n_classes": 10,
       "shared_multi_output": {
-        "ms": 17807.133,
-        "sd_ms": 145.425,
-        "size_mb": 163.75
+        "ms": 17454.313,
+        "sd_ms": 748.925,
+        "size_mb": 145.77
       },
       "single_output_projection": {
         "per_class_ms": {
-          "backdoor": 289.405,
-          "ddos": 5222.883,
-          "dos": 4022.382,
-          "injection": 6876.382,
-          "mitm": 3852.469,
-          "normal": 4124.574,
-          "password": 2640.264,
-          "ransomware": 203.435,
-          "scanning": 2227.597,
-          "xss": 6706.253
+          "backdoor": 323.878,
+          "ddos": 4675.883,
+          "dos": 3953.771,
+          "injection": 5639.857,
+          "mitm": 4013.655,
+          "normal": 4146.787,
+          "password": 2591.343,
+          "ransomware": 213.654,
+          "scanning": 2249.05,
+          "xss": 5134.372
         },
         "per_class_sd_ms": {
-          "backdoor": 8.502,
-          "ddos": 135.879,
-          "dos": 393.638,
-          "injection": 63.189,
-          "mitm": 21.406,
-          "normal": 133.359,
-          "password": 63.502,
-          "ransomware": 13.138,
-          "scanning": 54.009,
-          "xss": 23.844
+          "backdoor": 20.385,
+          "ddos": 25.738,
+          "dos": 18.955,
+          "injection": 233.817,
+          "mitm": 39.529,
+          "normal": 24.426,
+          "password": 26.184,
+          "ransomware": 5.606,
+          "scanning": 41.313,
+          "xss": 25.97
         },
-        "mean_per_class_ms": 3616.564,
-        "all_classes_total_ms": 36165.644,
-        "size_mb_all": 217.67,
-        "build_seconds": 236.55
+        "mean_per_class_ms": 3294.225,
+        "all_classes_total_ms": 32942.25,
+        "size_mb_all": 195.81,
+        "build_seconds": 232.31
       },
       "lightgbm": {
-        "ms": 1089.052,
-        "sd_ms": 21.104,
-        "size_mb": 25.44
+        "ms": 1127.57,
+        "sd_ms": 17.303,
+        "size_mb": 25.47
       }
     }
   ]

@@ -1,50 +1,50 @@
 {
   "ton_iot": {
     "binary": {
-      "alert_fraction": 0.7767,
-      "alerted_ms": 4.679,
-      "all_ms": 4.679,
-      "alerted_ms_per_1000_flows": 3634.2,
-      "all_ms_per_1000_flows": 3634.2
+      "alert_fraction": 0.7713,
+      "alerted_ms": 3.263,
+      "all_ms": 3.263,
+      "alerted_ms_per_1000_flows": 2516.9,
+      "all_ms_per_1000_flows": 2516.9
     },
     "multiclass": {
-      "alert_fraction": 0.777,
-      "alerted_ms": 2.982,
-      "all_ms": 38.114,
-      "alerted_ms_per_1000_flows": 2316.7,
-      "all_ms_per_1000_flows": 29614.3
+      "alert_fraction": 0.771,
+      "alerted_ms": 2.442,
+      "all_ms": 25.821,
+      "alerted_ms_per_1000_flows": 1883.1,
+      "all_ms_per_1000_flows": 19907.6
     }
   },
   "unsw_nb15": {
     "binary": {
-      "alert_fraction": 0.606,
-      "alerted_ms": 4.783,
-      "all_ms": 4.783,
-      "alerted_ms_per_1000_flows": 2898.3,
-      "all_ms_per_1000_flows": 2898.3
+      "alert_fraction": 0.6069,
+      "alerted_ms": 4.392,
+      "all_ms": 4.392,
+      "alerted_ms_per_1000_flows": 2665.2,
+      "all_ms_per_1000_flows": 2665.2
     },
     "multiclass": {
-      "alert_fraction": 0.6782,
-      "alerted_ms": 5.046,
-      "all_ms": 54.495,
-      "alerted_ms_per_1000_flows": 3422.4,
-      "all_ms_per_1000_flows": 36959.8
+      "alert_fraction": 0.6793,
+      "alerted_ms": 4.933,
+      "all_ms": 52.024,
+      "alerted_ms_per_1000_flows": 3350.9,
+      "all_ms_per_1000_flows": 35339.0
     }
   },
   "edge_iiot": {
     "binary": {
-      "alert_fraction": 0.8146,
-      "alerted_ms": 2.147,
-      "all_ms": 2.147,
-      "alerted_ms_per_1000_flows": 1748.9,
-      "all_ms_per_1000_flows": 1748.9
+      "alert_fraction": 0.8011,
+      "alerted_ms": 3.616,
+      "all_ms": 3.616,
+      "alerted_ms_per_1000_flows": 2897.2,
+      "all_ms_per_1000_flows": 2897.2
     },
     "multiclass": {
-      "alert_fraction": 0.8603,
-      "alerted_ms": 1.875,
-      "all_ms": 27.491,
-      "alerted_ms_per_1000_flows": 1612.8,
-      "all_ms_per_1000_flows": 23652.2
+      "alert_fraction": 0.8503,
+      "alerted_ms": 2.571,
+      "all_ms": 35.134,
+      "alerted_ms_per_1000_flows": 2186.4,
+      "all_ms_per_1000_flows": 29874.0
     }
   }
 }

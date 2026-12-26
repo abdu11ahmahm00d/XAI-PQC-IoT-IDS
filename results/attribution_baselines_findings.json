@@ -3,119 +3,119 @@
     "binary": {
       "n_seeds": 8,
       "local_mean_probability_drop": {
-        "mean": 0.014977,
-        "sd": 0.012937
+        "mean": 0.010909,
+        "sd": 0.00795
       },
       "local_flip_rate": {
-        "mean": 0.009375,
-        "sd": 0.020605
+        "mean": 0.006875,
+        "sd": 0.008839
       },
       "gain_mean_probability_drop": {
-        "mean": 0.006501,
-        "sd": 0.004835
+        "mean": 0.002292,
+        "sd": 0.001562
       },
       "gain_flip_rate": {
-        "mean": 0.0025,
-        "sd": 0.00378
+        "mean": 0.00125,
+        "sd": 0.002315
       },
       "permutation_mean_probability_drop": {
-        "mean": 0.006244,
-        "sd": 0.011202
+        "mean": 0.004342,
+        "sd": 0.003938
       },
       "permutation_flip_rate": {
-        "mean": 0.0,
-        "sd": 0.0
+        "mean": 0.000625,
+        "sd": 0.001768
       },
       "random_mean_probability_drop": {
-        "mean": 0.010574,
-        "sd": 0.005643
+        "mean": 0.006203,
+        "sd": 0.00506
       },
       "random_flip_rate": {
-        "mean": 0.005625,
-        "sd": 0.006781
+        "mean": 0.005,
+        "sd": 0.005345
       },
       "local_vs_random": {
-        "mean_diff": 0.004403,
-        "sd_diff": 0.012255,
-        "wins": 3,
+        "mean_diff": 0.004706,
+        "sd_diff": 0.009737,
+        "wins": 5,
         "n": 8,
-        "t": 1.016,
-        "p": 0.34331
+        "t": 1.367,
+        "p": 0.21387
       },
       "local_vs_gain": {
-        "mean_diff": 0.008476,
-        "sd_diff": 0.016722,
-        "wins": 4,
+        "mean_diff": 0.008617,
+        "sd_diff": 0.008327,
+        "wins": 7,
         "n": 8,
-        "t": 1.434,
-        "p": 0.19476
+        "t": 2.927,
+        "p": 0.02212
       },
       "local_vs_permutation": {
-        "mean_diff": 0.008733,
-        "sd_diff": 0.014849,
+        "mean_diff": 0.006567,
+        "sd_diff": 0.007022,
         "wins": 6,
         "n": 8,
-        "t": 1.663,
-        "p": 0.14017
+        "t": 2.645,
+        "p": 0.03318
       }
     },
     "multiclass": {
       "n_seeds": 8,
       "local_mean_probability_drop": {
-        "mean": 0.925639,
-        "sd": 0.021262
+        "mean": 0.908069,
+        "sd": 0.026891
       },
       "local_flip_rate": {
-        "mean": 0.950625,
-        "sd": 0.030873
+        "mean": 0.915625,
+        "sd": 0.043214
       },
       "gain_mean_probability_drop": {
-        "mean": 0.772683,
-        "sd": 0.055568
+        "mean": 0.799934,
+        "sd": 0.10421
       },
       "gain_flip_rate": {
-        "mean": 0.77,
-        "sd": 0.043753
+        "mean": 0.813125,
+        "sd": 0.11345
       },
       "permutation_mean_probability_drop": {
-        "mean": 0.71002,
-        "sd": 0.129934
+        "mean": 0.829772,
+        "sd": 0.095325
       },
       "permutation_flip_rate": {
-        "mean": 0.725,
-        "sd": 0.164121
+        "mean": 0.845625,
+        "sd": 0.111241
       },
       "random_mean_probability_drop": {
-        "mean": 0.224495,
-        "sd": 0.026317
+        "mean": 0.174401,
+        "sd": 0.031438
       },
       "random_flip_rate": {
-        "mean": 0.229375,
-        "sd": 0.016995
+        "mean": 0.170625,
+        "sd": 0.034686
       },
       "local_vs_random": {
-        "mean_diff": 0.701144,
-        "sd_diff": 0.027967,
+        "mean_diff": 0.733668,
+        "sd_diff": 0.025487,
         "wins": 8,
         "n": 8,
-        "t": 70.909,
+        "t": 81.419,
         "p": 0.0
       },
       "local_vs_gain": {
-        "mean_diff": 0.152955,
-        "sd_diff": 0.041816,
-        "wins": 8,
+        "mean_diff": 0.108135,
+        "sd_diff": 0.096338,
+        "wins": 6,
         "n": 8,
-        "t": 10.346,
-        "p": 2e-05
+        "t": 3.175,
+        "p": 0.0156
       },
       "local_vs_permutation": {
-        "mean_diff": 0.215619,
-        "sd_diff": 0.123185,
-        "wins": 8,
+        "mean_diff": 0.078297,
+        "sd_diff": 0.085798,
+        "wins": 6,
         "n": 8,
-        "t": 4.951,
-        "p": 0.00165
+        "t": 2.581,
+        "p": 0.03641
       }
     }
   },
@@ -123,119 +123,119 @@
     "binary": {
       "n_seeds": 8,
       "local_mean_probability_drop": {
-        "mean": 0.107458,
-        "sd": 0.046311
+        "mean": 0.091349,
+        "sd": 0.01512
       },
       "local_flip_rate": {
-        "mean": 0.053125,
-        "sd": 0.041913
+        "mean": 0.041875,
+        "sd": 0.02329
       },
       "gain_mean_probability_drop": {
-        "mean": 0.010091,
-        "sd": 0.015009
+        "mean": 0.02393,
+        "sd": 0.021473
       },
       "gain_flip_rate": {
-        "mean": 0.015,
-        "sd": 0.013093
+        "mean": 0.021875,
+        "sd": 0.016462
       },
       "permutation_mean_probability_drop": {
-        "mean": 0.046559,
-        "sd": 0.019392
+        "mean": 0.037139,
+        "sd": 0.007409
       },
       "permutation_flip_rate": {
-        "mean": 0.041875,
-        "sd": 0.026718
+        "mean": 0.03375,
+        "sd": 0.01482
       },
       "random_mean_probability_drop": {
-        "mean": 0.008414,
-        "sd": 0.006213
+        "mean": 0.010022,
+        "sd": 0.004682
       },
       "random_flip_rate": {
-        "mean": 0.010625,
-        "sd": 0.009797
+        "mean": 0.01375,
+        "sd": 0.012174
       },
       "local_vs_random": {
-        "mean_diff": 0.099043,
-        "sd_diff": 0.045061,
+        "mean_diff": 0.081327,
+        "sd_diff": 0.013995,
         "wins": 8,
         "n": 8,
-        "t": 6.217,
-        "p": 0.00044
+        "t": 16.437,
+        "p": 0.0
       },
       "local_vs_gain": {
-        "mean_diff": 0.097367,
-        "sd_diff": 0.051573,
+        "mean_diff": 0.067419,
+        "sd_diff": 0.030764,
         "wins": 8,
         "n": 8,
-        "t": 5.34,
-        "p": 0.00108
+        "t": 6.198,
+        "p": 0.00045
       },
       "local_vs_permutation": {
-        "mean_diff": 0.060898,
-        "sd_diff": 0.045981,
+        "mean_diff": 0.05421,
+        "sd_diff": 0.018573,
         "wins": 8,
         "n": 8,
-        "t": 3.746,
-        "p": 0.00721
+        "t": 8.256,
+        "p": 7e-05
       }
     },
     "multiclass": {
       "n_seeds": 8,
       "local_mean_probability_drop": {
-        "mean": 0.572284,
-        "sd": 0.033073
+        "mean": 0.575048,
+        "sd": 0.019355
       },
       "local_flip_rate": {
-        "mean": 0.76375,
-        "sd": 0.034615
+        "mean": 0.77,
+        "sd": 0.045981
       },
       "gain_mean_probability_drop": {
-        "mean": 0.523874,
-        "sd": 0.038692
+        "mean": 0.513841,
+        "sd": 0.023353
       },
       "gain_flip_rate": {
-        "mean": 0.68625,
-        "sd": 0.066855
+        "mean": 0.671875,
+        "sd": 0.045114
       },
       "permutation_mean_probability_drop": {
-        "mean": 0.532533,
-        "sd": 0.029007
+        "mean": 0.527182,
+        "sd": 0.031754
       },
       "permutation_flip_rate": {
-        "mean": 0.7175,
-        "sd": 0.037033
+        "mean": 0.693125,
+        "sd": 0.061234
       },
       "random_mean_probability_drop": {
-        "mean": 0.078762,
-        "sd": 0.01912
+        "mean": 0.083082,
+        "sd": 0.020802
       },
       "random_flip_rate": {
-        "mean": 0.170625,
-        "sd": 0.033106
+        "mean": 0.17875,
+        "sd": 0.042237
       },
       "local_vs_random": {
-        "mean_diff": 0.493522,
-        "sd_diff": 0.040746,
+        "mean_diff": 0.491966,
+        "sd_diff": 0.023114,
         "wins": 8,
         "n": 8,
-        "t": 34.258,
+        "t": 60.2,
         "p": 0.0
       },
       "local_vs_gain": {
-        "mean_diff": 0.04841,
-        "sd_diff": 0.027965,
-        "wins": 7,
+        "mean_diff": 0.061207,
+        "sd_diff": 0.026506,
+        "wins": 8,
         "n": 8,
-        "t": 4.896,
-        "p": 0.00176
+        "t": 6.531,
+        "p": 0.00032
       },
       "local_vs_permutation": {
-        "mean_diff": 0.039751,
-        "sd_diff": 0.025305,
-        "wins": 7,
+        "mean_diff": 0.047866,
+        "sd_diff": 0.022827,
+        "wins": 8,
         "n": 8,
-        "t": 4.443,
-        "p": 0.003
+        "t": 5.931,
+        "p": 0.00058
       }
     }
   },
@@ -243,119 +243,119 @@
     "binary": {
       "n_seeds": 8,
       "local_mean_probability_drop": {
-        "mean": 0.47069,
-        "sd": 0.026528
+        "mean": 0.472143,
+        "sd": 0.025531
       },
       "local_flip_rate": {
-        "mean": 0.55,
-        "sd": 0.103923
+        "mean": 0.56,
+        "sd": 0.04899
       },
       "gain_mean_probability_drop": {
-        "mean": 0.32309,
-        "sd": 0.036068
+        "mean": 0.33934,
+        "sd": 0.050216
       },
       "gain_flip_rate": {
-        "mean": 0.4475,
-        "sd": 0.081984
+        "mean": 0.48125,
+        "sd": 0.151416
       },
       "permutation_mean_probability_drop": {
-        "mean": 0.16953,
-        "sd": 0.075706
+        "mean": 0.134053,
+        "sd": 0.023721
       },
       "permutation_flip_rate": {
-        "mean": 0.206875,
-        "sd": 0.148875
+        "mean": 0.154375,
+        "sd": 0.05074
       },
       "random_mean_probability_drop": {
-        "mean": 0.009081,
-        "sd": 0.00529
+        "mean": 0.007271,
+        "sd": 0.006587
       },
       "random_flip_rate": {
-        "mean": 0.013125,
-        "sd": 0.010329
+        "mean": 0.01,
+        "sd": 0.008018
       },
       "local_vs_random": {
-        "mean_diff": 0.461609,
-        "sd_diff": 0.02816,
+        "mean_diff": 0.464872,
+        "sd_diff": 0.025527,
         "wins": 8,
         "n": 8,
-        "t": 46.365,
+        "t": 51.509,
         "p": 0.0
       },
       "local_vs_gain": {
-        "mean_diff": 0.1476,
-        "sd_diff": 0.019003,
+        "mean_diff": 0.132802,
+        "sd_diff": 0.053765,
         "wins": 8,
         "n": 8,
-        "t": 21.969,
-        "p": 0.0
+        "t": 6.986,
+        "p": 0.00021
       },
       "local_vs_permutation": {
-        "mean_diff": 0.30116,
-        "sd_diff": 0.05911,
+        "mean_diff": 0.338089,
+        "sd_diff": 0.022468,
         "wins": 8,
         "n": 8,
-        "t": 14.411,
+        "t": 42.562,
         "p": 0.0
       }
     },
     "multiclass": {
       "n_seeds": 8,
       "local_mean_probability_drop": {
-        "mean": 0.842854,
-        "sd": 0.019516
+        "mean": 0.796456,
+        "sd": 0.024613
       },
       "local_flip_rate": {
-        "mean": 0.94625,
-        "sd": 0.010938
+        "mean": 0.9225,
+        "sd": 0.039279
       },
       "gain_mean_probability_drop": {
-        "mean": 0.639147,
-        "sd": 0.049751
+        "mean": 0.647694,
+        "sd": 0.043866
       },
       "gain_flip_rate": {
-        "mean": 0.720625,
-        "sd": 0.043379
+        "mean": 0.766875,
+        "sd": 0.041312
       },
       "permutation_mean_probability_drop": {
-        "mean": 0.699555,
-        "sd": 0.068616
+        "mean": 0.542915,
+        "sd": 0.036103
       },
       "permutation_flip_rate": {
-        "mean": 0.763125,
-        "sd": 0.057504
+        "mean": 0.66375,
+        "sd": 0.041897
       },
       "random_mean_probability_drop": {
-        "mean": 0.122929,
-        "sd": 0.029897
+        "mean": 0.118967,
+        "sd": 0.026232
       },
       "random_flip_rate": {
-        "mean": 0.1475,
-        "sd": 0.029399
+        "mean": 0.1625,
+        "sd": 0.025213
       },
       "local_vs_random": {
-        "mean_diff": 0.719925,
-        "sd_diff": 0.02843,
+        "mean_diff": 0.677489,
+        "sd_diff": 0.039627,
         "wins": 8,
         "n": 8,
-        "t": 71.625,
+        "t": 48.357,
         "p": 0.0
       },
       "local_vs_gain": {
-        "mean_diff": 0.203707,
-        "sd_diff": 0.051027,
+        "mean_diff": 0.148762,
+        "sd_diff": 0.045637,
         "wins": 8,
         "n": 8,
-        "t": 11.291,
-        "p": 1e-05
+        "t": 9.22,
+        "p": 4e-05
       },
       "local_vs_permutation": {
-        "mean_diff": 0.143298,
-        "sd_diff": 0.067294,
+        "mean_diff": 0.253541,
+        "sd_diff": 0.037494,
         "wins": 8,
         "n": 8,
-        "t": 6.023,
-        "p": 0.00053
+        "t": 19.126,
+        "p": 0.0
       }
     }
   }

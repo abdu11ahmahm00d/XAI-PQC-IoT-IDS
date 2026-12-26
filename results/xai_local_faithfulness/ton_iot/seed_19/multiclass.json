@@ -5,40 +5,40 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.940946,
-    "mean_absolute_change": 0.940946,
-    "median_probability_drop": 0.990429,
-    "flip_rate": 0.995
+    "mean_probability_drop": 0.908311,
+    "mean_absolute_change": 0.908311,
+    "median_probability_drop": 0.998231,
+    "flip_rate": 0.9
   },
   "random": {
-    "mean_probability_drop": 0.205097,
-    "mean_absolute_change": 0.216015,
-    "median_probability_drop": 4.2e-05,
-    "flip_rate": 0.21
+    "mean_probability_drop": 0.145448,
+    "mean_absolute_change": 0.149825,
+    "median_probability_drop": 1.2e-05,
+    "flip_rate": 0.14
   },
   "global": {
-    "mean_probability_drop": 0.867276,
-    "mean_absolute_change": 0.867276,
-    "median_probability_drop": 0.967264,
-    "flip_rate": 0.93
+    "mean_probability_drop": 0.906053,
+    "mean_absolute_change": 0.906053,
+    "median_probability_drop": 0.983654,
+    "flip_rate": 0.915
   },
   "global_top_features": [
     "src_ip_bytes",
-    "duration",
     "conn_state",
+    "duration",
     "src_bytes",
     "dst_ip_bytes"
   ],
   "local_top_feature_counts": {
-    "src_ip_bytes": 176,
-    "duration": 171,
-    "dst_ip_bytes": 151,
-    "conn_state": 133,
-    "src_pkts": 92,
-    "src_bytes": 90,
-    "dst_bytes": 70,
-    "proto": 48,
-    "service": 24,
-    "dst_pkts": 23
+    "src_ip_bytes": 197,
+    "duration": 185,
+    "conn_state": 151,
+    "dst_ip_bytes": 124,
+    "src_bytes": 107,
+    "src_pkts": 71,
+    "dst_bytes": 61,
+    "dst_pkts": 52,
+    "service": 41,
+    "dns_rcode": 6
   }
 }

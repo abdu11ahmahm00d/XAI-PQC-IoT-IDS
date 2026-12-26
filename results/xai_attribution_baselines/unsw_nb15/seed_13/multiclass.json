@@ -5,25 +5,25 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.524833,
-    "flip_rate": 0.695
+    "mean_probability_drop": 0.588756,
+    "flip_rate": 0.79
   },
   "random": {
-    "mean_probability_drop": 0.069951,
-    "flip_rate": 0.16
+    "mean_probability_drop": 0.099882,
+    "flip_rate": 0.235
   },
   "gain": {
-    "mean_probability_drop": 0.455887,
-    "flip_rate": 0.565
+    "mean_probability_drop": 0.501963,
+    "flip_rate": 0.655
   },
   "permutation": {
-    "mean_probability_drop": 0.496421,
-    "flip_rate": 0.675
+    "mean_probability_drop": 0.522883,
+    "flip_rate": 0.685
   },
   "gain_top_features": [
     "sbytes",
-    "service",
     "smean",
+    "service",
     "sttl",
     "ct_dst_src_ltm"
   ],
@@ -34,5 +34,5 @@
     "sbytes",
     "proto"
   ],
-  "measured_utc": "2026-12-14T20:01:05Z"
+  "measured_utc": "2026-12-26T00:50:54Z"
 }

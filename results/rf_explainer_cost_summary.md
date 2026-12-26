@@ -4,13 +4,13 @@ Both explainers were timed in one process on the same alert rows, alternating or
 
 | Task | K | LGBM alerted (ms) | LGBM all (ms) | RF all (ms) | RF / LGBM all | RF / LGBM alerted |
 |---|---:|---:|---:|---:|---:|---:|
-| binary | 1 | 2.66 | 2.66 | 70.31 | 26.7x | 26.7x |
-| multiclass | 10 | 1.92 | 22.20 | 374.32 | 16.9x | 195.6x |
+| binary | 1 | 3.09 | 3.09 | 76.30 | 25.0x | 25.0x |
+| multiclass | 10 | 2.57 | 27.12 | 373.00 | 13.8x | 145.9x |
 
 | Task | LGBM trees | LGBM leaves/tree | RF trees | RF nodes/tree | LGBM infer (ms) | RF infer (ms) |
 |---|---:|---:|---:|---:|---:|---:|
-| binary | 300 | 63 | 200 | 1043 | 0.0196 | 0.0067 |
-| multiclass | 4000 | 59 | 250 | 4771 | 0.2353 | 0.0112 |
+| binary | 300 | 63 | 200 | 1061 | 0.0291 | 0.0124 |
+| multiclass | 4000 | 59 | 250 | 4100 | 0.3636 | 0.0182 |
 
-- binary: per-repeat RF/LGBM-all ratio 26.66 (SD 2.97); RF/alerted 26.66 (SD 2.97); alert order [True, False, True].
-- multiclass: per-repeat RF/LGBM-all ratio 16.88 (SD 0.77); RF/alerted 195.56 (SD 8.76); alert order [True, False, True].
+- binary: per-repeat RF/LGBM-all ratio 24.96 (SD 2.99); RF/alerted 24.96 (SD 2.99); alert order [True, False, True].
+- multiclass: per-repeat RF/LGBM-all ratio 13.84 (SD 1.24); RF/alerted 145.88 (SD 17.32); alert order [True, False, True].

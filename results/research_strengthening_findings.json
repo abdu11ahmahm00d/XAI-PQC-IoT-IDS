@@ -2,291 +2,291 @@
   "binary_operational": {
     "ton_iot": {
       "roc_auc": {
-        "mean": 0.999896,
-        "sd": 5e-05,
-        "min": 0.99983,
-        "max": 0.999954
+        "mean": 0.999872,
+        "sd": 4.5e-05,
+        "min": 0.999779,
+        "max": 0.999921
       },
       "pr_auc": {
-        "mean": 0.999969,
+        "mean": 0.999961,
         "sd": 1.5e-05,
-        "min": 0.99995,
-        "max": 0.999987
+        "min": 0.999929,
+        "max": 0.999976
       },
       "ece": {
-        "mean": 0.002496,
-        "sd": 0.000482,
-        "min": 0.001839,
-        "max": 0.003059
+        "mean": 0.002118,
+        "sd": 0.001976,
+        "min": 0.000811,
+        "max": 0.005328
       },
       "tpr_at_fpr_0.1pct": {
-        "mean": 0.991855,
-        "sd": 0.001588,
-        "min": 0.988672,
-        "max": 0.993362
+        "mean": 0.968506,
+        "sd": 0.048151,
+        "min": 0.850039,
+        "max": 0.990315
       },
       "tpr_at_fpr_1pct": {
-        "mean": 0.997653,
-        "sd": 0.000564,
-        "min": 0.996695,
-        "max": 0.998281
+        "mean": 0.997975,
+        "sd": 0.003182,
+        "min": 0.992358,
+        "max": 0.999894
       }
     },
     "unsw_nb15": {
       "roc_auc": {
-        "mean": 0.991646,
-        "sd": 0.000134,
-        "min": 0.991401,
-        "max": 0.991805
+        "mean": 0.991321,
+        "sd": 0.000237,
+        "min": 0.990953,
+        "max": 0.991586
       },
       "pr_auc": {
-        "mean": 0.995446,
-        "sd": 6.8e-05,
-        "min": 0.995315,
-        "max": 0.995523
+        "mean": 0.995276,
+        "sd": 0.000129,
+        "min": 0.995073,
+        "max": 0.995411
       },
       "ece": {
-        "mean": 0.018374,
-        "sd": 0.000807,
-        "min": 0.017326,
-        "max": 0.019603
+        "mean": 0.01784,
+        "sd": 0.000696,
+        "min": 0.016757,
+        "max": 0.018902
       },
       "tpr_at_fpr_0.1pct": {
-        "mean": 0.823323,
-        "sd": 0.010363,
-        "min": 0.807894,
-        "max": 0.837464
+        "mean": 0.823947,
+        "sd": 0.006073,
+        "min": 0.812959,
+        "max": 0.832271
       },
       "tpr_at_fpr_1pct": {
-        "mean": 0.900039,
-        "sd": 0.001527,
-        "min": 0.898467,
-        "max": 0.90197
+        "mean": 0.898464,
+        "sd": 0.002868,
+        "min": 0.892786,
+        "max": 0.901318
       }
     },
     "edge_iiot": {
       "roc_auc": {
-        "mean": 0.99248,
-        "sd": 0.000244,
-        "min": 0.992208,
-        "max": 0.992892
+        "mean": 0.990881,
+        "sd": 0.000213,
+        "min": 0.990662,
+        "max": 0.991271
       },
       "pr_auc": {
-        "mean": 0.998557,
-        "sd": 7.7e-05,
-        "min": 0.998441,
-        "max": 0.998641
+        "mean": 0.998135,
+        "sd": 2.7e-05,
+        "min": 0.998102,
+        "max": 0.998175
       },
       "ece": {
-        "mean": 0.038377,
-        "sd": 0.000821,
-        "min": 0.037188,
-        "max": 0.039521
+        "mean": 0.044412,
+        "sd": 0.002303,
+        "min": 0.04121,
+        "max": 0.047331
       },
       "tpr_at_fpr_0.1pct": {
-        "mean": 0.883095,
-        "sd": 0.001247,
-        "min": 0.881225,
-        "max": 0.884769
+        "mean": 0.859681,
+        "sd": 0.001703,
+        "min": 0.857091,
+        "max": 0.862238
       },
       "tpr_at_fpr_1pct": {
-        "mean": 0.892745,
-        "sd": 0.001912,
-        "min": 0.889943,
-        "max": 0.895434
+        "mean": 0.870129,
+        "sd": 0.002704,
+        "min": 0.867004,
+        "max": 0.873716
       }
     }
   },
   "confusions": {
     "ton_iot": {
       "mitm": {
-        "recall": 0.871191,
+        "recall": 0.86899,
         "top_confusions": [
           {
             "predicted": "dos",
-            "rate": 0.044547
-          },
-          {
-            "predicted": "password",
-            "rate": 0.023475
+            "rate": 0.052284
           },
           {
             "predicted": "normal",
-            "rate": 0.019269
+            "rate": 0.030048
+          },
+          {
+            "predicted": "password",
+            "rate": 0.016226
           }
         ]
       },
       "xss": {
-        "recall": 0.001922,
+        "recall": 0.939782,
         "top_confusions": [
           {
-            "predicted": "ransomware",
-            "rate": 0.996642
+            "predicted": "injection",
+            "rate": 0.036307
           },
           {
-            "predicted": "injection",
-            "rate": 0.00095
+            "predicted": "normal",
+            "rate": 0.010581
           },
           {
             "predicted": "ddos",
-            "rate": 0.000417
+            "rate": 0.007521
           }
         ]
       },
       "ransomware": {
-        "recall": 0.993611,
+        "recall": 0.993795,
         "top_confusions": [
           {
+            "predicted": "dos",
+            "rate": 0.00289
+          },
+          {
             "predicted": "normal",
-            "rate": 0.006244
+            "rate": 0.002889
           },
           {
             "predicted": "xss",
-            "rate": 7.3e-05
-          },
-          {
-            "predicted": "injection",
-            "rate": 7.2e-05
+            "rate": 0.000425
           }
         ]
       }
     },
     "unsw_nb15": {
       "backdoor": {
-        "recall": 0.45401,
+        "recall": 0.453863,
         "top_confusions": [
           {
             "predicted": "dos",
-            "rate": 0.471973
-          },
-          {
-            "predicted": "exploits",
-            "rate": 0.027961
+            "rate": 0.460837
           },
           {
             "predicted": "analysis",
-            "rate": 0.022228
+            "rate": 0.030311
+          },
+          {
+            "predicted": "exploits",
+            "rate": 0.029506
           }
         ]
       },
       "analysis": {
-        "recall": 0.098575,
+        "recall": 0.107944,
         "top_confusions": [
           {
             "predicted": "dos",
-            "rate": 0.471768
+            "rate": 0.459813
           },
           {
             "predicted": "backdoor",
-            "rate": 0.274373
+            "rate": 0.278037
           },
           {
             "predicted": "normal",
-            "rate": 0.135649
+            "rate": 0.134346
           }
         ]
       },
       "dos": {
-        "recall": 0.667881,
+        "recall": 0.656298,
         "top_confusions": [
           {
             "predicted": "backdoor",
-            "rate": 0.180392
+            "rate": 0.186946
           },
           {
             "predicted": "exploits",
-            "rate": 0.101281
+            "rate": 0.10574
           },
           {
             "predicted": "analysis",
-            "rate": 0.018609
+            "rate": 0.019948
           }
         ]
       },
       "worms": {
-        "recall": 0.65033,
+        "recall": 0.692857,
         "top_confusions": [
           {
             "predicted": "exploits",
-            "rate": 0.212349
-          },
-          {
-            "predicted": "dos",
-            "rate": 0.043206
+            "rate": 0.210714
           },
           {
             "predicted": "shellcode",
-            "rate": 0.029372
+            "rate": 0.028571
+          },
+          {
+            "predicted": "fuzzers",
+            "rate": 0.025
           }
         ]
       }
     },
     "edge_iiot": {
       "fingerprinting": {
-        "recall": 0.752563,
+        "recall": 0.005764,
         "top_confusions": [
           {
             "predicted": "port_scanning",
-            "rate": 0.13655
+            "rate": 0.523073
           },
           {
             "predicted": "ddos_http",
-            "rate": 0.097669
+            "rate": 0.288184
           },
           {
             "predicted": "uploading",
-            "rate": 0.012487
+            "rate": 0.060118
           }
         ]
       },
       "uploading": {
-        "recall": 0.631437,
+        "recall": 0.606439,
         "top_confusions": [
           {
             "predicted": "ddos_http",
-            "rate": 0.137348
+            "rate": 0.153055
           },
           {
             "predicted": "port_scanning",
-            "rate": 0.067761
+            "rate": 0.089825
           },
           {
-            "predicted": "fingerprinting",
-            "rate": 0.046447
+            "predicted": "password",
+            "rate": 0.045643
           }
         ]
       },
       "ddos_http": {
-        "recall": 0.814646,
+        "recall": 0.771248,
         "top_confusions": [
           {
-            "predicted": "fingerprinting",
-            "rate": 0.065352
+            "predicted": "uploading",
+            "rate": 0.074988
           },
           {
             "predicted": "sql_injection",
-            "rate": 0.048321
+            "rate": 0.048828
           },
           {
-            "predicted": "uploading",
-            "rate": 0.030282
+            "predicted": "password",
+            "rate": 0.039773
           }
         ]
       },
       "sql_injection": {
-        "recall": 0.742236,
+        "recall": 0.728601,
         "top_confusions": [
           {
             "predicted": "ddos_http",
-            "rate": 0.103566
+            "rate": 0.108208
           },
           {
             "predicted": "password",
-            "rate": 0.055189
+            "rate": 0.063409
           },
           {
             "predicted": "xss",
-            "rate": 0.029963
+            "rate": 0.03419
           }
         ]
       }
@@ -295,62 +295,62 @@
   "alert_path_budget": {
     "ton_iot": {
       "binary": {
-        "inference_ms": 0.020025,
-        "shap_ms": 2.800311,
-        "sign_ms": 12.4438,
-        "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 15.264136,
-        "shap_share_percent": 18.35,
-        "sign_share_percent": 81.52
+        "inference_ms": 0.020287,
+        "shap_ms": 3.162613,
+        "sign_ms": 12.6789,
+        "verify_ms": 0.197,
+        "total_detect_explain_sign_ms": 15.8618,
+        "shap_share_percent": 19.94,
+        "sign_share_percent": 79.93
       },
       "multiclass": {
-        "inference_ms": 0.232737,
-        "shap_ms": 24.075807,
-        "sign_ms": 12.4438,
-        "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 36.752344,
-        "shap_share_percent": 65.51,
-        "sign_share_percent": 33.86
+        "inference_ms": 0.238063,
+        "shap_ms": 26.754789,
+        "sign_ms": 12.6789,
+        "verify_ms": 0.197,
+        "total_detect_explain_sign_ms": 39.671752,
+        "shap_share_percent": 67.44,
+        "sign_share_percent": 31.96
       }
     },
     "unsw_nb15": {
       "binary": {
-        "inference_ms": 0.013937,
-        "shap_ms": 4.148495,
-        "sign_ms": 12.4438,
-        "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 16.606232,
-        "shap_share_percent": 24.98,
-        "sign_share_percent": 74.93
+        "inference_ms": 0.015738,
+        "shap_ms": 7.314179,
+        "sign_ms": 12.6789,
+        "verify_ms": 0.197,
+        "total_detect_explain_sign_ms": 20.008817,
+        "shap_share_percent": 36.55,
+        "sign_share_percent": 63.37
       },
       "multiclass": {
-        "inference_ms": 0.244125,
-        "shap_ms": 53.412027,
-        "sign_ms": 12.4438,
-        "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 66.099952,
-        "shap_share_percent": 80.8,
-        "sign_share_percent": 18.83
+        "inference_ms": 0.397513,
+        "shap_ms": 65.483152,
+        "sign_ms": 12.6789,
+        "verify_ms": 0.197,
+        "total_detect_explain_sign_ms": 78.559565,
+        "shap_share_percent": 83.35,
+        "sign_share_percent": 16.14
       }
     },
     "edge_iiot": {
       "binary": {
-        "inference_ms": 0.013975,
-        "shap_ms": 3.432383,
-        "sign_ms": 12.4438,
-        "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 15.890158,
-        "shap_share_percent": 21.6,
-        "sign_share_percent": 78.31
+        "inference_ms": 0.025025,
+        "shap_ms": 3.931888,
+        "sign_ms": 12.6789,
+        "verify_ms": 0.197,
+        "total_detect_explain_sign_ms": 16.635813,
+        "shap_share_percent": 23.64,
+        "sign_share_percent": 76.21
       },
       "multiclass": {
-        "inference_ms": 0.420937,
-        "shap_ms": 29.346863,
-        "sign_ms": 12.4438,
-        "verify_ms": 0.2388,
-        "total_detect_explain_sign_ms": 42.2116,
-        "shap_share_percent": 69.52,
-        "sign_share_percent": 29.48
+        "inference_ms": 0.612038,
+        "shap_ms": 41.319358,
+        "sign_ms": 12.6789,
+        "verify_ms": 0.197,
+        "total_detect_explain_sign_ms": 54.610296,
+        "shap_share_percent": 75.66,
+        "sign_share_percent": 23.22
       }
     }
   }

@@ -5,40 +5,40 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.460198,
-    "mean_absolute_change": 0.462563,
-    "median_probability_drop": 0.547429,
-    "flip_rate": 0.575
+    "mean_probability_drop": 0.493596,
+    "mean_absolute_change": 0.49756,
+    "median_probability_drop": 0.541462,
+    "flip_rate": 0.58
   },
   "random": {
-    "mean_probability_drop": 0.003378,
-    "mean_absolute_change": 0.009077,
+    "mean_probability_drop": 0.001563,
+    "mean_absolute_change": 0.00591,
     "median_probability_drop": 0.0,
-    "flip_rate": 0.005
+    "flip_rate": 0.0
   },
   "global": {
-    "mean_probability_drop": 0.346083,
-    "mean_absolute_change": 0.346083,
-    "median_probability_drop": 0.426883,
-    "flip_rate": 0.52
+    "mean_probability_drop": 0.312616,
+    "mean_absolute_change": 0.317452,
+    "median_probability_drop": 0.331971,
+    "flip_rate": 0.4
   },
   "global_top_features": [
     "tcp.ack",
     "tcp.seq",
     "tcp.flags",
-    "udp.stream",
-    "tcp.len"
+    "tcp.len",
+    "udp.stream"
   ],
   "local_top_feature_counts": {
-    "tcp.ack": 195,
-    "udp.stream": 186,
-    "tcp.flags": 152,
-    "tcp.seq": 147,
-    "tcp.len": 111,
-    "tcp.checksum": 72,
-    "tcp.ack_raw": 34,
-    "icmp.seq_le": 29,
-    "icmp.checksum": 27,
-    "tcp.connection.rst": 27
+    "tcp.ack": 188,
+    "udp.stream": 176,
+    "tcp.flags": 168,
+    "tcp.seq": 143,
+    "tcp.len": 105,
+    "tcp.checksum": 56,
+    "tcp.ack_raw": 46,
+    "icmp.checksum": 35,
+    "tcp.connection.rst": 35,
+    "icmp.seq_le": 33
   }
 }

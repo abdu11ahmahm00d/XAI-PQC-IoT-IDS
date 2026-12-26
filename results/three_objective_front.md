@@ -4,9 +4,9 @@ Objectives: maximise macro-F1, minimise serialized size (MB), minimise inference
 
 | Dataset / task | 2-obj front | 3-obj front | dropped by latency |
 |---|---|---|---|
-| Edge-IIoTset binary | LightGBM, RandomForest, XGBoost | LightGBM, RandomForest, XGBoost | none |
-| Edge-IIoTset multi-class | RandomForest, RandomForest-pruned, XGBoost | RandomForest, RandomForest-pruned, XGBoost | none |
-| ToN-IoT binary | LightGBM, XGBoost | LightGBM, RandomForest, XGBoost | none |
-| ToN-IoT multi-class | ExtraTrees, RandomForest, RandomForest-pruned, XGBoost | ExtraTrees, RandomForest, RandomForest-pruned, XGBoost | none |
+| Edge-IIoTset binary | RandomForest, XGBoost | RandomForest, XGBoost | none |
+| Edge-IIoTset multi-class | RandomForest-pruned, XGBoost | RandomForest, RandomForest-pruned, XGBoost | none |
+| ToN-IoT binary | RandomForest, XGBoost | RandomForest, XGBoost | none |
+| ToN-IoT multi-class | ExtraTrees, LightGBM, RandomForest-pruned, XGBoost | ExtraTrees, LightGBM, RandomForest, RandomForest-pruned, XGBoost | none |
 | UNSW-NB15 binary | LightGBM, XGBoost | LightGBM, RandomForest, XGBoost | none |
 | UNSW-NB15 multi-class | LightGBM, RandomForest-pruned, XGBoost | LightGBM, RandomForest, RandomForest-pruned, XGBoost | none |

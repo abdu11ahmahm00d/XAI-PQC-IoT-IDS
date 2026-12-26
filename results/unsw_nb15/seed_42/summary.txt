@@ -1,15 +1,15 @@
 ========================================================================
-UNSW-NB15 | seed 42 | 2026-12-11T09:15:01Z
+UNSW-NB15 | seed 42 | 2026-12-25T09:03:33Z
 ========================================================================
-rows: raw=257,673 dedup=257,673 (-0) train=206,138 test=51,535
+rows: raw=257,673 dedup=257,673 (-0) train=206,139 test=51,534
 features=42 classes=10
 
-binary      RandomForest acc=0.9463 macroF1=0.9420 f1=0.9579 size=273.0MB infer=0.0093ms
-binary      LightGBM     acc=0.9452 macroF1=0.9417 f1=0.9560 size=2.0MB infer=0.0123ms
-multiclass  RandomForest acc=0.8186 macroF1=0.6212 f1=0.6212 size=1079.4MB infer=0.0203ms
-multiclass  LightGBM     acc=0.8042 macroF1=0.6310 f1=0.6310 size=26.4MB infer=0.2235ms
+binary      RandomForest acc=0.9465 macroF1=0.9421 f1=0.9581 size=272.8MB infer=0.0109ms
+binary      LightGBM     acc=0.9430 macroF1=0.9394 f1=0.9542 size=2.0MB infer=0.0126ms
+multiclass  RandomForest acc=0.8187 macroF1=0.6177 f1=0.6177 size=1074.6MB infer=0.0193ms
+multiclass  LightGBM     acc=0.8038 macroF1=0.6291 f1=0.6291 size=26.4MB infer=0.1999ms
 
-XAI binary: 4.128078833333954 ms/alert (200 alerts)
-XAI multiclass: 40.93569099999968 ms/alert (200 alerts)
+XAI binary: 4.164674333336127 ms/alert (200 alerts)
+XAI multiclass: 41.81800216666488 ms/alert (200 alerts)
 
 Full detail: C:\Users\YourName\Documents\Papers\paper 6\XAI-PQC-IoT-IDS\results\unsw_nb15\seed_42\seed_metrics.json

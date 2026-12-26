@@ -5,40 +5,40 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.005628,
-    "mean_absolute_change": 0.005677,
-    "median_probability_drop": 0.000434,
-    "flip_rate": 0.005
+    "mean_probability_drop": 0.006744,
+    "mean_absolute_change": 0.00925,
+    "median_probability_drop": 0.000311,
+    "flip_rate": 0.0
   },
   "random": {
-    "mean_probability_drop": 0.010993,
-    "mean_absolute_change": 0.011062,
-    "median_probability_drop": 0.0,
+    "mean_probability_drop": 0.010949,
+    "mean_absolute_change": 0.011139,
+    "median_probability_drop": 5e-06,
     "flip_rate": 0.01
   },
   "global": {
-    "mean_probability_drop": 0.000903,
-    "mean_absolute_change": 0.000963,
-    "median_probability_drop": 0.000162,
+    "mean_probability_drop": 0.003101,
+    "mean_absolute_change": 0.005231,
+    "median_probability_drop": 0.000432,
     "flip_rate": 0.0
   },
   "global_top_features": [
     "proto",
     "src_pkts",
     "dst_pkts",
-    "duration",
-    "conn_state"
+    "conn_state",
+    "duration"
   ],
   "local_top_feature_counts": {
     "proto": 200,
-    "src_pkts": 183,
-    "dst_pkts": 173,
-    "duration": 114,
-    "src_ip_bytes": 105,
-    "conn_state": 75,
-    "dst_ip_bytes": 56,
-    "dst_bytes": 38,
-    "src_bytes": 25,
-    "service": 19
+    "src_pkts": 179,
+    "dst_pkts": 177,
+    "duration": 104,
+    "conn_state": 100,
+    "src_ip_bytes": 97,
+    "dst_ip_bytes": 49,
+    "service": 48,
+    "dst_bytes": 23,
+    "src_bytes": 20
   }
 }

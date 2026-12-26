@@ -3,8 +3,8 @@
   "seed": 13,
   "task": "binary",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.777,
-  "spearman_data_randomisation": 0.2097,
+  "spearman_model_randomisation": 0.8144,
+  "spearman_data_randomisation": 0.1869,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "sttl",
@@ -13,6 +13,6 @@
     "ct_dst_sport_ltm",
     "ct_dst_src_ltm"
   ],
-  "occlusion_mean_probability_drop": 0.048508,
-  "occlusion_flip_rate": 0.035
+  "occlusion_mean_probability_drop": 0.039826,
+  "occlusion_flip_rate": 0.025
 }

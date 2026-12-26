@@ -10,20 +10,20 @@
   "class_mix": {
     "single_output": 200
   },
-  "inference_ms_per_sample": 0.015265486756560044,
-  "inference_sd_seconds": 0.01159997210196452,
-  "shap_all_classes_ms_per_alert": 4.559107166669492,
-  "shap_all_sd_seconds": 0.04260554926195423,
-  "shap_predicted_class_ms_per_alert": 4.559107166669492,
+  "inference_ms_per_sample": 0.014849087592690517,
+  "inference_sd_seconds": 0.04426168337432023,
+  "shap_all_classes_ms_per_alert": 4.223669333332509,
+  "shap_all_sd_seconds": 0.04025179462937621,
+  "shap_predicted_class_ms_per_alert": 4.223669333332509,
   "shap_per_class_ms": [
-    4.559107166669492
+    4.223669333332509
   ],
-  "ratio_all_to_inference": 298.65455582084894,
-  "ratio_predicted_to_inference": 298.65455582084894,
-  "all_ms_over_k": 4.559107166669492,
+  "ratio_all_to_inference": 284.4396537475889,
+  "ratio_predicted_to_inference": 284.4396537475889,
+  "all_ms_over_k": 4.223669333332509,
   "repeats": 3,
   "warmup_rows": 10,
-  "measured_utc": "2026-12-11T20:26:11Z",
+  "measured_utc": "2026-12-25T14:16:03Z",
   "machine": {
     "platform": "Windows-10-10.0.26100-SP0",
     "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",

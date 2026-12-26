@@ -4,11 +4,11 @@ Pinned to cores [2, 3, 4, 5] (`[2, 3, 4, 5]`), priority 128, power scheme `Power
 
 | Setting | Model | Inference ms/sample [95% CI] | TreeSHAP ms/alert [95% CI] |
 |---|---|---:|---:|
-| ton_iot_binary | LightGBM | 0.02250 [0.02162, 0.02319] | 4.116 [3.682, 6.059] |
-| ton_iot_binary | RandomForest-pruned | 0.00504 [0.00486, 0.00543] | 5.631 [5.542, 5.798] |
-| ton_iot_binary | RandomForest | 0.00732 [0.00722, 0.00740] | 70.793 [67.338, 84.282] |
-| ton_iot_binary | XGBoost | 0.00396 [0.00395, 0.00397] | 1.362 [1.350, 1.384] |
-| unsw_nb15_multiclass | LightGBM | 0.26770 [0.25308, 0.27452] | 59.160 [54.334, 66.567] |
-| unsw_nb15_multiclass | RandomForest-pruned | 0.01268 [0.01171, 0.01312] | 16.299 [15.950, 17.533] |
-| unsw_nb15_multiclass | RandomForest | 0.02429 [0.02381, 0.02452] | 7321.849 [7215.615, 7697.433] |
-| unsw_nb15_multiclass | XGBoost | 0.05145 [0.05037, 0.05546] | 20.894 [20.457, 22.482] |
+| ton_iot_binary | LightGBM | 0.02112 [0.02088, 0.02136] | 5.712 [3.851, 6.160] |
+| ton_iot_binary | RandomForest-pruned | 0.00520 [0.00515, 0.00530] | 5.807 [5.724, 5.916] |
+| ton_iot_binary | RandomForest | 0.00740 [0.00732, 0.00745] | 76.690 [74.054, 77.821] |
+| ton_iot_binary | XGBoost | 0.00409 [0.00406, 0.00411] | 1.461 [1.412, 1.556] |
+| unsw_nb15_multiclass | LightGBM | 0.26088 [0.26023, 0.26380] | 56.929 [55.732, 58.814] |
+| unsw_nb15_multiclass | RandomForest-pruned | 0.01166 [0.01155, 0.01174] | 16.170 [15.602, 16.353] |
+| unsw_nb15_multiclass | RandomForest | 0.02434 [0.02404, 0.02466] | 7117.593 [7077.562, 7372.479] |
+| unsw_nb15_multiclass | XGBoost | 0.05132 [0.05123, 0.05154] | 20.955 [20.812, 21.411] |

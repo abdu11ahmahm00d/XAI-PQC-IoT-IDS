@@ -3,28 +3,28 @@
     "n_classes": 10,
     "trees_total": 4000,
     "trees_per_output": 400,
-    "mean_leaves": 59.2,
-    "mean_depth": 16.39,
-    "tld2": 6358363.4,
-    "measured_all_ms": 37.64
+    "mean_leaves": 59.24,
+    "mean_depth": 16.29,
+    "tld2": 6289351.3,
+    "measured_all_ms": 26.0
   },
   "unsw_nb15": {
     "n_classes": 10,
     "trees_total": 4000,
     "trees_per_output": 400,
-    "mean_leaves": 62.97,
-    "mean_depth": 16.84,
-    "tld2": 7138938.7,
-    "measured_all_ms": 66.48
+    "mean_leaves": 62.92,
+    "mean_depth": 16.71,
+    "tld2": 7025072.8,
+    "measured_all_ms": 45.03
   },
   "edge_iiot": {
     "n_classes": 15,
     "trees_total": 6000,
     "trees_per_output": 400,
-    "mean_leaves": 56.26,
-    "mean_depth": 16.31,
-    "tld2": 5987976.0,
-    "measured_all_ms": 25.99
+    "mean_leaves": 56.52,
+    "mean_depth": 16.36,
+    "tld2": 6048783.7,
+    "measured_all_ms": 48.13
   },
   "_order_by_tld2": [
     "edge_iiot",
@@ -32,8 +32,8 @@
     "unsw_nb15"
   ],
   "_order_by_measured": [
-    "edge_iiot",
     "ton_iot",
-    "unsw_nb15"
+    "unsw_nb15",
+    "edge_iiot"
   ]
 }

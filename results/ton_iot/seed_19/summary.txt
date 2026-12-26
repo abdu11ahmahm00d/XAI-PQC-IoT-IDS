@@ -1,15 +1,15 @@
 ========================================================================
-ToN-IoT | seed 19 | 2026-12-11T09:05:42Z
+ToN-IoT | seed 19 | 2026-12-25T08:53:41Z
 ========================================================================
-rows: raw=211,043 dedup=190,474 (-20,569) train=152,386 test=38,088
+rows: raw=211,043 dedup=190,474 (-20,569) train=153,672 test=36,802
 features=30 classes=10
 
-binary      RandomForest acc=0.9957 macroF1=0.9938 f1=0.9972 size=16.0MB infer=0.0060ms
-binary      LightGBM     acc=0.9957 macroF1=0.9937 f1=0.9972 size=2.0MB infer=0.0183ms
-multiclass  RandomForest acc=0.9739 macroF1=0.9516 f1=0.9516 size=163.5MB infer=0.0125ms
-multiclass  LightGBM     acc=0.8435 macroF1=0.8174 f1=0.8174 size=25.4MB infer=0.2183ms
+binary      RandomForest acc=0.9983 macroF1=0.9976 f1=0.9989 size=16.4MB infer=0.0075ms
+binary      LightGBM     acc=0.9983 macroF1=0.9976 f1=0.9989 size=2.0MB infer=0.0202ms
+multiclass  RandomForest acc=0.9690 macroF1=0.9301 f1=0.9301 size=148.0MB infer=0.0114ms
+multiclass  LightGBM     acc=0.9784 macroF1=0.9453 f1=0.9453 size=25.4MB infer=0.2276ms
 
-XAI binary: 2.8974498333339698 ms/alert (200 alerts)
-XAI multiclass: 22.205943833333396 ms/alert (200 alerts)
+XAI binary: 3.171610833333034 ms/alert (200 alerts)
+XAI multiclass: 24.53152400000363 ms/alert (200 alerts)
 
 Full detail: C:\Users\YourName\Documents\Papers\paper 6\XAI-PQC-IoT-IDS\results\ton_iot\seed_19\seed_metrics.json

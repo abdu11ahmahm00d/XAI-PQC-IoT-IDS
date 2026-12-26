@@ -46,9 +46,9 @@ Mean +/- SD over seeds 42, 123, 2024, 7, 13, 19, 2025 and 2026. Full ledger: `re
 
 | Dataset | Binary F1 (LGBM) | Multi macro-F1 (LGBM) | LGBM size | TreeSHAP binary | TreeSHAP multi |
 |---|---|---|---|---|---|
-| ToN-IoT | 0.9976 +/- 0.0004 | 0.8192 +/- 0.0016 | 25.4 MB | 2.80 ms/alert | 24.08 ms/alert |
-| UNSW-NB15 | 0.9559 +/- 0.0004 | 0.6238 +/- 0.0054 | 26.4 MB | 4.15 ms/alert | 53.41 ms/alert |
-| Edge-IIoTset | 0.9696 +/- 0.0008 | 0.8488 +/- 0.0018 | 35.8 MB | 3.43 ms/alert | 29.35 ms/alert |
+| ToN-IoT | 0.9979 +/- 0.0017 | 0.9457 +/- 0.0052 | 25.5 MB | 3.16 ms/alert | 26.75 ms/alert |
+| UNSW-NB15 | 0.9553 +/- 0.0011 | 0.6279 +/- 0.0088 | 26.4 MB | 7.31 ms/alert | 65.48 ms/alert |
+| Edge-IIoTset | 0.9648 +/- 0.0046 | 0.8156 +/- 0.0032 | 36.1 MB | 3.93 ms/alert | 41.32 ms/alert |
 
 - Cryptography (host-PC software only): ML-KEM-512 operations < 0.1 ms; ML-DSA-44 sign ~6.9 ms. See `results/pqc_benchmarks.csv`.
 - Random Forest binaries are not committed; their sizes and every metric are in `results/runs.csv`.

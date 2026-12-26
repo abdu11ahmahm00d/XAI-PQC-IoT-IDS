@@ -4,17 +4,17 @@
 
 | Quantity | Mean over seeds |
 |---|---:|
-| Shared multi-output RF, all classes in one call | 18959.8 ms |
-| Single-output RF, one class | 3704.2 ms |
-| Single-output RF, all 10 classes | 37041.5 ms |
-| LightGBM multi-class, all classes in one call | 1212.1 ms |
-| Serialized size, all class forests | 217.2 MB |
-| Serialized size, shared forest | 163.6 MB |
+| Shared multi-output RF, all classes in one call | 16933.7 ms |
+| Single-output RF, one class | 3291.1 ms |
+| Single-output RF, all 10 classes | 32910.8 ms |
+| LightGBM multi-class, all classes in one call | 1122.5 ms |
+| Serialized size, all class forests | 194.6 MB |
+| Serialized size, shared forest | 144.5 MB |
 
 ## Per-class single-output cost (ms)
 
 | Seed | backdoor | ddos | dos | injection | mitm | normal | password | ransomware | scanning | xss |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 42 | 257.62 | 4969.10 | 3570.77 | 7690.28 | 4363.77 | 4540.54 | 2701.28 | 203.08 | 2524.50 | 6988.13 |
-| 2024 | 279.65 | 5807.38 | 3834.87 | 6708.59 | 4050.83 | 4011.40 | 2675.52 | 194.08 | 2212.82 | 7374.68 |
-| 2025 | 289.40 | 5222.88 | 4022.38 | 6876.38 | 3852.47 | 4124.57 | 2640.26 | 203.44 | 2227.60 | 6706.25 |
+| 42 | 296.26 | 4800.40 | 3754.75 | 5457.28 | 4113.40 | 4165.27 | 2635.61 | 220.59 | 1953.03 | 5254.24 |
+| 2024 | 307.23 | 4699.18 | 3882.94 | 5731.52 | 4011.87 | 4041.25 | 2587.69 | 255.95 | 2176.85 | 5444.75 |
+| 2025 | 323.88 | 4675.88 | 3953.77 | 5639.86 | 4013.66 | 4146.79 | 2591.34 | 213.65 | 2249.05 | 5134.37 |

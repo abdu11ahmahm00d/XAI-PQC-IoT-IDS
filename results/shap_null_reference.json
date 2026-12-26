@@ -4,14 +4,14 @@
   "seed": 42,
   "n_randomisations": 20,
   "rho_original_vs_randomised": {
-    "mean": 0.9874,
-    "min": 0.9822,
-    "max": 0.9929
+    "mean": 0.9914,
+    "min": 0.9866,
+    "max": 0.9964
   },
   "rho_null_between_randomisations": {
-    "mean": 0.9879,
-    "sd": 0.0038,
-    "p05": 0.9835,
+    "mean": 0.9899,
+    "sd": 0.0044,
+    "p05": 0.9819,
     "max": 0.9947
   }
 }

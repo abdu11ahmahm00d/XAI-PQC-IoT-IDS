@@ -3,8 +3,8 @@
   "seed": 7,
   "task": "binary",
   "n_alerts": 200,
-  "spearman_model_randomisation": 0.7866,
-  "spearman_data_randomisation": 0.2431,
+  "spearman_model_randomisation": 0.8362,
+  "spearman_data_randomisation": 0.1994,
   "occlusion_top_k": 5,
   "occlusion_top_features": [
     "sttl",
@@ -13,6 +13,6 @@
     "proto",
     "ct_state_ttl"
   ],
-  "occlusion_mean_probability_drop": 0.107512,
-  "occlusion_flip_rate": 0.005
+  "occlusion_mean_probability_drop": 0.131817,
+  "occlusion_flip_rate": 0.02
 }

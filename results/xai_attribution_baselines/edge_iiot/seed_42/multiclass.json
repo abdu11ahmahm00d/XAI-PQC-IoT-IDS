@@ -5,34 +5,34 @@
   "n_alerts": 200,
   "k_occlusion": 5,
   "local": {
-    "mean_probability_drop": 0.812889,
-    "flip_rate": 0.955
+    "mean_probability_drop": 0.801367,
+    "flip_rate": 0.94
   },
   "random": {
-    "mean_probability_drop": 0.092762,
-    "flip_rate": 0.13
+    "mean_probability_drop": 0.10679,
+    "flip_rate": 0.15
   },
   "gain": {
-    "mean_probability_drop": 0.658696,
-    "flip_rate": 0.77
+    "mean_probability_drop": 0.662039,
+    "flip_rate": 0.795
   },
   "permutation": {
-    "mean_probability_drop": 0.713262,
-    "flip_rate": 0.82
+    "mean_probability_drop": 0.488811,
+    "flip_rate": 0.635
   },
   "gain_top_features": [
     "tcp.ack",
     "tcp.seq",
     "tcp.len",
     "tcp.ack_raw",
-    "udp.stream"
+    "icmp.seq_le"
   ],
   "permutation_top_features": [
     "tcp.ack",
     "tcp.seq",
     "udp.stream",
-    "tcp.len",
-    "icmp.seq_le"
+    "tcp.checksum",
+    "tcp.ack_raw"
   ],
-  "measured_utc": "2026-12-14T19:50:08Z"
+  "measured_utc": "2026-12-26T00:55:26Z"
 }
