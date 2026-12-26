@@ -1,10 +1,11 @@
-"""Near-duplicate analysis (T-023).
+"""Near-duplicate analysis (T-023/T-024).
 
-The exact-hash probe is tautological under grouped splitting, so this
-measures how close test rows still are to their nearest training row in
-standardised feature space. Distances are Euclidean over the model-ready
-matrix (imputed, ordinal-encoded); a distance of 0 is an exact twin.
-Writes results/near_duplicate.json.
+The duplicate probe checks exact group-key overlap, which is zero by
+construction under grouped splitting; so this measures how close test rows
+still are to their nearest training row in standardised feature space.
+Distances are Euclidean over the model-ready matrix (imputed, ordinal-encoded);
+a distance of 0 is an exact twin in that encoded space. Writes
+results/near_duplicate.json.
 """
 import json
 import sys

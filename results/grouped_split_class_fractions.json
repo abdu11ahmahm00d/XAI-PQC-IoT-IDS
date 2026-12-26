@@ -2,232 +2,232 @@
   "edge_iiot": {
     "classes": {
       "backdoor": {
-        "test_fraction_max": 0.19431093673369298,
-        "test_fraction_mean": 0.19358754291319274,
-        "test_fraction_min": 0.19303580186365865,
-        "total_rows": 10195
-      },
-      "ddos_http": {
-        "test_fraction_max": 0.20073856642363413,
-        "test_fraction_mean": 0.20013493040431776,
-        "test_fraction_min": 0.19960231038727394,
-        "total_rows": 10561
-      },
-      "ddos_icmp": {
         "test_fraction_max": 0.2,
         "test_fraction_mean": 0.2,
         "test_fraction_min": 0.2,
+        "total_rows": 10195
+      },
+      "ddos_http": {
+        "test_fraction_max": 0.199981062399394,
+        "test_fraction_mean": 0.199981062399394,
+        "test_fraction_min": 0.199981062399394,
+        "total_rows": 10561
+      },
+      "ddos_icmp": {
+        "test_fraction_max": 0.23598296664300922,
+        "test_fraction_mean": 0.23598296664300922,
+        "test_fraction_min": 0.23598296664300922,
         "total_rows": 14090
       },
       "ddos_tcp": {
-        "test_fraction_max": 0.20005855372304088,
-        "test_fraction_mean": 0.20000975895384016,
+        "test_fraction_max": 0.1999609641846394,
+        "test_fraction_mean": 0.1999609641846394,
         "test_fraction_min": 0.1999609641846394,
         "total_rows": 10247
       },
       "ddos_udp": {
-        "test_fraction_max": 0.20002759001241552,
-        "test_fraction_mean": 0.20000172437577596,
-        "test_fraction_min": 0.19995861498137674,
+        "test_fraction_max": 0.048420471789212306,
+        "test_fraction_mean": 0.048420471789212306,
+        "test_fraction_min": 0.048420471789212306,
         "total_rows": 14498
       },
       "fingerprinting": {
-        "test_fraction_max": 0.17082917082917082,
-        "test_fraction_mean": 0.17007992007992007,
-        "test_fraction_min": 0.16983016983016982,
+        "test_fraction_max": 0.08791208791208792,
+        "test_fraction_mean": 0.08716283716283717,
+        "test_fraction_min": 0.08591408591408592,
         "total_rows": 1001
       },
       "mitm": {
-        "test_fraction_max": 0.1975,
-        "test_fraction_mean": 0.19718750000000002,
+        "test_fraction_max": 0.195,
+        "test_fraction_mean": 0.195,
         "test_fraction_min": 0.195,
         "total_rows": 400
       },
       "normal": {
-        "test_fraction_max": 0.19929221019711124,
-        "test_fraction_mean": 0.19904016295625696,
-        "test_fraction_min": 0.19871610221801572,
+        "test_fraction_max": 0.19999176988601292,
+        "test_fraction_mean": 0.19999176988601292,
+        "test_fraction_min": 0.19999176988601292,
         "total_rows": 24301
       },
       "password": {
-        "test_fraction_max": 0.20042046250875964,
-        "test_fraction_mean": 0.200007508259085,
-        "test_fraction_min": 0.19941936129742718,
+        "test_fraction_max": 0.20002002202422664,
+        "test_fraction_mean": 0.20002002202422664,
+        "test_fraction_min": 0.20002002202422664,
         "total_rows": 9989
       },
       "port_scanning": {
-        "test_fraction_max": 0.17714228974282595,
-        "test_fraction_mean": 0.1771298778671433,
-        "test_fraction_min": 0.1770429947373647,
+        "test_fraction_max": 0.19998014099890776,
+        "test_fraction_mean": 0.19998014099890776,
+        "test_fraction_min": 0.19998014099890776,
         "total_rows": 10071
       },
       "ransomware": {
-        "test_fraction_max": 0.22178489702517162,
-        "test_fraction_mean": 0.22170480549199084,
-        "test_fraction_min": 0.2216933638443936,
+        "test_fraction_max": 0.2,
+        "test_fraction_mean": 0.2,
+        "test_fraction_min": 0.2,
         "total_rows": 10925
       },
       "sql_injection": {
-        "test_fraction_max": 0.1996896518281447,
-        "test_fraction_mean": 0.19945931529434585,
-        "test_fraction_min": 0.19930171661332557,
+        "test_fraction_max": 0.19998060323925904,
+        "test_fraction_mean": 0.19998060323925904,
+        "test_fraction_min": 0.19998060323925904,
         "total_rows": 10311
       },
       "uploading": {
-        "test_fraction_max": 0.20021423702405297,
-        "test_fraction_mean": 0.19994644074398676,
-        "test_fraction_min": 0.1996299542311812,
+        "test_fraction_max": 0.20001947609309573,
+        "test_fraction_mean": 0.20001947609309573,
+        "test_fraction_min": 0.20001947609309573,
         "total_rows": 10269
       },
       "vulnerability_scanner": {
-        "test_fraction_max": 0.2001786423183803,
-        "test_fraction_mean": 0.19978165938864628,
-        "test_fraction_min": 0.19958316792377928,
+        "test_fraction_max": 0.1999801508535133,
+        "test_fraction_mean": 0.1999801508535133,
+        "test_fraction_min": 0.1999801508535133,
         "total_rows": 10076
       },
       "xss": {
-        "test_fraction_max": 0.1915041782729805,
-        "test_fraction_mean": 0.19093215280541187,
-        "test_fraction_min": 0.19040986868284918,
+        "test_fraction_max": 0.19996020692399522,
+        "test_fraction_mean": 0.19996020692399522,
+        "test_fraction_min": 0.19996020692399522,
         "total_rows": 10052
       }
     },
     "display": "Edge-IIoTset",
-    "realized_test_fraction_max": 0.198661,
-    "realized_test_fraction_min": 0.198655
+    "realized_test_fraction_max": 0.188495,
+    "realized_test_fraction_min": 0.188482
   },
   "ton_iot": {
     "classes": {
       "backdoor": {
-        "test_fraction_max": 0.1999893111004222,
-        "test_fraction_mean": 0.1999893111004222,
-        "test_fraction_min": 0.1999893111004222,
+        "test_fraction_max": 0.3158035380257602,
+        "test_fraction_mean": 0.3158035380257602,
+        "test_fraction_min": 0.3158035380257602,
         "total_rows": 18711
       },
       "ddos": {
-        "test_fraction_max": 0.19821937678187365,
-        "test_fraction_mean": 0.19788175861551544,
-        "test_fraction_min": 0.19741909668383933,
+        "test_fraction_max": 0.20002000700245084,
+        "test_fraction_mean": 0.20002000700245084,
+        "test_fraction_min": 0.20002000700245084,
         "total_rows": 19993
       },
       "dos": {
-        "test_fraction_max": 0.2000842459983151,
-        "test_fraction_mean": 0.19997235678180286,
-        "test_fraction_min": 0.1998736310025274,
+        "test_fraction_max": 0.20003159224936815,
+        "test_fraction_mean": 0.20003159224936815,
+        "test_fraction_min": 0.20003159224936815,
         "total_rows": 18992
       },
       "injection": {
-        "test_fraction_max": 0.20051091965537968,
-        "test_fraction_mean": 0.2003293428170707,
-        "test_fraction_min": 0.2001602885193348,
+        "test_fraction_max": 0.20001001803245844,
+        "test_fraction_mean": 0.20001001803245844,
+        "test_fraction_min": 0.20001001803245844,
         "total_rows": 19964
       },
       "mitm": {
         "test_fraction_max": 0.19980787704130643,
-        "test_fraction_mean": 0.199447646493756,
-        "test_fraction_min": 0.1988472622478386,
+        "test_fraction_mean": 0.19980787704130643,
+        "test_fraction_min": 0.19980787704130643,
         "total_rows": 1041
       },
       "normal": {
-        "test_fraction_max": 0.20059467174119885,
-        "test_fraction_mean": 0.2003568030447193,
-        "test_fraction_min": 0.2000475737392959,
+        "test_fraction_max": 0.2,
+        "test_fraction_mean": 0.2,
+        "test_fraction_min": 0.2,
         "total_rows": 42040
       },
       "password": {
-        "test_fraction_max": 0.1992850309652082,
-        "test_fraction_mean": 0.1992724434822013,
-        "test_fraction_min": 0.1992346810331806,
+        "test_fraction_max": 0.19998993001359447,
+        "test_fraction_mean": 0.19998993001359447,
+        "test_fraction_min": 0.19998993001359447,
         "total_rows": 19861
       },
       "ransomware": {
-        "test_fraction_max": 0.2344757380386834,
-        "test_fraction_mean": 0.2338649474041398,
-        "test_fraction_min": 0.2336613505259586,
+        "test_fraction_max": 0.199660671869698,
+        "test_fraction_mean": 0.19963522225992533,
+        "test_fraction_min": 0.1995928062436376,
         "total_rows": 14735
       },
       "scanning": {
         "test_fraction_max": 0.05815,
-        "test_fraction_mean": 0.058050000000000004,
-        "test_fraction_min": 0.05795,
+        "test_fraction_mean": 0.05815,
+        "test_fraction_min": 0.05815,
         "total_rows": 20000
       },
       "xss": {
-        "test_fraction_max": 0.35680782189337384,
-        "test_fraction_mean": 0.3565518266499306,
-        "test_fraction_min": 0.3563453788729603,
+        "test_fraction_max": 0.15921252559952434,
+        "test_fraction_mean": 0.15921252559952434,
+        "test_fraction_min": 0.15921252559952434,
         "total_rows": 15137
       }
     },
     "display": "ToN-IoT",
-    "realized_test_fraction_max": 0.199964,
-    "realized_test_fraction_min": 0.199964
+    "realized_test_fraction_max": 0.193218,
+    "realized_test_fraction_min": 0.193213
   },
   "unsw_nb15": {
     "classes": {
       "analysis": {
-        "test_fraction_max": 0.2020918939110945,
-        "test_fraction_mean": 0.19994396712738138,
-        "test_fraction_min": 0.1979828165857303,
+        "test_fraction_max": 0.1998505790063504,
+        "test_fraction_mean": 0.1998505790063504,
+        "test_fraction_min": 0.1998505790063504,
         "total_rows": 2677
       },
       "backdoor": {
-        "test_fraction_max": 0.20566766852726492,
-        "test_fraction_mean": 0.2005152425933877,
-        "test_fraction_min": 0.19622155431515673,
+        "test_fraction_max": 0.2000858737655646,
+        "test_fraction_mean": 0.2000858737655646,
+        "test_fraction_min": 0.2000858737655646,
         "total_rows": 2329
       },
       "dos": {
-        "test_fraction_max": 0.20161438268207668,
-        "test_fraction_mean": 0.20000152877147925,
-        "test_fraction_min": 0.19904604659695468,
+        "test_fraction_max": 0.20002446034366783,
+        "test_fraction_mean": 0.20002446034366783,
+        "test_fraction_min": 0.20002446034366783,
         "total_rows": 16353
       },
       "exploits": {
-        "test_fraction_max": 0.2006064008983717,
-        "test_fraction_mean": 0.20005614823133072,
-        "test_fraction_min": 0.19957327344188658,
+        "test_fraction_max": 0.2,
+        "test_fraction_mean": 0.2,
+        "test_fraction_min": 0.2,
         "total_rows": 44525
       },
       "fuzzers": {
-        "test_fraction_max": 0.20098160521323105,
-        "test_fraction_mean": 0.1998267755506063,
-        "test_fraction_min": 0.19941433638538317,
+        "test_fraction_max": 0.19999175121669555,
+        "test_fraction_mean": 0.19999175121669555,
+        "test_fraction_min": 0.19999175121669555,
         "total_rows": 24246
       },
       "generic": {
-        "test_fraction_max": 0.20008153420189906,
-        "test_fraction_mean": 0.1999498904384162,
-        "test_fraction_min": 0.19977578094477758,
+        "test_fraction_max": 0.19999660274158754,
+        "test_fraction_mean": 0.19999660274158754,
+        "test_fraction_min": 0.19999660274158754,
         "total_rows": 58871
       },
       "normal": {
-        "test_fraction_max": 0.2001720430107527,
-        "test_fraction_mean": 0.19997983870967742,
-        "test_fraction_min": 0.1996236559139785,
+        "test_fraction_max": 0.2,
+        "test_fraction_mean": 0.2,
+        "test_fraction_min": 0.2,
         "total_rows": 93000
       },
       "reconnaissance": {
-        "test_fraction_max": 0.20132980624865948,
-        "test_fraction_mean": 0.2004450561235433,
-        "test_fraction_min": 0.1997569171373418,
+        "test_fraction_max": 0.19997140201615787,
+        "test_fraction_mean": 0.19997140201615787,
+        "test_fraction_min": 0.19997140201615787,
         "total_rows": 13987
       },
       "shellcode": {
-        "test_fraction_max": 0.20052945069490405,
+        "test_fraction_max": 0.199867637326274,
         "test_fraction_mean": 0.199867637326274,
-        "test_fraction_min": 0.19788219722038386,
+        "test_fraction_min": 0.199867637326274,
         "total_rows": 1511
       },
       "worms": {
-        "test_fraction_max": 0.21839080459770116,
-        "test_fraction_mean": 0.1989942528735632,
-        "test_fraction_min": 0.1896551724137931,
+        "test_fraction_max": 0.20114942528735633,
+        "test_fraction_mean": 0.20114942528735633,
+        "test_fraction_min": 0.20114942528735633,
         "total_rows": 174
       }
     },
     "display": "UNSW-NB15",
-    "realized_test_fraction_max": 0.200002,
-    "realized_test_fraction_min": 0.200002
+    "realized_test_fraction_max": 0.199998,
+    "realized_test_fraction_min": 0.199998
   }
 }

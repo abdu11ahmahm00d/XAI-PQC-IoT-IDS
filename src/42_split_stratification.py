@@ -1,10 +1,14 @@
-"""Split-stratification sensitivity (T-025).
+"""Split stratification report (T-024/T-025).
 
-Compares the greedy class-balanced grouped split used in the paper with
-sklearn's StratifiedGroupKFold on the same groups and labels, measuring how
-far each per-class test share departs from the nominal 20%. Writes
-results/split_stratification.json.
+Reports, for the coarse-quantised grouped split with class-weighted K-fold
+placement, the per-class test inclusion fraction (test rows of class c divided
+by all rows of class c) against the nominal 0.20, the per-class train counts,
+the largest coarse group, and a sensitivity check against sklearn's
+StratifiedGroupKFold on the same coarse groups at seed 42. All eight master
+seeds are reported. Writes results/split_stratification.json.
 """
+from __future__ import annotations
+
 import json
 import sys
 from pathlib import Path
@@ -19,67 +23,111 @@ from adapters import get_adapter  # noqa: E402
 
 ROOT = H.ROOT
 OUT = ROOT / "results" / "split_stratification.json"
-SEED = 42
+SEEDS = [42, 123, 2024, 7, 13, 19, 2025, 2026]
+NOMINAL = 1.0 / H.N_FOLDS
 
 
-def clean_frame(ds):
-    adapter = get_adapter(ds)
-    df = adapter.build_frame()
-    y_multi = df.pop("_y_multi").astype(str).reset_index(drop=True)
-    df.pop("_y_bin")
-    X = df
-    for c in X.columns:
-        if X[c].dtype == bool:
-            X[c] = X[c].astype(int)
-        elif X[c].dtype == object:
-            conv = pd.to_numeric(X[c], errors="coerce")
-            non_null = int(X[c].notna().sum())
-            if non_null and int(conv.notna().sum()) >= 0.9 * non_null:
-                X[c] = conv
-    return adapter, X, y_multi
-
-
-def shares(y, index, names):
-    counts = np.bincount(np.asarray(y)[index], minlength=len(names))
-    return counts / counts.sum()
-
-
-def deviation(frac, overall):
-    return float(np.max(np.abs(frac - overall)))
+def class_report(codes, totals, names, te_idx):
+    test_counts = np.bincount(codes[te_idx], minlength=len(names))
+    fracs = test_counts / totals
+    devs = np.abs(fracs - NOMINAL)
+    worst = int(np.argmax(devs))
+    classes = {}
+    for i, c in enumerate(names):
+        classes[c] = {
+            "total_rows": int(totals[i]),
+            "train_rows": int(totals[i] - test_counts[i]),
+            "test_rows": int(test_counts[i]),
+            "test_inclusion_fraction": round(float(fracs[i]), 6),
+            "abs_deviation": round(float(devs[i]), 6),
+        }
+    return {
+        "max_abs_deviation": round(float(devs.max()), 6),
+        "worst_class": names[worst],
+        "classes": classes,
+    }
 
 
 def main() -> int:
-    out = {}
+    out = {
+        "_meta": {
+            "seeds": SEEDS,
+            "n_folds": H.N_FOLDS,
+            "nominal_share": round(NOMINAL, 4),
+            "split_mode": H.SPLIT_MODE,
+            "group_params": {
+                "group_max_card": H.GROUP_MAX_CARD,
+                "quantile_bins": H.GROUP_QUANTILE_BINS,
+            },
+            "metric": (
+                "per-class test inclusion fraction = test rows of class c / all rows "
+                "of class c; deviation from nominal 0.20"
+            ),
+        }
+    }
     for ds in ("ton_iot", "unsw_nb15", "edge_iiot"):
-        _, X, y_multi = clean_frame(ds)
+        adapter = get_adapter(ds)
+        X, y_bin, y_multi = H.clean_frame(adapter)
         names = sorted(y_multi.unique())
         codes = pd.Categorical(y_multi, categories=names).codes
-        keys = H.feature_group_keys(X)
-        tr, te, fold, frac, n_groups = H.grouped_folds(keys, y_multi, SEED)
-        overall = shares(codes, np.arange(len(codes)), names)
-        greedy = shares(codes, te, names)
+        totals = np.bincount(codes, minlength=len(names))
+        keys = H.coarse_group_keys(X)
+        key_counts = keys.value_counts()
+        n_groups = int(len(key_counts))
+        largest = int(key_counts.iloc[0])
+        n_rows = int(len(X))
 
-        best = None
+        per_seed = {}
+        for seed in SEEDS:
+            tr, te, fold, frac, ng = H.grouped_folds(y_multi, keys, seed)
+            entry = class_report(codes, totals, names, te)
+            entry.update({
+                "test_fold": int(fold),
+                "test_fraction": round(float(frac), 6),
+                "n_groups": int(ng),
+                "n_test": int(len(te)),
+                "n_train": int(len(tr)),
+            })
+            per_seed[str(seed)] = entry
+            print(
+                f"{ds} seed {seed}: test {frac:.4f}, max class dev "
+                f"{entry['max_abs_deviation']:.4f} ({entry['worst_class']})",
+                flush=True,
+            )
+
+        # Sensitivity: sklearn StratifiedGroupKFold on the same coarse groups,
+        # seed 42, fold whose row fraction is closest to 0.20.
         gk = np.asarray(keys)
-        sgk = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED)
-        for k, (tr2, te2) in enumerate(sgk.split(X, codes, groups=gk)):
-            f = len(te2) / len(X)
-            if best is None or abs(f - 0.2) < abs(best[0] - 0.2):
+        sgk = StratifiedGroupKFold(n_splits=H.N_FOLDS, shuffle=True, random_state=SEEDS[0])
+        best = None
+        for _, te2 in sgk.split(X, codes, groups=gk):
+            f = len(te2) / n_rows
+            if best is None or abs(f - 0.20) < abs(best[0] - 0.20):
                 best = (f, te2)
-        alt = shares(codes, best[1], names)
+        sgkf = class_report(codes, totals, names, best[1])
+        sgkf["test_fraction"] = round(float(best[0]), 6)
 
+        devs = [e["max_abs_deviation"] for e in per_seed.values()]
         out[ds] = {
-            "n_groups": int(n_groups), "test_fraction": round(float(frac), 4),
-            "greedy_max_abs_deviation": round(deviation(greedy, overall), 4),
-            "sgkf_max_abs_deviation": round(deviation(alt, overall), 4),
-            "greedy_worst_class": names[int(np.argmax(np.abs(greedy - overall)))],
-            "sgkf_worst_class": names[int(np.argmax(np.abs(alt - overall)))],
-            "greedy_shares": {c: round(float(v), 3) for c, v in zip(names, greedy)},
-            "sgkf_shares": {c: round(float(v), 3) for c, v in zip(names, alt)},
+            "n_rows": n_rows,
+            "n_groups": n_groups,
+            "largest_group_rows": largest,
+            "largest_group_fraction": round(largest / n_rows, 6),
+            "max_abs_deviation_seed42": per_seed["42"]["max_abs_deviation"],
+            "worst_class_seed42": per_seed["42"]["worst_class"],
+            "max_abs_deviation_across_seeds": [round(float(min(devs)), 6),
+                                               round(float(max(devs)), 6)],
+            "per_seed": per_seed,
+            "stratified_group_kfold_seed42": sgkf,
         }
-        print(f"{ds}: greedy max dev {out[ds]['greedy_max_abs_deviation']:.3f}, "
-              f"SGKF {out[ds]['sgkf_max_abs_deviation']:.3f} "
-              f"({out[ds]['greedy_worst_class']} vs {out[ds]['sgkf_worst_class']})", flush=True)
+        print(
+            f"{ds}: {n_groups} coarse groups, largest {largest / n_rows:.3f} of rows; "
+            f"seed-42 max class dev {out[ds]['max_abs_deviation_seed42']:.4f} "
+            f"({out[ds]['worst_class_seed42']}), across seeds "
+            f"{out[ds]['max_abs_deviation_across_seeds']}; SGKF "
+            f"{sgkf['max_abs_deviation']:.4f} ({sgkf['worst_class']})",
+            flush=True,
+        )
     OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {OUT}")
     return 0

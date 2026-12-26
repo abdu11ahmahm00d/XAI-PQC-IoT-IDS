@@ -2,32 +2,68 @@
   "dataset": "ton_iot",
   "seed": 42,
   "n_rows": 190474,
-  "n_groups": 93468,
+  "group_key": "coarse_quantile_q20_c32",
+  "group_params": {
+    "group_max_card": 32,
+    "quantile_bins": 20
+  },
+  "n_groups": 6077,
   "largest_group": 15344,
   "classes": {
     "xss": {
       "rows": 15137,
-      "unique_groups": 8740,
+      "unique_groups": 1181,
       "largest_group": 5370,
-      "mean_group": 1.73
+      "mean_group": 12.82
     },
     "ransomware": {
       "rows": 14735,
-      "unique_groups": 260,
-      "largest_group": 1402,
-      "mean_group": 56.67
+      "unique_groups": 35,
+      "largest_group": 2641,
+      "mean_group": 421.0
     },
     "mitm": {
       "rows": 1041,
-      "unique_groups": 1039,
-      "largest_group": 3,
-      "mean_group": 1.0
+      "unique_groups": 271,
+      "largest_group": 86,
+      "mean_group": 3.84
     }
   },
   "groups_with_conflicting_labels": {
-    "xss": 90,
-    "ransomware": 12,
-    "mitm": 6
+    "xss": 128,
+    "ransomware": 16,
+    "mitm": 90
   },
-  "groups_containing_xss_and_ransomware": 9
+  "groups_containing_xss_and_ransomware": 12,
+  "exact_reference": {
+    "group_key": "exact_feature_hash",
+    "n_groups": 93468,
+    "largest_group": 15344,
+    "classes": {
+      "xss": {
+        "rows": 15137,
+        "unique_groups": 8740,
+        "largest_group": 5370,
+        "mean_group": 1.73
+      },
+      "ransomware": {
+        "rows": 14735,
+        "unique_groups": 260,
+        "largest_group": 1402,
+        "mean_group": 56.67
+      },
+      "mitm": {
+        "rows": 1041,
+        "unique_groups": 1039,
+        "largest_group": 3,
+        "mean_group": 1.0
+      }
+    },
+    "groups_with_conflicting_labels": {
+      "xss": 90,
+      "ransomware": 12,
+      "mitm": 6
+    },
+    "groups_containing_xss_and_ransomware": 9
+  }
 }

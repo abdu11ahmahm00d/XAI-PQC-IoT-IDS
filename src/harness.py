@@ -34,6 +34,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 THREADS = 8
 TEST_SIZE = 0.20
+N_FOLDS = 5
+GROUP_MAX_CARD = 32
+GROUP_QUANTILE_BINS = 20
+SPLIT_MODE = "grouped_coarse_hash_stratified"
 N_ALERTS = 200
 SEEDS = [42, 123, 2024]
 
@@ -101,7 +105,12 @@ def canonical_config(adapter, seed: int) -> dict:
         "dataset": adapter.NAME,
         "seed": seed,
         "test_size": TEST_SIZE,
-        "split_mode": "grouped_feature_hash",
+        "split_mode": SPLIT_MODE,
+        "split_params": {
+            "group_max_card": GROUP_MAX_CARD,
+            "quantile_bins": GROUP_QUANTILE_BINS,
+            "n_folds": N_FOLDS,
+        },
         "threads": THREADS,
         "n_alerts": N_ALERTS,
         "lgbm_common": LGBM_COMMON,
@@ -128,14 +137,51 @@ def feature_group_keys(X: pd.DataFrame) -> pd.Series:
     return pd.util.hash_pandas_object(norm, index=False).astype("uint64").astype(str)
 
 
-def grouped_folds(y_multi, keys, seed: int, n_splits: int = 5) -> tuple:
-    """Greedy class-balanced assignment of whole groups to K folds.
+def coarse_group_keys(
+    X: pd.DataFrame,
+    max_card: int = GROUP_MAX_CARD,
+    n_bins: int = GROUP_QUANTILE_BINS,
+) -> pd.Series:
+    """Stable per-row key over coarse-quantised feature values (T-024).
 
-    Every row of a group (one feature-vector hash) goes to the same fold, so a
-    test row can never share a feature vector with a training row. Groups are
-    visited largest first and placed in the fold that currently holds the fewest
-    rows of that group's majority class, which balances class mass across folds
-    without looking at any label-performance signal.
+    Low-cardinality numeric columns (<= max_card distinct values) keep their
+    exact value; higher-cardinality numeric columns are mapped to quantile
+    bins (at most n_bins, duplicate edges dropped) over the full column with
+    missing values filled at the median. Strings are kept exact with missing
+    values distinct from real values. Rows with the same key are one
+    indivisible group. The key uses no label information.
+    """
+    q = pd.DataFrame(index=X.index)
+    for c in X.columns:
+        s = X[c]
+        if pd.api.types.is_numeric_dtype(s):
+            nu = int(s.nunique(dropna=True))
+            med = float(s.median()) if s.notna().any() else 0.0
+            if nu <= max_card:
+                q[c] = s.fillna(med).astype(float).round(10)
+            else:
+                v = s.fillna(med)
+                try:
+                    b = pd.qcut(v, q=n_bins, labels=False, duplicates="drop")
+                except Exception:
+                    b = pd.Series(0, index=X.index)
+                q[c] = b.fillna(-1).astype(int)
+        else:
+            q[c] = s.where(s.notna(), "\x00NA").astype(str)
+    return pd.util.hash_pandas_object(q, index=False).astype("uint64").astype(str)
+
+
+def grouped_folds(y_multi, keys, seed: int, n_splits: int = N_FOLDS) -> tuple:
+    """Class-stratified whole-group K-fold assignment (T-025).
+
+    Every row of a group (one coarse feature-vector hash) goes to the same
+    fold, so no group can straddle the split. Groups are visited largest
+    first in a seeded permuted order and placed in the fold that minimises the
+    sum over classes of the squared deviation from the equal-share target,
+    weighted by inverse squared class total. The test fold is the fold whose
+    per-class inclusion fractions are closest to 1/n_splits among folds
+    holding 15-25% of rows (tie-break: closeness to 20%). The procedure is
+    deterministic and uses no label-performance signal.
     """
     codes, classes = pd.factorize(pd.Series(y_multi), sort=False)
     gcodes, guniq = pd.factorize(pd.Series(keys), sort=False)
@@ -145,45 +191,53 @@ def grouped_folds(y_multi, keys, seed: int, n_splits: int = 5) -> tuple:
     sizes = np.bincount(gcodes, minlength=ng).astype(np.int64)
     per_group_class = np.bincount(
         gcodes * nc + codes, minlength=ng * nc
-    ).reshape(ng, nc).astype(np.int64)
-    gcls = per_group_class.argmax(axis=1)
+    ).reshape(ng, nc).astype(np.float64)
+    totals = per_group_class.sum(axis=0)
+    target = totals / n_splits
+    w2 = 1.0 / np.maximum(totals, 1.0) ** 2
     rng = np.random.default_rng(seed)
     perm = rng.permutation(ng)
     order = perm[np.argsort(-sizes[perm], kind="stable")]
 
-    fold_rows = np.zeros((n_splits, nc), dtype=np.int64)
-    fold_tot = np.zeros(n_splits, dtype=np.int64)
+    fold_class = np.zeros((n_splits, nc), dtype=np.float64)
     gf = np.full(ng, -1, dtype=np.int64)
     for gi in order:
-        c = int(gcls[gi])
-        f = int(np.lexsort((fold_tot, fold_rows[:, c]))[0])
+        g = per_group_class[gi]
+        inc = 2.0 * g[None, :] * (fold_class - target[None, :]) + (g * g)[None, :]
+        costs = (inc * w2[None, :]).sum(axis=1)
+        f = int(np.argmin(costs))
         gf[gi] = f
-        fold_rows[f, c] += int(sizes[gi])
-        fold_tot[f] += int(sizes[gi])
+        fold_class[f] += g
 
-    fracs = fold_tot / max(1, n)
-    test_fold = int(np.argmin(np.abs(fracs - TEST_SIZE)))
+    fold_rows = fold_class.sum(axis=1)
+    devs = np.max(np.abs(fold_class / totals[None, :] - 1.0 / n_splits), axis=1)
+    candidates = [
+        f for f in range(n_splits) if 0.15 <= float(fold_rows[f]) / n <= 0.25
+    ] or list(range(n_splits))
+    test_fold = min(
+        candidates,
+        key=lambda f: (
+            round(float(devs[f]), 9),
+            abs(float(fold_rows[f]) / n - TEST_SIZE),
+        ),
+    )
     gf_row = gf[gcodes]
     te_idx = np.where(gf_row == test_fold)[0]
     tr_idx = np.where(gf_row != test_fold)[0]
-    return tr_idx, te_idx, test_fold, float(fracs[test_fold]), ng
+    test_frac = float(fold_rows[test_fold]) / n
+    return tr_idx, te_idx, test_fold, test_frac, ng
 
 
-def prepare_split(adapter, seed: int) -> dict:
+def clean_frame(adapter) -> tuple[pd.DataFrame, np.ndarray, pd.Series]:
+    """Return (X, y_bin, y_multi) after adapter dedupe and numeric coercion.
+
+    This is the exact feature frame the split and the coarse group key see,
+    before imputation and ordinal encoding.
+    """
     df = adapter.build_frame()
-    # The adapter dedupes RAW rows (placeholders intact) before cleaning and
-    # before any columns are dropped. Do NOT dedupe again here: dropping IDs
-    # and sparse text after cleaning would merge distinct flows and inflate
-    # the duplicate count (the original ToN-IoT policy removes 20,569, not
-    # 117,367).
-    raw_rows = int(getattr(adapter, "LAST_RAW_ROWS", len(df)))
-    dedup_rows = int(getattr(adapter, "LAST_DEDUP_ROWS", len(df)))
-
     y_bin = df.pop("_y_bin").astype(int).to_numpy()
     y_multi = df.pop("_y_multi").astype(str).reset_index(drop=True)
     X = df
-
-    # Coerce string columns that are actually numeric (Edge-IIoTset especially).
     for c in X.columns:
         if X[c].dtype == bool:
             X[c] = X[c].astype(int)
@@ -192,12 +246,23 @@ def prepare_split(adapter, seed: int) -> dict:
             non_null = int(X[c].notna().sum())
             if non_null and int(conv.notna().sum()) >= 0.9 * non_null:
                 X[c] = conv
+    return X, y_bin, y_multi
 
-    # Group-aware split (reviewer blocker 6). Identical leakage-filtered
-    # feature vectors form one group, so a test row can never share a feature
-    # vector with a training row. Folds are class-balanced on the multi-class
-    # label; the fold closest to the 20% target is the test set.
-    keys = feature_group_keys(X)
+
+def prepare_split(adapter, seed: int) -> dict:
+    # The adapter dedupes RAW rows (placeholders intact) before cleaning and
+    # before any columns are dropped. Do NOT dedupe again here: dropping IDs
+    # and sparse text after cleaning would merge distinct flows and inflate
+    # the duplicate count (the original ToN-IoT policy removes 20,569, not
+    # 117,367).
+    X, y_bin, y_multi = clean_frame(adapter)
+    raw_rows = int(getattr(adapter, "LAST_RAW_ROWS", len(X)))
+    dedup_rows = int(getattr(adapter, "LAST_DEDUP_ROWS", len(X)))
+
+    # Group-aware split (reviewer blocker 6; T-024/T-025 revision). Features
+    # are coarsely quantised before hashing so near-duplicates share a group,
+    # and whole groups are placed by class-stratified K-fold assignment.
+    keys = coarse_group_keys(X)
     tr_idx, te_idx, test_fold, test_frac, n_groups = grouped_folds(
         y_multi, keys, seed
     )
@@ -244,7 +309,12 @@ def prepare_split(adapter, seed: int) -> dict:
         "num_cols": num_cols,
         "n_train": int(len(Xtr)),
         "n_test": int(len(Xte)),
-        "split_mode": "grouped_feature_hash",
+        "split_mode": SPLIT_MODE,
+        "split_params": {
+            "group_max_card": GROUP_MAX_CARD,
+            "quantile_bins": GROUP_QUANTILE_BINS,
+            "n_folds": N_FOLDS,
+        },
         "n_groups": n_groups,
         "test_fold": test_fold,
         "realized_test_fraction": round(test_frac, 6),

@@ -1,32 +1,32 @@
 {
   "ton_iot": {
     "n_query": 2000,
-    "mean_distance": 0.0043,
+    "mean_distance": 0.0049,
     "median_distance": 0.0,
     "p05_distance": 0.0,
     "min_distance": 0.0,
-    "fraction_below_0.1": 0.9985,
-    "fraction_below_0.5": 0.9985,
-    "fraction_exact": 0.437
+    "fraction_below_0.1": 0.9935,
+    "fraction_below_0.5": 0.9955,
+    "fraction_exact": 0.054
   },
   "unsw_nb15": {
     "n_query": 2000,
-    "mean_distance": 0.3739,
-    "median_distance": 0.2747,
-    "p05_distance": 0.0117,
+    "mean_distance": 0.36,
+    "median_distance": 0.2898,
+    "p05_distance": 0.0332,
     "min_distance": 0.0,
-    "fraction_below_0.1": 0.1625,
-    "fraction_below_0.5": 0.8005,
+    "fraction_below_0.1": 0.1575,
+    "fraction_below_0.5": 0.7925,
     "fraction_exact": 0.0
   },
   "edge_iiot": {
     "n_query": 2000,
-    "mean_distance": 0.0256,
-    "median_distance": 0.0131,
-    "p05_distance": 0.0001,
+    "mean_distance": 0.5764,
+    "median_distance": 0.0302,
+    "p05_distance": 0.0025,
     "min_distance": 0.0,
-    "fraction_below_0.1": 0.9715,
-    "fraction_below_0.5": 0.9985,
-    "fraction_exact": 0.0005
+    "fraction_below_0.1": 0.762,
+    "fraction_below_0.5": 0.9035,
+    "fraction_exact": 0.0
   }
 }

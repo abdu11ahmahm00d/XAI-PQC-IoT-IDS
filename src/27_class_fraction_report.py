@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-class realised test fractions for the grouped split.
+"""Per-class realised test fractions for the coarse grouped split.
 
 The split keeps every row, so total class counts are seed-independent; one
 prepared split per dataset gives them. Per-seed test supports are read from
