@@ -274,3 +274,26 @@ Priorities: **P0** = must fix before submission; **P1** = needed for a credible 
 - The regrouped fresh-split collapse is now unreported; readers may ask for it with the artefact caveat in one supplement table.
 - 4.6 (use of AI tools) sits inside Methods; the journal expects the AI declaration beside the competing-interest statement.
 - The Zenodo DOI is still a placeholder (IOT-23).
+
+### 7.2 `RX-IDS_IoT_manuscript (5).pdf` - 29 Dec 2026 23:33
+
+28 pages, 16,238 words, 246-word abstract, 68 references, 14 tables, 6 figures; SHA-256 `B9FF2F9578A65DE3FCD651A85E66FF856EF99B8570083648836D7FD95206AE44`; stored as `writing/RX-IDS_IoT_manuscript (5).pdf`. A small, targeted edit of 7.1: five changes, no number or table altered.
+
+**Closed against 7.1**
+
+- Provenance honesty: the unreachable commit is gone. Data and code availability now reads "produced by the code in the reproducibility package, the folder revision of that repository", followed by an explicit note: "the package is not public yet. Push the branch `iot-submission`, then replace this note with: Every table and figure can be rebuilt from commit `6272e9624979ff2b3d764423f29c59b45072258e`." This states the blocker instead of asserting a false fact, and names the branch and the intended commit.
+- IOT-08 remainder: abstract is 246 words and gains the missing novelty sentence ("the novel aspect is the joint measurement of time, instructions, memory and radio cost under a frozen feature policy"); "statistically significant" became "significant", which is still consistent with Table 4 and Table 12.
+- 4.1 now defines the frozen feature policy and says which runs depart from it, which makes the abstract claim and the starred Edge-IIoTset rows of Table 8 consistent.
+- 4.6 names the package folder, so one name is used in both places.
+- 5.2.4 now says the regrouped fresh-split scores are given in the supplement rather than omitted, which answers the 7.1 minor item but adds an obligation to the missing supplement.
+
+**Still open - unchanged**
+
+- IOT-02: no supplement. Branch `iot-submission` and commit `6272e96` do not exist on `Munkasiiiiir/XAI-PQC-IoT-IDS` or `abdu11ahmahm00d/XAI-PQC-IoT-IDS` (`gh api` returns 422), no `revision` folder exists locally or remotely, and `origin/main` is still `e87da663` (last push 19 Dec 2026). The supplement must now also carry the fresh-split scores and their baseline.
+- IOT-04, IOT-23: the package, the commit and the Zenodo DOI are all still to be created.
+- IOT-01, IOT-12: Table 4 (0.949 / 0.623 / 0.817 and the random rows) still matches no stored result file.
+- IOT-07: Highlights and the graphical abstract are still absent.
+
+**Assessment**
+
+The text has now reached the limit of what editing can fix. Every remaining blocker is an artefact (push the branch, generate the supplement, deposit the release, build the two front-matter files), not a sentence. Further manuscript revisions without those artefacts will reproduce this review.
