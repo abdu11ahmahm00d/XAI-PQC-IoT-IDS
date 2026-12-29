@@ -1,0 +1,245 @@
+# RX-IDS v3 → *Internet of Things* (Elsevier): problems, journal study, paper study, task plan
+
+**Date:** 29 December 2026
+**Scope:** review of `RX-IDS_manuscript_final_v3.pdf` against the committed paper-6 repo, plus what Elsevier's *Internet of Things* journal asks for, what five recent *Internet of Things* papers did, and a prioritised task list to make the paper submission-ready for that journal.
+
+**Inputs used**
+- `writing/RX-IDS_manuscript_final_v3.pdf` — 13 pages, 7,205 words, 5 figures, 3 tables, 30 references, 191-word abstract; SHA-256 `09615300…`; built 29 Dec 2026 13:16; **not** a build of the committed repo.
+- Repo [XAI-PQC-IoT-IDS](https://github.com/Munkasiiiiir/XAI-PQC-IoT-IDS) (fork [abdu11ahmahm00d/XAI-PQC-IoT-IDS](https://github.com/abdu11ahmahm00d/XAI-PQC-IoT-IDS)): branch `seed-extension` at `23eb2c2` (26 Dec 2026) — 37-page Neurocomputing build recorded in `writing/final_form.json` (9 figures, 9 tables, 15 appendix tables, 257-word abstract), `results/*.json|md`, `writing/preanalysis.json`, `writing/cold_read.md`, `writing/final_form.json`. `origin/main` is at `e87da663` (the commit v3 cites).
+- Elsevier *Internet of Things* Guide for Authors (journal homepage + `elsevier.com/journals/internet-of-things/2542-6605/guide-for-authors`, accessed 29 Dec 2026; reference-style wording from the archived guide).
+- Five *Internet of Things* papers read in full (plus two extra): DOIs in §3.
+- Other-agent suggestions (10 items) — extracted from the other agent's attached suggestion list; mapped into the task list as `(other-agent #n)`. Note: its page numbers refer to its copy; our v3 is 13 pages, so verify against the current PDF.
+
+---
+
+## 1. Problems in v3 — detail + short fix
+
+### 1A. Hard submission blockers
+
+- **The entire supplement is missing.** v3 cites 44 Supplementary Tables (S1–S44), 5 Supplementary Figures (S1–S5) and 4 Supplementary Notes (N1–N4) — 57 "Supplementary" mentions — but the PDF ends at the declarations. Much of the supporting method (split details, baselines, tuned results, raw timing tables, queue simulation, port recovery, faithfulness checks) lives only there.
+  - **Fix:** generate the supplement (S1–S44, S1–S5, N1–N4) from the same frozen results, add a caption for every item, check every in-text cross-reference, and submit it with the manuscript (Elsevier: supplementary material must be submitted at the same time and is published as received).
+
+- **The cited code commit is on `origin/main`, but the reviewed results are from `seed-extension`.** v3 cites `https://github.com/Munkasiiiiir/XAI-PQC-IoT-IDS` at commit `e87da663ec1443f133089c41c9fca010fbe36b8a`; that commit is the tip of `origin/main` (merge of PR #4) and includes `ARTIFACT_README.md`, `results/`, `src/` and `writing/`. The branch this review compared against (`seed-extension`, `23eb2c2`) is behind it, and v3's numbers match neither branch's `results/findings_all.json`. v3's code sentence also still carries an editorial note to add the package and replace the hash.
+  - **Fix:** identify the exact commit that produced the v3 numbers, cite that commit (or drop the editorial note), tag a release/Zenodo DOI, and verify `ARTIFACT_README.md` against a clean checkout.
+
+- **Required/expected front matter is absent.** No Keywords (journal requires 1–7), no Highlights (3–5 bullets, each ≤85 characters including spaces, separate editable file), no graphical abstract (encouraged; ≥1328 px wide, longest side horizontal, readable at 13 cm, separate file).
+  - **Fix:** add 5–7 keywords (avoid "and"/"of" phrases); write 3–5 highlights ≤85 chars each; build a graphical abstract from Fig. 5 or the deployment figure; submit highlights/graphical abstract as separate files.
+
+- **Citation style is Nature-style superscript, not Elsevier numeric.** v3 uses superscript numbers (`measurable1–3`, `authors1–3`) and a Vancouver-like numbered list; the journal's reference style is bracketed `[n]` in citation order (confirmed in the guide and used by every sampled IoT paper). Also only 30 references — the sampled IoT papers carry far more (see §3).
+  - **Fix:** convert to `[n]` in-text citations in order of appearance; keep DOIs; expand the reference list with IoT-specific related work (see §4).
+
+### 1B. Numbers and results that do not match the committed repo
+
+- **Table 1 does not reproduce `results/findings_all.json` (8 seeds) and `results/fair_baselines_summary.md`.** v3's caption says "Macro-F1", but the ToN-IoT binary row is the positive-class F1, while the UNSW-NB15 and Edge-IIoTset binary rows are macro-F1 — a metric-label mix inside one table.
+
+  | v3 Table 1 cell | v3 value | Committed repo (8 seeds) | Status |
+  |---|---|---|---|
+  | ToN-IoT binary LGBM / RF | 0.997 / 0.997 | F1 0.9979 / 0.9985; macro-F1 0.9954 / 0.9967 | **Metric mix** (row is F1, caption says macro-F1) |
+  | ToN-IoT multi LGBM | 0.949 ± 0.007 | 0.9457 ± 0.0052 | **Mismatch** |
+  | ToN-IoT multi RF | 0.935 ± 0.006 | 0.9284 ± 0.0100 | **Mismatch** |
+  | ToN-IoT multi XGBoost | 0.947 ± 0.006 | 0.9450 | **Mismatch** |
+  | ToN-IoT multi diff / p | +0.014, p = 0.013 | +0.0173, raw NB p = 0.0060 | **Mismatch** |
+  | UNSW-NB15 binary LGBM / RF | 0.941 / 0.941 | 0.9407 / 0.9406 | OK (rounding) |
+  | UNSW-NB15 multi LGBM | 0.623 ± 0.007 | 0.6279 ± 0.0088 | **Mismatch** |
+  | UNSW-NB15 multi RF | 0.609 ± 0.010 | 0.6089 ± 0.0076 | OK |
+  | UNSW-NB15 multi XGBoost | 0.606 ± 0.008 | 0.5997 | **Mismatch** |
+  | UNSW-NB15 multi diff / p | +0.015, p = 0.078 | +0.0190, raw NB p = 0.0032 | **Mismatch** |
+  | Edge-IIoTset binary LGBM / RF / XGB | 0.902 / 0.915 / 0.909 | 0.9032 / 0.9132 / 0.9075 | **Small mismatch** |
+  | Edge-IIoTset multi LGBM / RF / XGB | 0.817 / 0.810 / 0.823 | 0.8156 / 0.8092 / 0.8204 | LGBM/XGB mismatch, RF OK |
+  | Edge-IIoTset multi diff / p | +0.006, p = 0.002 | +0.0063, raw NB p = 0.0034 | **Mismatch** |
+
+  - **Fix:** regenerate Table 1 from one frozen source (`results/findings_all.json` + `fair_baselines_summary.md` + `paired_differences.md`), label the metric per row, and state the multiplicity family for every p-value. If the v3 numbers come from a newer run, commit that run and make it the single source of truth.
+
+- **The "Random" column is an unreported new experiment.** v3 reports 20 splits with "groups placed at random" (Methods: seeds from 100 multiply group sizes by log-normal noise, σ = 0.5) and ToN multi-class 0.911/0.901. The repo has no log-normal/σ code, no 20-split placement results, and its own random-vs-grouped comparison is different: ToN multi 0.9543→0.9457, UNSW multi 0.5927→0.6279, Edge multi 0.8312→0.8156 (`results/random_vs_grouped.md`); seeds 100–119 give LightGBM 0.9464 / RF 0.9277 (`results/rf_stability_20splits.md`).
+  - **Fix:** commit the log-normal placement code, split plan/hash and per-seed results, or remove the "Random" column and use the committed random-vs-grouped analysis. Do not leave the column unsupported.
+
+- **Timings come from a different host and run.** v3 Methods describe an Ubuntu 24.04 two-core Xeon VM (Python 3.13.18, OpenSSL 3.5.5; 27 Dec 2026, plus 10 later sessions on 28 Dec). The committed repo timings are Windows 10 / i7-7700HQ / Python 3.11.9. Examples: OpenSSL ML-DSA-44 sign 0.35 ms (v3) vs 0.941 ms (repo); pqcrypto 5.31 vs 12.679 ms; PQClean scalar C 0.26 vs 0.590 ms; alerted-class explain 2.1–5.4 vs 2.4–4.9 ms; whole path 3.4–6.3 ms LightGBM / 0.7–1.1 ms XGBoost (v3) vs 16–20 ms portable / 4–7 ms native (repo).
+  - **Fix:** pick one host for the headline, commit the raw timing logs and environment table (CPU, OS, Python, OpenSSL, pqcrypto, PQClean commit, thread affinity), or report both hosts with explicit labels. Never compare across hosts without saying so.
+
+- **New analyses in v3 are absent from `results/`** (last touched 26 Dec): near-duplicate row-removal curve (0.28 vs 0.85 at r = 0.1), port-recovery probe (0.85 vs 0.36 baseline; −0.282 multi-class without five port-predictive features), tuned-by-grouped-CV results, queue simulation (204/205; 61 ms batch wait), 10 extra timing sessions, one-vs-two threads, S19 size sweeps, 73% Jaccard etc.
+  - **Fix:** commit scripts, plans, per-seed results and logs for every new analysis, or remove the claims. The manuscript must be reproducible from the cited commit.
+
+- **The Edge-IIoTset artefact result was softened.** v3's headline and Table 3 use the **same-split control** (0.902→0.655 binary; 0.817→0.452 multi-class; "−0.36"; abstract "cut Edge-IIoTset to 0.45"). The committed headline is the **fresh-split collapse**: 0.9032→0.3010 binary and 0.8156→0.0982 multi-class (forest 0.9132→0.3166 / 0.8092→0.1895), plus the 41–57% decomposition — v3 relegates that to the unreceived Table S14.
+  - **Fix:** decide which is the headline; report both with explicit labels ("fresh split" vs "same-split control"); include the collapse and decomposition in the main text; make abstract, Table 3 and Discussion agree.
+
+- **H1 verdict changed.** v3 says "H1 (LightGBM not worse than the forest) and H2 (smaller) held under the reported splits". The committed audit (`writing/cold_read.md`) says H1 is **not supported as registered** (ToN-IoT gap 0.0013, Edge-IIoTset gap 0.0100, each below one forest SD; not decisively falsified), while H2 holds on all three multi-class settings (5.7–40.6× smaller).
+  - **Fix:** align wording with `writing/preanalysis.json` and `cold_read.md`; state the registered falsifier; label the changed split/baselines/tests as exploratory (v3 itself says "this is not a confirmatory test"); report H3 (not supported) and H4 (failed for LightGBM multi-class with OpenSSL) the same way.
+
+- **Abstract is 191 words** (allowed ≤250) but omits the port-recovery finding and the tuned-vs-frozen distinction; "cut Edge-IIoTset to 0.45" refers to the same-split control, not the fresh-split collapse.
+  - **Fix:** expand to ~250 words with the port finding, the tuning clause, and the correct Edge result; keep "all scores are upper bounds" and the host-only caveat.
+
+### 1C. Structure and content gaps relative to what *Internet of Things* publishes
+
+- **Structure is Scientific Reports style:** Abstract → Introduction → Results → Discussion → Methods → Data/Code availability → References. No Related work section (folded into Introduction), no Conclusion, no separate Limitations heading (a limits paragraph sits in Discussion).
+  - **Fix:** reorder to Introduction → Related work → Methods → Results → Discussion → Conclusion; use numbered sections (1, 1.1, …); give Limitations its own subsection; keep declarations before references.
+
+- **Committed main-text content was dropped:** capacity-matched baselines (ExtraTrees, MLP, depth-limited forest), confusion/global-SHAP figures, RF explainer / single-output RF results, 28-split RF stability and variance decomposition. v3 has 5 figures and 3 tables vs 9 figures / 9 tables / 15 appendix tables in the committed 37-page version. The protocol/envelope specification, explanation-cost table, signing/hybrid table and stage breakdown are now only in the supplement.
+  - **Fix:** move the material an IoT reader needs into the main text (protocol/envelope, explanation-cost and signing tables, stage breakdown, capacity-matched baselines, stability/variance decomposition); keep the rest in the supplement.
+
+- **No resource-constrained or device evidence.** v3 explicitly says "We ran nothing on a Raspberry Pi or a microcontroller"; all times are from one host core. For an IoT journal this is the biggest credibility gap.
+  - **Fix:** see IOT-14 (resource-capped host runs + instruction counts); label every result "resource-capped host" or "instruction counts", never "device timing".
+
+- **Message size is reported in bytes only** (680→3,030 bytes; 160-byte Merkle proof), with no frame/packet or bytes-per-hour accounting for constrained links.
+  - **Fix:** see IOT-15.
+
+- **No deployment view.** Fig. 1 shows the protocol but not where each stage runs (sensor / gateway / server) or the message sizes.
+  - **Fix:** see IOT-16.
+
+- **Top-k SHAP is fixed at 5.** No sensitivity to the number of features carried in the signed envelope.
+  - **Fix:** see IOT-17.
+
+- **No practitioner guidance.** The "Pricing the alert as one unit changes which numbers matter" takeaway is not packaged as a decision table.
+  - **Fix:** see IOT-18.
+
+- **Scoring uses the training libraries' `predict` routine.** No compiled tree inference.
+  - **Fix:** see IOT-19.
+
+- **Venue docs are stale.** `writing/venue_decision.md/json` still say IEEE Access (APC $2,160). *Internet of Things* is going fully open access: an APC applies to articles submitted and accepted after peer review from 15 Sep 2026, and the journal is fully OA from 1 Jan 2027. Budget/APC amount was not verified (OA page blocked); confirm before submitting.
+  - **Fix:** update venue docs to *Internet of Things*; record the APC and check institutional/funder coverage.
+
+---
+
+## 2. What *Internet of Things* (Elsevier) wants — verified from the Guide for Authors
+
+**Journal identity and scope**
+- *Internet of Things; Engineering Cyber Physical Human Systems* (Elsevier; ISSN 2542-6605). Metrics shown on the journal page: Impact Factor 7.1, CiteScore 16.3. It is now open access (fully OA from 1 Jan 2027; APC applies from 15 Sep 2026 to submissions accepted after peer review).
+- Comprehensive journal encouraging cross-collaboration between researchers, engineers and practitioners in IoT and cyber-physical-human systems. Article types include Full Research papers, Survey Papers, Open Software and Data, Tutorials and best practices, Case studies, Whitepapers.
+- The paper must read as an IoT/cyber-physical systems contribution, not a generic ML benchmark. Frame the alert path, the constrained gateway, PQC migration and operator workload as the IoT problem.
+
+**Peer review and submission**
+- Single-anonymized review; editor triage, then typically at least two reviewers.
+- Submit editable source: `.doc`/`.docx` or `.tex` (plus PDF if LaTeX). **A PDF alone is not acceptable.** Word files must be single-column (v3's single-column layout is fine); double-column only for LaTeX. Remove strikethrough/underline unless scientifically relevant.
+- Use the Elsevier LaTeX template if submitting LaTeX; all editable source files at submission.
+
+**Front matter**
+- **Title page:** concise title; full author names in submission order; affiliations with lowercase superscript letters and full postal address + country; corresponding author clearly marked with email (published).
+- **Abstract:** ≤250 words; state purpose, basic procedures, main findings (with statistical significance where applicable), principal conclusions, novel/important aspects; stand-alone; avoid references (if essential, author–year); define uncommon abbreviations.
+- **Keywords:** 1–7, English; avoid multi-word phrases with "and"/"of"; abbreviations only if established.
+- **Highlights:** encouraged; 3–5 bullet points, each ≤85 characters including spaces; submit as a separate editable file with "highlights" in the file name.
+- **Graphical abstract:** encouraged; separate file; ≥1328 px wide, longest side horizontal, readable at 13 cm; TIFF/EPS/PDF/MS Office.
+
+**Structure**
+- Numbered sections (1, 1.1, 1.1.1, …); use the numbering for cross-references; headings on separate lines; do not number the abstract.
+- Theory/calculation sections as needed; footnotes sparingly and numbered.
+- **Acknowledgements:** separate section directly before the reference list; not on the title page or as a footnote.
+- **CRediT author contributions:** required (Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing – original draft, Writing – review & editing).
+- **Appendices:** A, B, …; separate numbering (Eq. (A.1), Table A.1, Fig. A.1).
+- **References:** Elsevier numeric style — cite as `[n]` in line with the text; number the list in citation order; examples use author initials, title, journal, volume, pages/article number, year, DOI. Reference formatting is flexible at submission (consistent style + all metadata + DOI encouraged), but bracketed numeric citations are the journal style and what readers/reviewers expect.
+
+**Data, code, supplementary, declarations**
+- **Research data — Option C (required):** deposit research data in a relevant repository, provide the link at submission, or make a statement explaining why sharing is not possible (the statement appears in the article). Cite datasets in the manuscript and reference list.
+- **Supplementary material:** encouraged; must be accurate/relevant; cite every file in the text; submit at the same time as the manuscript; include a concise caption per file; published online as received (not typeset) — clean the formatting.
+- **Declaration of competing interest:** required for all authors (via Elsevier declarations tool); use "I have nothing to declare" if none; upload the resulting Word document.
+- **Funding sources:** must disclose funding and sponsor roles; if none, use the standard no-specific-grant sentence.
+- **Declaration of generative AI and AI-assisted technologies:** required at submission if such tools were used in manuscript preparation; new section before the reference list; authors remain accountable for accuracy and references; AI tools cannot be authors.
+- **Submission checklist:** corresponding author + full contact details; all files uploaded (artwork, videos, supplementary, captions); spelling/grammar checked; every reference cited and vice versa; permissions for third-party material; all authors understand APC responsibility for open access.
+
+**What this means for v3, in one line:** v3's scientific caution is good, but the package is not yet an Elsevier *Internet of Things* submission: no supplement, missing keywords/highlights/graphical abstract, superscript citations, no Related work/Conclusion, and no resource-constrained evidence.
+
+---
+
+## 3. What five *Internet of Things* papers did (and what to copy)
+
+Read in full from the journal (DOI links below):
+
+1. **Reed, Dooley, Kouadri Mostéfaoui (2025), "SA-IDS: A single attribute intrusion detection system for Slow DoS attacks in IoT networks", *Internet of Things* 30, 101512. doi:10.1016/j.iot.2025.101512**
+   - Live IoT testbed: Raspberry Pi 4 nodes (legitimate, slow, malicious), Apache web server; real high-latency traffic, stealthy Slow DoS variants.
+   - Single-attribute (`Δt`) variable-threshold detector; explicit comparison against static thresholds; statistical significance of differences; detection accuracy/precision vs lightweight ML (J48, REPTree, Random Forest).
+   - Clear practical framing: distinguish malicious slow nodes from genuinely slow legitimate nodes in stochastic IoT traffic.
+   - Data: "available on request"; future work: resource analysis and comparison with existing Slow DoS detectors.
+   - **Copy:** a concrete operational problem, a real (or realistic) testbed, statistical significance, and a clear "what an operator gets" framing. **Avoid:** leaving resource analysis to future work — IoT reviewers will ask.
+
+2. **Rodríguez, Mehavilla, Alesanco, García (2026), "A rule-based label harmonization framework for cross-dataset IoT intrusion detection", *Internet of Things*, 102030. doi:10.1016/j.iot.2026.102030**
+   - Three public datasets (CIC-IoT-2023, IoT-23, IoTID20); systematic within-dataset vs cross-dataset evaluation; shows F1 > 0.99 within dataset but < 0.50 across datasets; unified training corpus restores performance.
+   - Contribution is a reproducible framework (Zeek flow features + MITRE ATT&CK/CAPEC rule-based labels), not just a model; proof of concept on three smart-home environments.
+   - Public GitHub repository (`maria-rodriguez-garcia/Rule-based-Labeling-with-Zeek`); limitations and future work explicit.
+   - **Copy:** cross-dataset honesty and a reproducible artefact; turning a negative finding (models do not generalise) into a framework contribution. This is the closest methodological cousin to our "scores are upper bounds" story.
+
+3. **García, Entrena, Alesanco (2024), "Empirical evaluation of feature selection methods for machine learning based intrusion detection in IoT scenarios", *Internet of Things*, 101367. doi:10.1016/j.iot.2024.101367**
+   - Four datasets (LATAM-DoS-IoT, LATAM-DDoS-IoT, BoT-IoT, ToN-IoT — includes our ToN-IoT), binary and multiclass, eight ML techniques, three families of feature selection (filter ranking, filter subset, wrapper).
+   - Reports F1 > 0.99 with > 60% attribute reduction and weighs execution time/complexity for resource-constrained devices; explicit dataset descriptions and attribute tables in an appendix.
+   - Data on request.
+   - **Copy:** systematic multi-dataset, binary+multiclass design; reporting feature counts and runtime/complexity as first-class results; a large appendix of dataset/attribute detail. **Avoid:** "data on request" if a repository is possible.
+
+4. **Lara, Estepa, Estepa, Díaz-Verdejo, Mayor (2024), "Anomaly-based Intrusion Detection System for smart lighting", *Internet of Things* 28, 101427. doi:10.1016/j.iot.2024.101427**
+   - Real-world operational deployment: ~70 smart controllers managing ~1,500 streetlights; data from an operational smart-lighting system.
+   - Modular architecture (network anomaly + data-level anomaly + correlator) with seven low-complexity detectors; explicitly designed for explainability and low complexity; correlation module reduces alerts/false positives for industrial adoption.
+   - Public datasets; validation with real data and simulated attacks; separate Discussion/Limitations section; explicit complexity analysis.
+   - **Copy:** deployment realism, alert-correlation/false-positive reduction, low-complexity and explainability as design goals, public datasets. **Avoid:** overclaiming generalisation from one deployment — they scope it explicitly.
+
+5. **Tekin, Acar, Aris, Uluagac, Gungor (2023), "Energy consumption of on-device machine learning models for IoT intrusion detection", *Internet of Things*. doi:10.1016/j.iot.2022.100670**
+   - Compares training on cloud (Azure), edge (laptop), and IoT device (Raspberry Pi), and inference via TinyML on MCUs; measures energy, training time, inference time, and power separately.
+   - Multiple algorithms (LR, k-NN, DT, RF, NB, ANN) across dataset sizes; finds Decision Tree best on-device; open-source TinyML tooling (MicroMLGen); motivation is privacy/latency/real-time.
+   - **Copy:** hardware-level resource measurement (energy/time/power) and the training-vs-inference split. This is the benchmark for how *Internet of Things* treats "resource-aware": device numbers, not host numbers. If we cannot run on a device, we must emulate resource caps and instruction counts and say so loudly.
+
+**Extra papers read (bonus):**
+- **Al-Fawa'reh & Kaosar (2026), "Enhancing healthcare security: Manifold-aware machine learning for robust adversarial attack detection in IoMT networks", *Internet of Things*, 101905.** TinyML adversarial defence (white/black-box: DF, PGD, BIM, DT, CW), comparison table of prior work, teacher-student manifold regularisation, training/testing time. **Copy:** a clear threat model and robustness evaluation; a comparison table that makes the gap visible.
+- **Dwivedi & Srivastava (2023), "Security analysis of lightweight IoT encryption algorithms: SIMON and SIMECK", *Internet of Things* 21, 100677.** Differential cryptanalysis, heuristic path search, reproducible code on GitHub. **Copy:** crypto claims come with a reproducible implementation and a clear algorithmic contribution.
+
+**Common patterns in what got published in *Internet of Things***
+- A clearly IoT-scoped problem with operational motivation (live network, real deployment, constrained devices, cross-dataset fragility, energy).
+- Systematic evaluation: 3–4 public datasets, multiple algorithms, binary + multiclass, baselines, and practical metrics (time, memory, energy, alert volume, false positives).
+- A named artefact/framework or a measurement contribution — not "another model".
+- Reproducibility: public datasets, GitHub/Zenodo where possible, explicit data-availability statements.
+- Explicit limitations/future work and a scoped threat model.
+- Elsevier form: keywords, numbered sections, CRediT, competing interests, data availability, ~6–10k words, 40–70 references.
+
+---
+
+## 4. Task list to make the paper ironclad for *Internet of Things*
+
+Priorities: **P0** = must fix before submission; **P1** = needed for a credible IoT paper; **P2** = strengthens; **P3** = optional/if time. "Writing" = no new runs; "New run" = needs compute/software.
+
+### P0 — blockers (no new science, mostly reconciliation + packaging)
+
+- **IOT-01 (Writing) Single source of truth for every number.** Regenerate Table 1/2/3, abstract, Results and Supplement from committed results; fix the mismatches in §1B; label metric per row (F1 vs macro-F1); state the multiplicity family (Holm within 9 detection / 6 random / 24 faithfulness); make sure every table/figure can be traced to a script and a result file.
+- **IOT-02 (Writing) Build and attach the supplement.** S1–S44 tables, S1–S5 figures, N1–N4 notes; captions; cross-reference check; submit with the manuscript. Do not cite anything that does not exist.
+- **IOT-04 (Writing/Code) Align code availability and reproducibility package.** Point to the exact commit that produced the reported numbers (`origin/main` is `e87da663`; the reviewed branch is `23eb2c2`), public repo, Zenodo DOI, `ARTIFACT_README.md`, pinned environment (Python 3.13.18, OpenSSL 3.5.5, pqcrypto 1.0.0, PQClean commit, LightGBM/XGBoost/scikit-learn versions), split plans/hashes, per-seed results, timing logs, scripts for every table/figure. Test from a clean checkout.
+- **IOT-05 (Writing) Restructure to the journal's expected shape.** Introduction → Related work → Methods → Results → Discussion → Conclusion; numbered sections (1, 1.1, …); separate Limitations subsection; move key supplement items to main text: protocol/envelope specification, explanation-cost table (S25/S26), signing/hybrid table (S31/S32), stage breakdown (S30), plus capacity-matched baselines and stability/variance decomposition.
+- **IOT-06 (Writing) Add Related work and expand references.** Build Related work from existing 30 refs plus verified IoT work (the five papers above; Li et al. 2026; Sharma & Rani 2025; MARD 2026; SIMON/SIMECK 2023); target ~40–70 refs; convert to bracketed `[n]` numeric style with DOIs; keep the explicit non-claim ("not the first system").
+- **IOT-07 (Writing) Add Keywords, Highlights, Graphical abstract.** 5–7 keywords; 3–5 highlights ≤85 characters each (separate file); graphical abstract ≥1328 px wide, readable at 13 cm (separate file, from Fig. 5 or the new deployment figure).
+- **IOT-08 (Writing) Rewrite the abstract to ~250 words.** Add the port-recovery result (0.85 vs 0.36; −0.282 multi-class) and the tuning clause (frozen vs tuned; only Edge-IIoTset survives tuning); use the correct Edge number; keep "upper bounds" and "host-computer times, not device times".
+- **IOT-09 (Writing) Settle the Edge-IIoTset headline.** Choose fresh-split collapse (0.9032→0.3010 binary; 0.8156→0.0982 multi-class + 41–57% decomposition) or same-split control (0.902→0.655; 0.817→0.452); report both with explicit labels; make abstract, Table 3 and Discussion consistent.
+- **IOT-10 (Writing) Align H1–H4 with `writing/preanalysis.json` and `cold_read.md`.** H1 "not supported as registered" (not decisively falsified; gaps 0.0013/0.0100 below one forest SD); H2 holds (5.7–40.6× smaller); H3 not supported; H4 failed for LightGBM multi-class with OpenSSL; state that split, baselines and tests changed after registration, so this is exploratory.
+- **IOT-11 (Writing/Code) Commit or remove the new analyses.** Log-normal σ=0.5 random-placement splits, row-removal curve, port recovery, queue simulation, tuned CV, 10 extra sessions, 1-vs-2 threads, size sweeps — each needs a plan/hash, script, per-seed results and a results file under `results/`; otherwise drop the claim.
+- **IOT-12 (Writing) Timing environment.** One host for the headline; commit raw logs and an environment table; or report both hosts side by side with labels; never mix.
+- **IOT-13 (Writing) Update venue docs and cover letter.** `writing/venue_decision.md/json` → *Internet of Things*; note APC from 15 Sep 2026 and full OA from 1 Jan 2027; confirm APC budget/institutional agreement; draft cover letter mapping to the journal scope and the non-claim.
+
+### P1 — new work to close the IoT credibility gap
+
+- **IOT-14 (New run) Resource-capped host experiments (other-agent #5).** Run the Table 2 loop under cgroup CPU quotas (100%, 50%, 25% of a core) and memory caps (512 MB, 1 GB, 2 GB); report which models fit, what slows, and how stage shares move. Add per-stage instruction counts (valgrind callgrind or `perf stat` if counters are visible; the VM may hide them). Optionally cross-compile PQClean for aarch64 and count instructions under QEMU. Label everything "resource-capped host" or "instruction counts", never "device timings". Rename "IoT gateway" performance claims to "gateway-class host".
+- **IOT-15 (New run/analysis) Message and frame accounting (other-agent #6).** Table of frames/packets for 680 B, 3,030 B and Merkle-batched messages (160-byte proof) under stated payload assumptions (e.g., 802.15.4 127-byte frames, LoRaWAN small payloads — label as assumptions); bytes per hour at 1, 10 and 100 alerts/s. This turns "3 KB" into an IoT-visible cost.
+- **IOT-16 (Writing/Figure) Deployment figure or table (other-agent #7).** What runs on sensor, gateway and server; message sizes; where the detector sits; key distribution (gateway encapsulation key out of band); state the assumption explicitly.
+- **IOT-17 (New run) Top-k SHAP sensitivity (other-agent #8).** Vary the number of SHAP values carried in the signed envelope (k = 1, 3, 5, 10); report envelope size, signing/verification time, and top-k stability. This directly ties explanation to message cost.
+- **IOT-18 (Writing/Table) Practitioner decision table (other-agent #9).** Rows: learner × signature library × batching regime × memory cap → outcome (latency, bytes, feasibility). Add a sentence on the Open Software and Data angle (the journal accepts that article type and values artefacts).
+- **IOT-19 (New run, P3) Compiled tree inference (other-agent #10).** Treelite (or equivalent) for scoring only; report whether stage shares change. Keep as P3 unless reviewers ask.
+- **IOT-20 (Writing) Restore the committed analyses that matter.** Capacity-matched baselines (ExtraTrees, MLP, depth-limited forest), confusion/global-SHAP figures, RF explainer/single-output RF, 28-split RF stability and variance decomposition — decide main text vs supplement; the main text should show the trade-off, not only the two learners.
+- **IOT-21 (Writing) Data provenance and limits.** Official vs mirror datasets, licences, SHA-256 registry, ToN subset vs full release, UNSW official partition vs re-split, drift (no timestamps), adaptive attacker, replay/key rotation/revocation/clock skew, port leakage after dropping port columns. Most are in v3's limits paragraph — give them a proper Limitations subsection and a provenance table.
+- **IOT-22 (Analysis) Operational false-alert evaluation.** Put the queue simulation in the main text; add an alert-volume / operator-load view (alerts per 1,000 flows at 1% prevalence, bytes/hour, per-alert cost); discuss alert correlation (cf. smart-lighting paper) as a way to cut alert volume.
+- **IOT-23 (Code) Reproducibility artefact.** Zenodo DOI, README, lockfile, seeds, split plans, per-table/figure scripts, run ledger; test a clean run of the headline table and timing loop.
+
+### P2 — reorientation and framing for the IoT readership
+
+- **IOT-24 (Writing) Lead with the IoT story.** "The price of an alert": one flow → detection → alerted-class explanation → signed/encrypted envelope → gateway verification, under one frozen feature policy. Keep the non-claim vs Li et al. (2026) and Sharma & Rani (2025); position the contribution as joint resource accounting + practical guidance, not a new model.
+- **IOT-25 (Writing) Threat model and deployment assumptions box.** Sensor/gateway/server split, key distribution, attacker capabilities (no adaptive attacker), trust boundaries, what the envelope protects and what it does not.
+- **IOT-26 (Writing) Cover letter and reviewer suggestions.** Map to *Internet of Things* scope; name the five related IoT papers; suggest 3–5 reviewers from the journal's recent authors.
+- **IOT-27 (Writing) Language and consistency pass.** British spelling throughout; define abbreviations at first use; "gateway-class host"; "upper bounds"; table/figure numbering; units; check the title and all cross-references.
+- **IOT-28 (Admin) APC and open-access planning.** Confirm the APC amount and whether the institution/funder covers it; note the journal's APC start date and OA status in the venue decision file.
+
+---
+
+## 5. Suggested order of work
+
+1. **Freeze the evidence** (IOT-01, IOT-11, IOT-12): one source of truth, commit the new runs, fix the Edge headline and H1–H4 wording.
+2. **Build the package** (IOT-02, IOT-04, IOT-07): supplement, code/Zenodo, keywords/highlights/graphical abstract.
+3. **Rewrite for the journal** (IOT-05, IOT-06, IOT-08, IOT-09, IOT-10, IOT-13, IOT-24–IOT-27): structure, Related work, abstract, references, cover letter.
+4. **Close the IoT gap** (IOT-14–IOT-22): resource caps/instruction counts, message/frame accounting, deployment figure, top-k SHAP, decision table, restore baselines, operational evaluation.
+5. **Optional** (IOT-19): compiled inference.
+6. **Final gate:** run the §2 checklist item by item; every cited supplement item exists; every number traces to a committed result.
+
+## 6. Open items / what I could not verify
+
+- APC amount for *Internet of Things* (the OA page was blocked; the guide only states that an APC applies from 15 Sep 2026 and the journal is fully OA from 1 Jan 2027).
+- Verbatim current reference-style wording (the live guide was intermittently blocked; the archived guide gives bracketed `[n]` in citation order, and all sampled IoT papers use it).
+- The contents of the other agent's copy: page numbers in its list do not match our 13-page v3 (e.g., it cites p. 14 for statements); treat its page references as approximate and check against the current PDF.
+- Whether v3's new numbers come from an uncommitted run; if so, that run is the missing artefact behind IOT-01/IOT-11/IOT-12.
