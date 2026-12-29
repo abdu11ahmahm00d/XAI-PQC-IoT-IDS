@@ -243,3 +243,34 @@ Priorities: **P0** = must fix before submission; **P1** = needed for a credible 
 - Verbatim current reference-style wording (the live guide was intermittently blocked; the archived guide gives bracketed `[n]` in citation order, and all sampled IoT papers use it).
 - The contents of the other agent's copy: page numbers in its list do not match our 13-page v3 (e.g., it cites p. 14 for statements); treat its page references as approximate and check against the current PDF.
 - Whether v3's new numbers come from an uncommitted run; if so, that run is the missing artefact behind IOT-01/IOT-11/IOT-12.
+
+---
+
+## 7. Revision log
+
+### 7.1 `RX-IDS_IoT_manuscript (4).pdf` - 29 Dec 2026 22:46
+
+28 pages, 16,177 words, 248-word abstract, 68 references, 14 tables, 6 figures; SHA-256 `038B6A58A92644872B90D2B803898303DB88B4E8A0B890A051D282E7C1F7844A`; stored as `writing/RX-IDS_IoT_manuscript (4).pdf`.
+
+**Closed against section 4**
+
+- IOT-05, IOT-06, IOT-24, IOT-25: structure, Related work (Table 1), threat model, IoT framing, numbered sections and Conclusion are in place.
+- IOT-08: the abstract now carries the port-recovery result, the near-duplicate control, the artefact result and the tuning clause. The significance sentence reads "on no dataset did LightGBM's multi-class advantage over Random Forest stay statistically significant under all three conditions (reported splits, random placement, tuning)" and agrees with Table 4 and Table 12.
+- IOT-09: the Edge-IIoTset headline is the same-split control; the regrouped fresh split is rejected with its reason (17,824 groups collapse to 44, one seed returns the same fold, two of the 15 classes absent). The earlier scores from that split (0.301 binary / 0.098 multi-class) are no longer reported anywhere.
+- IOT-10: H1-H4 are restated with the registered rejection criteria (Table 13) and labelled exploratory.
+- IOT-14, IOT-15, IOT-16, IOT-17, IOT-18, IOT-19, IOT-20, IOT-22: processor quotas at 100/10/1 ms (4.5.2, 5.8), memory ceilings (Table 10), x86-64 and Arm instruction counts (5.9), frames/airtime/MB per hour (Table 11), deployment figure (Fig. 1), top-k SHAP (Table 9), practitioner table (Table 14), Treelite scoring, capacity-matched baselines, queue-model test and operator load.
+- New in this build: session-only signing (3.3, 5.5, S52) with its Table 7 and Table 11 rows; a Merkle batch signature (5.5, S33); measured batch-size curve for the queue model (5.11, S53); duplicate counts and file hashes in Table 3; 4.2 and 4.5 broken into subsections; 3,015 against 3,030 reconciled in the Table 2 and Table 9 captions (typical alerts 3,009-3,029, one fixed test alert 3,030). Table 6 and Table 8 agree on the explanation times and shares of the batched OpenSSL path.
+
+**Open - blocking**
+
+- IOT-04, IOT-11, IOT-23: Data and code availability now cites "commit `fce34c4bc1c81c981b09d96a389d38a4431f536a`" and a folder `revision`. Neither exists. The SHA is unreachable on `Munkasiiiiir/XAI-PQC-IoT-IDS` (main still `e87da663`, last pushed 19 Dec 2026) and on `abdu11ahmahm00d/XAI-PQC-IoT-IDS`; `git fetch` refuses it, `gh api .../commits/<sha>` returns 422, and no `revision` folder exists in any branch. Push the real commit and cite it, or restore an explicit placeholder.
+- IOT-02: the supplement is still not supplied. The text now cites Tables S1-S53, Figs S1-S5 and Notes N1-N4 (62 items); none is in the PDF or the repository.
+- IOT-01, IOT-12: Table 4 values (0.949 / 0.623 / 0.817 and the random rows) match neither the `23eb2c2` snapshot nor `e87da663` `results/findings_all.json`, and the build claims an unpushed commit, so no number in the paper resolves to a stored result today.
+- IOT-07: Highlights (3-5 bullets, at most 85 characters each) and the graphical abstract are separate files; the PDF carries neither and no such files are in the repository.
+
+**Open - minor**
+
+- The abstract is 248 of 250 words, with no room for the correction it may still need, and no explicit novel-or-important-aspect sentence.
+- The regrouped fresh-split collapse is now unreported; readers may ask for it with the artefact caveat in one supplement table.
+- 4.6 (use of AI tools) sits inside Methods; the journal expects the AI declaration beside the competing-interest statement.
+- The Zenodo DOI is still a placeholder (IOT-23).
