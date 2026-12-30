@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "title": "The Price of an Alert: Detection, Explanation and Post-Quantum Signing in IoT Intrusion Detection – reproducibility package",
+    "upload_type": "software",
+    "version": "v1.0",
+    "creators": [
+      {
+        "name": "Munkasir"
+      },
+      {
+        "name": "Mahmood, Abdullah"
+      },
+      {
+        "name": "Ahasan"
+      }
+    ],
+    "description": "<p>Reproducibility package for the article “The Price of an Alert: Detection, Explanation and Post-Quantum Signing in IoT Intrusion Detection”, prepared for Internet of Things (Elsevier).</p><p>The article measures what it costs to detect an attack, explain the alert and sign it with ML-DSA-44, for tree ensembles on ToN-IoT, UNSW-NB15 and Edge-IIoTset.</p><p>The folder <code>revision/</code> holds the scripts, split assignments, per-seed results, stored predictions, raw timing records and software versions. The command <code>bash revision/run_all.sh tables</code> rebuilds every table and figure from the stored results without any dataset. <code>ARTIFACT_README.md</code> explains the contents and the rerun.</p><p>The raw ToN-IoT file is included and belongs to its authors; academic users must cite the ToN-IoT papers. The raw UNSW-NB15 and Edge-IIoTset files are not included and have to be downloaded from their authors. All timings are from a host computer, not from an IoT device.</p>",
+    "access_right": "open",
+    "license": "AUTHORS-CHOOSE-A-LICENCE",
+    "keywords": [
+      "Internet of Things",
+      "Intrusion detection",
+      "Explainable artificial intelligence",
+      "TreeSHAP",
+      "Post-quantum cryptography",
+      "ML-DSA",
+      "Data leakage"
+    ],
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/Munkasiiiiir/XAI-PQC-IoT-IDS/tree/v1.0",
+        "relation": "isSupplementTo",
+        "resource_type": "software"
+      }
+    ],
+    "prereserve_doi": true
+  }
+}
