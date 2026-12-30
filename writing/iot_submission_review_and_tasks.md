@@ -410,3 +410,34 @@ The four submission files are a build from `ad4e6f8da5d4ce6049766dece10cac5a5a93
 **Assessment**
 
 The data statement, caption seeds, S9 leave-out sentence, S9/S23/S24 polish, figures and branch state are all fixed and verified in the repo at `38d0387`; the only material submission gap in this batch is that the delivered main/si files are stale builds from `ad4e6f8` (rebuild pending, already requested). Highlights, graphical abstract and release kit are usable; the remaining blockers are the author-side placeholders and the five release decisions (licence, PQC paper, working files, ToN-IoT CSV, author names/ORCID), after which the DOI commit and tag can be made and `verify_release.sh` run.
+
+### 7.7 Rebuild from `7af3c4a` and final audit - 30 Dec 2026 15:40
+
+Seven files sent 15:40:04-15:40:27 in response to the 15:10 checklist, stored as `writing/<name>`: `AUDIT.md` (6,106 B; SHA-256 `8FFEBA794162CBE4E646080B0737FCD3AD176E1E586E431002CB82E2D8DCCD19`), `main (1).pdf` (28 pages, 16,496 words, created 15:37:08 +06:00; `59BAC8B31D5CDB754A5666597959ACBBA4A6F4E56EA67CAC2794F5210646FEF6`), `main (1).docx` (1,080,543 B, 6 images, no tracked changes; `32A80B69AFE99D1E63712388D47D5EDD2AC49523680435B7FBDE79A3D5FB9C40`), `si (1).pdf` (29 pages, 23,652 words, created 15:37:10; `93D57CB8003601FC273D4CA7ABE6BBE87346CD21F8E6AD4297B15DCB2099BE16`), `si (1).docx` (1,000,947 B, 5 images, no tracked changes, 53 tables; `3ED05B88056078F5B829534DA26FF9CABBD90F6473F3E75E272D190FA290E959`), and `TABLE4_CELLS (2).csv` (`E39CF46EDB5FFE2AE0D6E4B765AD8AF937AD739553648815B5B434648AD07427`) with `table4_check (2).txt` (`DF93E5D92FF775C2C3175BBFF66BA0DD48BB5D94AA1277A5F28B9A380FB39219`), both byte-identical to the previous copies.
+
+Upstream `iot-submission` is at `7af3c4a0661435d8a22e6eee4d7f46a5ecde361f` ("Correct the queue method, add group intervals to Table S11, tidy references", 15:23:58), one commit ahead of `main` at `38d0387cc8c573e3ded8143fb6f33f3c5fb40351`. The four submission files are the 15:37 build from `7af3c4a`; both `main` files cite `7af3c4a…` and carry no package note. This closes §7.6's blocking item 1 (rebuild).
+
+**Verified**
+
+- `revision/SHA256SUMS` at `7af3c4a` matches 1,277 of 1,277 files.
+- Delivered `main` (PDF and DOCX) has all changes since `ad4e6f8`: cited commit; section references in place of early table mentions (Sections 5.5, 5.6, 5.8, 5.10 and 6.5, all present); queue simulation now uses measured batch times with a straight-line comparison; "trailed the best score in every setting"; Limitations adds S9's twenty training seeds and lists S13 and S14; AI declaration points to Section 4.6 and stays in the back matter; abstract 244 words (≤250); first mentions of Tables 1-14, Figs 1-6 and references 1-68 in order; placeholders unchanged (7 `[AUTHORS…]`, 2 `[Department / Faculty]`, plus `[University]`, `[University / Organisation]`, `[full postal address]`, `[Country]`, and 1 `[to be completed]` e-mail).
+- Delivered `si` (PDF and DOCX) has 53 tables, 5 figures, 4 notes; all five figure images changed from the previous build (Figs S1-S5 redrawn); includes S2's five seeds, S8/S14/S44 caption seed counts, the S9 leave-out sentence, S9/S23/S24 updates and the new S11 group-level intervals.
+- S11 intervals match `revision/pc_boot.json`: ToN-IoT 0.8293-0.9677 → 0.83-0.97; UNSW-NB15 0.6004-0.6425 → 0.60-0.64; Edge-IIoTset 0.6017-0.8462 → 0.60-0.85 (main cites ToN-IoT and Edge-IIoTset; the S11 note gives all three).
+- Table 4 in `main (1).docx` matches `TABLE4_CELLS (2).csv` on all 12 rows; `table4_check (2).txt` reports all 30 scores pass. Arithmetic spot checks: 563 + 2,420 + 32 = 3,015; 3,030 / 72 = 42.1 → 43 IEEE 802.15.4 frames; 3,030 bytes at 100 alerts per second = 1,090.8 MB/h; LoRaWAN SF12 60 frames = 2.8 min airtime → 4.6 h at 1% duty cycle. The 15:10 checklist's "2,828 s airtime" was wrong; the paper's Table 11 row is right (166.6 s in the supplement).
+- `AUDIT.md`'s checks agree with the delivered files: cross-references pass after the S11 and table-order fixes; tables and abstract traced to raw files (AUDIT reports cell counts 30/30, 36/36, 36/36, 25/25, 80/80, 48/48, 24/24 and 40/40 for Tables 4-10 and 14; Table 11 formulas, Table 12 read by script); the three hand-typed values (Table S44 p, 680/682 bytes, Section 4.1 counts) are now read from files.
+
+**Open - blocking**
+
+1. Author-side placeholders and confirmations remain: the 7 `[AUTHORS…]` notes (tool version and description, CRediT roles, competing-interest form upload, funding, Zenodo DOI, own-check statement, acknowledgements "complete or delete"), affiliations/addresses/e-mail, and APC/ORCID details; these are AUDIT items 1-7 and 9.
+2. Zenodo DOI and release decisions remain: no deposit, no tag `v1.0`, no `revision/doi.txt`; the `RELEASE_STEPS.md` decisions (remove `PQC_paper.txt`, working files, licence, raw ToN-IoT CSV redistribution, author names) are still author-side. `RELEASE_STEPS.md` says the paper cites `38d0387`; it now cites `7af3c4a`, and release step 2 changes the cited commit again, so update that line and rebuild at step 3 (AUDIT items 8-10).
+
+**Open - minor / repo**
+
+- Fast-forward `main` to `7af3c4a` (one commit behind; AUDIT item 12, needs approval).
+- AUDIT item 13: ask the editor whether a graphical abstract drawn by AI-written code is allowed.
+- AUDIT item 14: upload the delivered `RX-IDS_highlights.docx` and `RX-IDS_graphical_abstract.*`; confirmed that repo `revision/subfiles.py` generates a different 5-bullet highlights set (76/79/72/78/77 chars) and `revision/gabs.py` is the older 3-panel draft.
+- Earlier optional polish remains: GA stages sum 3.67/0.84 against table totals 3.76/0.87, with a floating "alerted class" label; highlight 4 quotes LightGBM 0.452 (Random Forest 0.460).
+
+**Assessment**
+
+The manuscript and supplement now match the pushed commit `7af3c4a`, and every QA item in the 15:10 checklist is closed except author-side placeholders and decisions. All 14 open items in `AUDIT.md` are author decisions or release mechanics; once the authors fill the front/back matter and settle the five release decisions, only the DOI commit, one final rebuild, the tag and `verify_release.sh` remain.
