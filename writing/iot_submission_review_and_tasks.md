@@ -441,3 +441,29 @@ Upstream `iot-submission` is at `7af3c4a0661435d8a22e6eee4d7f46a5ecde361f` ("Cor
 **Assessment**
 
 The manuscript and supplement now match the pushed commit `7af3c4a`, and every QA item in the 15:10 checklist is closed except author-side placeholders and decisions. All 14 open items in `AUDIT.md` are author decisions or release mechanics; once the authors fill the front/back matter and settle the five release decisions, only the DOI commit, one final rebuild, the tag and `verify_release.sh` remain.
+
+### 7.8 Final framing pass and rebuild from `3f8f775` - 30 Dec 2026 16:23
+
+Seven files sent 16:23:45-49, stored as `writing/<name>`: `FRAMING_DECISIONS.md` (19,120 B; SHA-256 `2D9D0EA6E1F588FCE85BF11A330381BF69021E670807FDEB693DD804B52733C3`), `main (3).pdf` (28 pages, 16,568 words, created 16:22:06 +06:00; `987909BC8066C1F00FB312E09E269C28B7ACBDF64B7D18E9417BAEFF65F0D996`), `main (3).docx` (1,080,699 B, 6 images, no tracked changes; `27069C782E78736342524AABE6517087D61157CB6E23B627DD4704EAB644CFF1`), `si (3).pdf` (29 pages, 23,652 words, created 16:22:08; `D02E015E3A11E28F0AD6BB1E8029FDC7EABD5760C212B26FD68680B5052ED77D`), `si (3).docx` (1,000,947 B, 5 images, no tracked changes, 53 tables; `7F03DDF6C0087C012667C19F3A34C67199ECBADFB6D4D1BD0BCA466281DD741A`), and `TABLE4_CELLS (3).csv` (`E39CF46EDB5FFE2AE0D6E4B765AD8AF937AD739553648815B5B434648AD07427`) with `table4_check (3).txt` (`DF93E5D92FF775C2C3175BBFF66BA0DD48BB5D94AA1277A5F28B9A380FB39219`), both byte-identical to prior copies. The 15:58 re-sent `main (2)`/`si (2)` files are byte-identical to the `(1)` files.
+
+Upstream `iot-submission` is at `3f8f77545c2debdeaeadf73fea681ac164549234` ("Reword passages for a more neutral tone", 16:13:32; parent `7af3c4a`); `main` remains at `38d0387`, now two commits behind. `revision/SHA256SUMS` matches 1,277 of 1,277 files at `3f8f775`. Delivered main files cite `3f8f775…` and carry no package note; `si (3)` ordered text is identical to the 15:40 build (same 53 tables, 5 figures, 4 notes, same 5 media hashes).
+
+**Verified**
+
+- `FRAMING_DECISIONS.md` reports 92 suggestions: 53 used, 39 kept. Delivered `main` has 42 changed wording blocks; all 59 new sentences are in both PDF and DOCX and all 62 old sentences are gone. All 14 main tables, 61 headings, reference list and 143 citation tokens are identical to the 15:40 build. Numeric results are unchanged; the only numeric-token differences are the cited commit hash and the added wording "95th-percentile" in Section 5.11.
+- Abstract is 244 words; the two changed abstract sentences keep the values: "With training rows near test rows removed, ToN-IoT scored 0.28 (0.85 for equally small random subsets)." and "With 11 capture artefacts removed, Edge-IIoTset scored 0.45 on the same splits."
+- British spelling scan is clean (only CRediT "Conceptualization" and unchanged reference titles); key terms "resource-capped host", "upper bounds" and "frozen feature policy" remain; Tables 1-14 and Figs 1-6 first mentions remain in order; Table 4 matches `TABLE4_CELLS (3).csv` on all 12 rows; `table4_check (3).txt` passes all 30 scores.
+- Placeholders are unchanged: 7 `[AUTHORS…]`, 2 `[Department / Faculty]`, plus `[University]`, `[University / Organisation]`, `[full postal address]`, `[Country]`, and 1 `[to be completed]` e-mail.
+
+**One wording glitch**
+
+- Section 6.5, bullet "Send five SHAP values by default." now reads: "Additional values increase only the message size, and beyond five they added little effect on two of the three datasets." Recommendation #66 proposed "provided limited additional attribution coverage"; the shortened "added little effect" is ungrammatical and ambiguous. Fix to "had little effect" (or the fuller phrasing) before sending to the professor if a rebuild is cheap. This is the only wording defect found in the pass.
+
+**Still open before journal submission (unchanged)**
+
+- Author placeholders and confirmations (AUDIT items 1-7, 9); no Zenodo deposit, tag `v1.0` or `revision/doi.txt`; five release decisions pending. `RELEASE_STEPS.md` still says the paper cites `38d0387`; it now cites `3f8f775`, and release step 2 changes the cited commit again.
+- Fast-forward `main` to `3f8f775` (two commits behind); ask the editor about the AI-written-code graphical abstract; upload the delivered highlights and graphical abstract, not the repository builds.
+
+**Assessment**
+
+The final build is internally consistent and matches `3f8f775`; every table, heading, citation and number holds across the 42 wording blocks. It is suitable to send to the professor for review after fixing the one Section 6.5 phrase (if a rebuild is made) and with the author placeholders clearly flagged as author-side before journal submission.

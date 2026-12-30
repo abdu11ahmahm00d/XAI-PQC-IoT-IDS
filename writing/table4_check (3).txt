@@ -1,0 +1,33 @@
+ok  ToN-IoT, binary, Reported ['0.997 ± 0.001', '0.997 ± 0.001', '0.996 ± 0.001', '0.000 [−0.002, +0.001]', '1.00'] | pred/A_ton_iot_*_binary_*.npy | jobs.py, A_
+ok  ToN-IoT, binary, Random ['0.970 ± 0.029', '0.975 ± 0.026', '–', '−0.006 [−0.022, +0.011]', '1.00'] | pred/D_ton_iot_*_binary_*.npy | jobs.py, D_
+ok  ToN-IoT, multi-class, Reported ['0.949 ± 0.007', '0.935 ± 0.006', '0.947 ± 0.006', '+0.014 [+0.007, +0.021]', '0.013'] | pred/A_ton_iot_*_multi_*.npy | jobs.py, A_
+ok  ToN-IoT, multi-class, Random ['0.911 ± 0.033', '0.901 ± 0.031', '–', '+0.011 [−0.005, +0.027]', '0.737'] | pred/D_ton_iot_*_multi_*.npy | jobs.py, D_
+ok  UNSW-NB15, binary, Reported ['0.941 ± 0.001', '0.941 ± 0.001', '0.937 ± 0.001', '0.000 [−0.002, +0.001]', '1.00'] | pred/A_unsw_nb15_*_binary_*.npy | jobs.py, A_
+ok  UNSW-NB15, binary, Random ['0.942 ± 0.002', '0.941 ± 0.003', '–', '0.000 [−0.001, +0.001]', '1.00'] | pred/D_unsw_nb15_*_binary_*.npy | jobs.py, D_
+ok  UNSW-NB15, multi-class, Reported ['0.623 ± 0.007', '0.609 ± 0.010', '0.606 ± 0.008', '+0.015 [+0.004, +0.025]', '0.078'] | pred/A_unsw_nb15_*_multi_*.npy | jobs.py, A_
+ok  UNSW-NB15, multi-class, Random ['0.622 ± 0.006', '0.609 ± 0.008', '–', '+0.013 [+0.006, +0.020]', '0.009'] | pred/D_unsw_nb15_*_multi_*.npy | jobs.py, D_
+ok  Edge-IIoTset, binary, Reported ['0.902 ± 0.011', '0.915 ± 0.012', '0.909 ± 0.006', '−0.013 [−0.037, +0.011]', '1.00'] | pred/A_edge_iiot_*_binary_*.npy | jobs.py, A_
+ok  Edge-IIoTset, binary, Random ['0.910 ± 0.016', '0.933 ± 0.014', '–', '−0.023 [−0.044, −0.001]', '0.221'] | pred/D_edge_iiot_*_binary_*.npy | jobs.py, D_
+ok  Edge-IIoTset, multi-class, Reported ['0.817 ± 0.004', '0.810 ± 0.004', '0.823 ± 0.001', '+0.006 [+0.004, +0.009]', '0.002'] | pred/A_edge_iiot_*_multi_*.npy | jobs.py, A_
+ok  Edge-IIoTset, multi-class, Random ['0.817 ± 0.015', '0.813 ± 0.016', '–', '+0.004 [−0.005, +0.013]', '1.00'] | pred/D_edge_iiot_*_multi_*.npy | jobs.py, D_
+ok   text: macro-F1 was 0.95, 0.62 and 0.82 on eight
+ok   text: The gap was +0.014 on ToN-IoT and +0.006 on Edge-IIoTset
+ok   text: (adjusted p = 0.013 and 0.002)
+ok   text: the gap was +0.015, which did not reach significance after correction (adjusted p = 0.078; 0.029 with
+ok   text: Random Forest scored 0.013 higher on Edge-IIoTset
+ok   text: binary F1 on UNSW-NB15 (+0.0019, adjusted p = 0.040)
+ok   text: +0.014, +0.006; adjusted p = 0.013, 0.002. Random: +0.011, +0.004; 0.737, 1.00
+ok   text: +0.015; adjusted p = 0.078. Random: +0.013; 0.009
+ok   text: scored higher on 18, 15 and 20 of the 20 new splits
+ok   text: (unadjusted p = 0.044;
+ok   fact: LightGBM ahead on every reported seed, multi-class, all datasets
+ok   fact: no binary macro-F1 difference significant
+ok   fact: reported: significant on ToN-IoT and Edge-IIoTset only
+ok   fact: random: significant on UNSW-NB15 only
+ok   fact: tuned: significant on Edge-IIoTset multi-class only
+ok   fact: no dataset significant under all three conditions
+ok   fact: near-duplicate removal against control: ToN-IoT 0.28 / 0.85, UNSW-NB15 0.62 / 0.62; Edge-IIoTset without artefact fields 0.45
+ok   fact: own top five beats random five in 5 of 6 settings (exception: [('ton_iot', 'binary', 'random5')])
+ok   fact: LightGBM: explanation 60 to 90% of the path
+ok   fact: XGBoost: explanation 29 to 47% of the path
+all agree
